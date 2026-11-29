@@ -9,6 +9,17 @@
 
 Describe los 23 perfiles operativos que alimentan M3, su estructura y su recorrido hacia el motor de reverberación. No duplica las ecuaciones ni la especificación de módulos. El inventario se limita a salonTipo1–salonTipo23 y a la lista salones construida por obtener_salones(...); los diccionarios de ejemplo y variables auxiliares del mismo archivo no forman parte de esa lista.
 
+## 1.1 Procedencia bibliográfica de la geometría (confirmada por el equipo, 2026-11-29)
+
+La geometría, distribución de aulas y caracterización física de los 23 perfiles del Bloque H proviene del trabajo teórico de referencia del proyecto:
+
+- **Documento Base:** *"Evaluación de las condiciones acústicas"* de las aulas de clase del Bloque H — trabajo académico anterior que levantó físicamente las aulas (dimensiones, materiales, mobiliario) y que constituye la fuente primaria de este catálogo.
+- **Publicación derivada en Dialnet:** *"Evaluación de las condiciones acústicas de las aulas de clase[s]"* (Dialnet, ID de registro `10417103`), versión publicada/resumida del documento base.
+
+Este repositorio no contiene ninguno de los dos archivos (no forman parte del control de versiones del software, son material académico externo). Esta sección no sustituye la cita formal completa (autor(es), año, editorial/revista, páginas): el equipo debe completarla a partir del propio documento al redactar la tesis — no se verificó aquí automáticamente por no disponer de herramientas de extracción de texto de PDF en este entorno.
+
+Esto resuelve el origen de la **geometría y los perfiles** (DAT-04, más abajo). **No resuelve** la procedencia de los **coeficientes de absorción por material** (sección 6): esa es una fuente bibliográfica distinta, todavía pendiente.
+
 ## 2. Esquema de datos
 
 | Campo | Contenido | Aplicación |
@@ -96,14 +107,14 @@ No se transcriben aquí coeficientes ni se les atribuye fuente bibliográfica: l
 | DAT-01 | Tipo 18 usa aula en vez de aulas | Revisar consumidores y definir corrección compatible |
 | DAT-02 | El archivo contiene ejemplos y estructuras anteriores a los perfiles operativos | Identificar dependencias antes de retirar o reorganizar |
 | DAT-03 | Hay tres libros Excel relacionados con coeficientes | Determinar propósito y vigencia de cada uno |
-| DAT-04 | Los perfiles no incluyen fuente, fecha de levantamiento, instrumento ni responsable | Recuperar registros primarios para trazabilidad |
+| DAT-04 | **Resuelto parcialmente (2026-11-29):** fuente de la geometría identificada — Documento Base "Evaluación de las condiciones acústicas" de las aulas del Bloque H y su publicación en Dialnet (ID 10417103), ver §1.1. Fecha de levantamiento, instrumento y responsable específicos siguen sin extraerse de ese documento | Completar cita formal (autor, año) y extraer fecha/instrumento/responsable al redactar la tesis |
 | DAT-05 | Los nombres de materiales pueden variar | Auditar correspondencia exacta antes de normalizar |
 
 Son hallazgos de inspección estática, no prueba de fallos en todos los casos.
 
 ## 8. Condiciones para validar el catálogo
 
-Se requiere: (1) plano o ficha de levantamiento que respalde dimensiones y asignación de aulas; (2) evidencia de materiales y elementos adheridos; (3) fuente verificable de coeficientes por banda; (4) criterio de ocupación y mobiliario; (5) unidades y precisión de medición; (6) revisión de rangos, duplicados, áreas y claves; y (7) aprobación del responsable del levantamiento y del equipo académico.
+Se requiere: (1) ~~plano o ficha de levantamiento que respalde dimensiones y asignación de aulas~~ — **identificado (2026-11-29):** Documento Base "Evaluación de las condiciones acústicas" del Bloque H y su publicación en Dialnet (ID 10417103), ver §1.1; falta solo completar la cita formal; (2) evidencia de materiales y elementos adheridos; (3) fuente verificable de coeficientes por banda; (4) criterio de ocupación y mobiliario; (5) unidades y precisión de medición; (6) revisión de rangos, duplicados, áreas y claves; y (7) aprobación del responsable del levantamiento y del equipo académico.
 
 Hasta completar estas condiciones, el estado correcto es **catálogo de configuración implementada con procedencia física y bibliográfica pendiente de trazabilidad**.
 
