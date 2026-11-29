@@ -159,4 +159,15 @@ Antes de insertar texto nuevo en el manuscrito:
 5. revisar con el equipo académico;
 6. actualizar figuras, tablas, referencias cruzadas y bibliografía asociadas.
 
+## 8. Extensiones futuras del proyecto
+
+Existe una propuesta técnica de extensión móvil (Android/iOS), evaluada el
+2026-11-29 y documentada en
+`docs/01_Arquitectura_y_Desarrollo/FUTURE_MOBILE_APPLICATION.md`. **No está
+implementada, no modifica los objetivos del trabajo de grado y no debe
+presentarse como funcionalidad existente.** Se recomienda mencionarla
+brevemente en el capítulo de Recomendaciones o Trabajo Futuro del Word,
+cuando ese capítulo se redacte, remitiendo al documento técnico en vez de
+repetir su contenido aquí.
+
 Este documento es una matriz de trabajo. No reemplaza ni modifica el Word académico.

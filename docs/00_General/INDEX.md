@@ -30,6 +30,7 @@ Cuando algo no esté demostrado, identificarlo como **POR VALIDAR**, **PENDIENTE
 - [NAMING_AND_TRACEABILITY.md](../01_Arquitectura_y_Desarrollo/NAMING_AND_TRACEABILITY.md): identificadores y trazabilidad.
 - [DEPENDENCIES.md](../01_Arquitectura_y_Desarrollo/DEPENDENCIES.md): dependencias y entorno.
 - [ACCOUNTING_MODEL.md](../01_Arquitectura_y_Desarrollo/ACCOUNTING_MODEL.md): documento heredado; pertinencia por confirmar.
+- [FUTURE_MOBILE_APPLICATION.md](../01_Arquitectura_y_Desarrollo/FUTURE_MOBILE_APPLICATION.md): propuesta de extensión móvil (Android/iOS) — no implementada, planificación para una fase posterior al trabajo de grado.
 
 ### 02_Modelo_Acustico_y_Datos — Dominio científico y datos
 - [ACOUSTIC_MODEL.md](../02_Modelo_Acustico_y_Datos/ACOUSTIC_MODEL.md): formulación, parámetros y comportamiento acústico.
