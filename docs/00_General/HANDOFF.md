@@ -47,10 +47,10 @@ Claude debe comenzar por:
 2.  verificar rama y remoto;
 3.  leer `CLAUDE.md`;
 4.  leer `AI_RULES.md`;
-5.  leer `docs/PROJECT_CONTEXT.md`;
-6.  leer `docs/CURRENT_STATE.md`;
-7.  leer `docs/ARCHITECTURE.md`;
-8.  leer `docs/ACOUSTIC_MODEL.md`;
+5.  leer `docs/00_General/PROJECT_CONTEXT.md`;
+6.  leer `docs/00_General/CURRENT_STATE.md`;
+7.  leer `docs/01_Arquitectura_y_Desarrollo/ARCHITECTURE.md`;
+8.  leer `docs/02_Modelo_Acustico_y_Datos/ACOUSTIC_MODEL.md`;
 9.  hacer un mapa de dependencias;
 10. identificar puntos de entrada;
 11. identificar código duplicado;
@@ -72,7 +72,7 @@ una conversación anterior.
 ## Próximos pasos (actualizado 2026-09-18)
 
 **Reportes PDF (UX-07, 2026-09-19):** estandarizados en
-`Datos/utils/reportePDF.py`; ver `docs/REPORTS.md` antes de tocarlos.
+`Datos/utils/reportePDF.py`; ver `docs/03_Modulos_y_Requisitos/REPORTS.md` antes de tocarlos.
 Pendiente de revisión visual del equipo (sin commit al cierre de esta
 sesión).
 
@@ -81,16 +81,16 @@ referencia visual.
 
 1. **Módulo 2 — Inteligibilidad**: ✅ cerrado visualmente (bloque M2-UX,
    2026-10-11). Formulario con barra superior/inferior y botón "Atrás"
-   alineados al patrón de `docs/UI_INVENTORY.md`, flechas de los 5
+   alineados al patrón de `docs/04_Interfaz_y_Recursos/UI_INVENTORY.md`, flechas de los 5
    `QDoubleSpinBox` corregidas, validación inline (no bloqueante), y
    pantalla de resultados propia (`Vista/ventResultadosInteligibilidad.py`,
    ya no `QMessageBox`) con la escala de %ALCons de 6 niveles (D-019)
-   visible junto al resultado. Detalle completo en `docs/CHANGELOG.md`.
+   visible junto al resultado. Detalle completo en `docs/06_Historial_y_Decisiones/CHANGELOG.md`.
    Pendiente, señalado pero no resuelto en este bloque: verificar en
    pantalla real la responsividad de las 3 columnas del formulario
    (`frame_GuiaValores`/`frame_form`/`frame_escala`) en ventanas angostas;
    dos iconos opcionales recomendados (`distanciaPeople.png`, `info.png`,
-   ver `docs/RESOURCES.md`) sin implementar, exigirían tocar
+   ver `docs/04_Interfaz_y_Recursos/RESOURCES.md`) sin implementar, exigirían tocar
    `frame_GuiaValores`.
 2. **Módulo 3 — Base de Datos**: ✅ cerrado visualmente (auditoría +
    bloque M3-UX, 2026-10-11). Validación inline junto al ComboBox (ya no
@@ -98,9 +98,9 @@ referencia visual.
    existía; construido en Python sin tocar `infoBD.ui`), ambos al mismo
    patrón de M1/M2. Resultados: sigue reutilizando `VentanaGraficaRT` (la
    de Módulo 1), decisión correcta, no una carencia. Detalle completo en
-   `docs/UI_INVENTORY.md`.
+   `docs/04_Interfaz_y_Recursos/UI_INVENTORY.md`.
    Pendiente real: icono temático propio (hoy `logoBN.png`); considerar
-   `base-de-datos.png` (`RESOURCES.md`) cuando el equipo lo aporte. De
+   `base-de-datos.png` (`docs/04_Interfaz_y_Recursos/RESOURCES.md`) cuando el equipo lo aporte. De
    menor prioridad, sin resolver a propósito (bajo riesgo de cambiar algo
    visualmente sin necesidad): migrar `frameTop`/`frameBottom` a los
    helpers de `estilo.py`.
@@ -109,15 +109,15 @@ referencia visual.
    funciona en Wayland), maximizar/restaurar corregido (usa
    `isMaximized()` directamente), y cursor de redimensión al pasar por el
    borde antes de hacer clic. Todo en `Vista/ventanaBarraTitulo.py`
-   (commits `e1adca8`, `13efea8`). Detalle completo en `docs/CHANGELOG.md`
-   y `docs/DECISIONS.md`.
+   (commits `e1adca8`, `13efea8`). Detalle completo en `docs/06_Historial_y_Decisiones/CHANGELOG.md`
+   y `docs/06_Historial_y_Decisiones/DECISIONS.md`.
 4. **Feedback al guardar el PDF**: ✅ implementada (D-017, 2026-10-11).
    `ReportePDF.reporte_tiempo_reverberacion` (M1 y M3) ya muestra el mismo
    `QMessageBox` de éxito/error que ya tenía `reporte_inteligibiliad` (M2).
-   Detalle en `docs/CHANGELOG.md` y `docs/DECISIONS.md`.
+   Detalle en `docs/06_Historial_y_Decisiones/CHANGELOG.md` y `docs/06_Historial_y_Decisiones/DECISIONS.md`.
 5. **Iconos**: el equipo agrega los recursos que vea necesarios en
-   `Recursos/iconos/` y los registra en `docs/RESOURCES.md` (sección 8).
-6. Pendientes P3 del Módulo 1 en `docs/CHANGELOG.md` (eje logarítmico del
+   `Recursos/iconos/` y los registra en `docs/04_Interfaz_y_Recursos/RESOURCES.md` (sección 8).
+6. Pendientes P3 del Módulo 1 en `docs/06_Historial_y_Decisiones/CHANGELOG.md` (eje logarítmico del
    gráfico, iconos de inicio/guardar, etc.).
 7. **Ayuda**: ✅ implementada V1 (2026-10-11). `botonAyuda` del Inicio
    (antes sin conectar) ahora abre `Vista/ventAyuda.py` (`VentanaAyuda`),
@@ -129,13 +129,13 @@ referencia visual.
    Responsive real (3→2→1 columnas, stepper/flujos de horizontal a
    vertical) verificado en 1920×1080, 1366×768, 800×600 y 500×800. No se
    tocó M1, M2, M3, el modelo, D-019, el PDF ni D-016. Detalle completo
-   en `docs/UI_INVENTORY.md`.
+   en `docs/04_Interfaz_y_Recursos/UI_INVENTORY.md`.
    Pendiente real, señalado a propósito para una fase posterior:
    refinamiento visual (consistencia de fondo/superficie, transparencias
    y bordes entre componentes) y ampliación de contenido — no bloqueante.
 
 Reglas vigentes para continuar: no tocar fórmulas ni datos; reutilizar antes
 de crear (estilos, iconos, constantes); sin emojis; ajustes por código sin
-regenerar `.ui` (D-011); verificar tras cada bloque (`docs/TESTING.md`); no
+regenerar `.ui` (D-011); verificar tras cada bloque (`docs/05_Calidad_y_Validacion/TESTING.md`); no
 hacer commit sin revisión visual del usuario.
 

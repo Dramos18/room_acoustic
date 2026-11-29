@@ -66,12 +66,12 @@ Cuando algo no esté demostrado, identificarlo como **POR VALIDAR**, **PENDIENTE
 
 ## Reglas de mantenimiento
 
-- Registrar cambios técnicos relevantes en `06_Historial_y_Decisiones/CHANGELOG.md`.
-- Registrar decisiones aprobadas en `06_Historial_y_Decisiones/DECISIONS.md`.
-- Actualizar `00_General/CURRENT_STATE.md` cuando cambie el estado funcional o técnico.
-- Actualizar `00_General/HANDOFF.md` al cambiar prioridades o el siguiente paso.
-- Actualizar `05_Calidad_y_Validacion/TESTING.md` cuando se incorporen pruebas o cambien procedimientos.
-- Actualizar `08_Alineacion_Academica/ACADEMIC_ALIGNMENT.md` cuando una implementación afecte la tesis.
+- Registrar cambios técnicos relevantes en `docs/06_Historial_y_Decisiones/CHANGELOG.md`.
+- Registrar decisiones aprobadas en `docs/06_Historial_y_Decisiones/DECISIONS.md`.
+- Actualizar `docs/00_General/CURRENT_STATE.md` cuando cambie el estado funcional o técnico.
+- Actualizar `docs/00_General/HANDOFF.md` al cambiar prioridades o el siguiente paso.
+- Actualizar `docs/05_Calidad_y_Validacion/TESTING.md` cuando se incorporen pruebas o cambien procedimientos.
+- Actualizar `docs/08_Alineacion_Academica/ACADEMIC_ALIGNMENT.md` cuando una implementación afecte la tesis.
 - Mantener una única fuente detallada por tema y enlazarla desde los demás documentos; evitar duplicación.
 - Al mover documentos, actualizar enlaces Markdown y referencias de ruta en toda la carpeta.
 

@@ -5,8 +5,8 @@ recursos de estilo definidos en código), verificado contra el código real
 el 2026-09-18, más una lista de iconos que podrían necesitarse en el
 futuro.
 
-Documentos relacionados: `docs/UI_INVENTORY.md` (pantallas y patrón visual),
-`docs/DECISIONS.md` (D-013, regla de iconos) y `docs/CHANGELOG.md`.
+Documentos relacionados: `docs/04_Interfaz_y_Recursos/UI_INVENTORY.md` (pantallas y patrón visual),
+`docs/06_Historial_y_Decisiones/DECISIONS.md` (D-013, regla de iconos) y `docs/06_Historial_y_Decisiones/CHANGELOG.md`.
 
 ## 1. Reglas
 
@@ -39,7 +39,7 @@ Documentos relacionados: `docs/UI_INVENTORY.md` (pantallas y patrón visual),
 3. Actualizar la tabla de la sección 8 (registro) o avisar; al integrarlo se
    referencia por código con la ruta relativa `../Recursos/iconos/<archivo>`
    (la aplicación se ejecuta con directorio de trabajo `Vista/`).
-4. Registrar la integración en `docs/CHANGELOG.md`.
+4. Registrar la integración en `docs/06_Historial_y_Decisiones/CHANGELOG.md`.
 
 ## 3. Iconos existentes (`Recursos/iconos/`)
 
@@ -91,7 +91,7 @@ huérfanos ni código muerto).
 | `tipografia.py` | Tamaños con nombre (pt): `TITULO_PANTALLA` 18, `TITULO` 20, `VALOR` 24, `SUBTITULO` 13, `CUERPO` 11, `AUXILIAR` 9 |
 | `estilo.py` | Hojas QSS heredadas (`estiloObjeto`, `estiloWarning`, `estiloFrameRT` —no se aplica—, `estiloTree` —sin uso—) y componentes compartidos: `estiloBotonAtras`, `estiloBarraSuperior(nombre)`, `estiloBarraInferior(nombre, primario, compacto)`, `estiloTarjeta(nombre, fondo, borde)`, `estiloTexto(pt, color, negrita)` |
 
-Los `.ui` activos y huérfanos están en `docs/UI_INVENTORY.md`.
+Los `.ui` activos y huérfanos están en `docs/04_Interfaz_y_Recursos/UI_INVENTORY.md`.
 
 ## 6. Observaciones
 
@@ -133,7 +133,7 @@ para completar un bloque de trabajo. Ninguno se crea sin aprobación.
 | `ayuda.png` | Botón "Ayuda" de Inicio, cuando se conecte la sección de ayuda | `?` de texto | Opcional | Baja |
 | `iniciar.png` (▶) | Botón "Iniciar Análisis" de Inicio | `▶` de texto | Opcional | Baja |
 | `informacion.png` | Ayuda contextual junto a criterios (p. ej. Tr MID ≤ 0.8 s) o nota "no calculada" | Tooltip / texto | Opcional | Baja |
-| `exito.png` / `error.png` | Mensajes al guardar el reporte (propuesta pendiente en `CHANGELOG.md`) | No hay mensaje | Opcional, ligado a esa propuesta | Baja |
+| `exito.png` / `error.png` | Mensajes al guardar el reporte (propuesta pendiente en `docs/06_Historial_y_Decisiones/CHANGELOG.md`) | No hay mensaje | Opcional, ligado a esa propuesta | Baja |
 | `aula.png` | Encabezado de sección en Base de Datos | Texto | Opcional | Baja |
 | `superficie-*.png` (6) | Marcas de las tarjetas de superficie de Base de Datos | Glifos `▣ ◧ ◨ ▬ ▲` | Opcional | Baja |
 | `objetos.png` | Encabezado "Objetos adicionales" | Glifo `◈` | Opcional | Baja |

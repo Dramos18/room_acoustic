@@ -5,7 +5,7 @@
 `Datos/utils/reportePDF.py::ReportePDF.reporte_tiempo_reverberacion` (usada
 por M1 y M3, vía `VentanaGraficaRT`) no informaba éxito ni error al guardar
 el PDF, a diferencia de `reporte_inteligibiliad` (M2), que sí lo hacía. Se
-cierra la brecha señalada en D-017 (`docs/DECISIONS.md`).
+cierra la brecha señalada en D-017 (`docs/06_Historial_y_Decisiones/DECISIONS.md`).
 
 - El cuerpo del método se envolvió en `try/except Exception`, con el mismo
   patrón que ya usaba `reporte_inteligibiliad`: `QMessageBox.Information`
@@ -19,7 +19,7 @@ cierra la brecha señalada en D-017 (`docs/DECISIONS.md`).
 - Cancelar el diálogo de guardado sigue sin mostrar ningún mensaje ni crear
   archivo (comportamiento ya existente, verificado sin cambios).
 - **Pruebas**: script con `QFileDialog.getSaveFileName` y `QMessageBox.exec`
-  simulados (mismo criterio que `docs/TESTING.md` §8), contra un resultado
+  simulados (mismo criterio que `docs/05_Calidad_y_Validacion/TESTING.md` §8), contra un resultado
   real de `calcular_resultados` (Salón tipo 1): (a) guardado exitoso →
   PDF con cabecera `%PDF-` y `QMessageBox.Information` con la ruta correcta;
   (b) ruta en directorio inexistente → no crea archivo, `QMessageBox.Critical`
@@ -58,7 +58,7 @@ D-011). D-019 (clasificación de %ALCons) no se modificó.
     formulario de RT; el mensaje ahora nombra cada campo inválido en vez de
     un texto genérico. De paso se corrige el tope superior del coeficiente
     de absorción (antes solo exigía `> 0`; ahora `0 < α ≤ 1`, coherente con
-    `docs/REQUIREMENTS.md`) — una corrección que la auditoría anterior daba
+    `docs/03_Modulos_y_Requisitos/REQUIREMENTS.md`) — una corrección que la auditoría anterior daba
     por hecha pero no estaba implementada.
   - Cabecera y pie: reemplazados los estilos inline por los helpers
     centralizados (`estiloBarraSuperior`, `estiloBotonAtras`,
@@ -81,7 +81,7 @@ D-011). D-019 (clasificación de %ALCons) no se modificó.
   valores") como mejoras opcionales de bajo costo; no se implementaron en
   este bloque porque exigirían reestructurar `frame_GuiaValores` (más
   invasivo que lo demás de este bloque) — quedan documentadas en
-  `docs/RESOURCES.md` para un bloque de pulido visual posterior.
+  `docs/04_Interfaz_y_Recursos/RESOURCES.md` para un bloque de pulido visual posterior.
 - **Pruebas**: validación (todos los campos en 0, coeficiente > 1, caso
   válido); navegación completa a través de la app real
   (`VentanaPrincipal` → Iniciar análisis → Inteligibilidad → Resultados →
@@ -121,11 +121,11 @@ PDF, la navegación ni ningún otro módulo.
   idénticos a antes de este bloque (ninguno cruza un umbral que cambió, así
   que su clasificación textual tampoco cambió); PDF se sigue generando;
   arranque e imports sin excepciones. Detalle en
-  `docs/ALCONS_CLASSIFICATION_REVIEW.md` §15.
-- **Documentación**: `docs/DECISIONS.md` (D-019 marcada como implementada;
+  `docs/02_Modelo_Acustico_y_Datos/ALCONS_CLASSIFICATION_REVIEW.md` §15.
+- **Documentación**: `docs/06_Historial_y_Decisiones/DECISIONS.md` (D-019 marcada como implementada;
   D-018 anotada como antecedente de los umbrales que usó antes de D-019),
-  `docs/ACOUSTIC_MODEL.md` §5, `docs/REPORTS.md` y `docs/REQUIREMENTS.md`
-  actualizados con los nuevos números; `docs/ALCONS_CLASSIFICATION_REVIEW.md`
+  `docs/02_Modelo_Acustico_y_Datos/ACOUSTIC_MODEL.md` §5, `docs/03_Modulos_y_Requisitos/REPORTS.md` y `docs/03_Modulos_y_Requisitos/REQUIREMENTS.md`
+  actualizados con los nuevos números; `docs/02_Modelo_Acustico_y_Datos/ALCONS_CLASSIFICATION_REVIEW.md`
   actualizada de punta a punta (ya no describe una propuesta pendiente, sino
   la decisión implementada, manteniendo la distinción entre lo que viene de
   la fuente bibliográfica y lo que es decisión operativa del proyecto).
@@ -137,8 +137,8 @@ PDF, la navegación ni ningún otro módulo.
 ## 2026-10-11 — Criterio operativo de clasificación del %ALCons (D-019): solo documentación
 
 Ningún archivo de código, `.ui` ni PDF se modificó. Se registró el análisis
-metodológico y la decisión en `docs/ALCONS_CLASSIFICATION_REVIEW.md` (nuevo)
-y `docs/DECISIONS.md` (D-019): el equipo aprobó un criterio operativo de 6
+metodológico y la decisión en `docs/02_Modelo_Acustico_y_Datos/ALCONS_CLASSIFICATION_REVIEW.md` (nuevo)
+y `docs/06_Historial_y_Decisiones/DECISIONS.md` (D-019): el equipo aprobó un criterio operativo de 6
 categorías para el %ALCons (límites 1,4/4,8/11,4/24,2/46,5), distinguiendo
 explícitamente qué proviene de la fuente bibliográfica consultada (Duran
 Uron et al., 2025) y qué es decisión propia del proyecto (cierre de huecos
@@ -146,19 +146,19 @@ entre categorías, categoría "Crítico"). **No implementado todavía**: el
 código (`Modelo/alcons2.py`), el PDF (`Datos/utils/reportePDF.py`) y el
 panel estático del formulario de Inteligibilidad siguen con sus escalas
 actuales, ya documentadas como distintas entre sí. Notas de coherencia
-añadidas (sin cambiar lo que describen) en `docs/ACOUSTIC_MODEL.md` §5,
-`docs/REPORTS.md` y `docs/REQUIREMENTS.md` (RF-07). Se registró además,
+añadidas (sin cambiar lo que describen) en `docs/02_Modelo_Acustico_y_Datos/ACOUSTIC_MODEL.md` §5,
+`docs/03_Modulos_y_Requisitos/REPORTS.md` y `docs/03_Modulos_y_Requisitos/REQUIREMENTS.md` (RF-07). Se registró además,
 como fuente de referencia para futuras investigaciones (sin usarla para
 justificar esta decisión), el documento de Rodríguez Barraza y Jimeno
 Martínez (2020) sobre el Bloque H. El Bloque 2 (Inteligibilidad, UI) sigue
-en pausa hasta que se apruebe la implementación (ver `docs/HANDOFF.md`).
+en pausa hasta que se apruebe la implementación (ver `docs/00_General/HANDOFF.md`).
 
 ## 2026-09-19 — UX-07: estandarización visual de los reportes PDF
 
 Solo `Datos/utils/reportePDF.py` (más documentación). Sin cambios en fórmulas,
 RT60/Sabine/Eyring/%ALCONS/Peutz, resultados, estructuras de datos, nombres
 públicos, firmas, flujo de guardado ni número de páginas de los casos normales
-(3, 4 y 1). Sistema descrito en `docs/REPORTS.md`; decisión D-018.
+(3, 4 y 1). Sistema descrito en `docs/03_Modulos_y_Requisitos/REPORTS.md`; decisión D-018.
 
 - **Encabezado único** `_header` (logo blanco `logoBN.png` a la izquierda,
   título, subtítulo y fecha en líneas separadas): el logo ya no se superpone a
@@ -167,7 +167,7 @@ públicos, firmas, flujo de guardado ni número de páginas de los casos normale
 - **Marca de agua retirada** del flujo; `_marca_agua` se conserva documentada
   y sin uso.
 - **%ALCONS de 6 niveles** (Excelente/Buena/Regular/Pobre/Mala/Crítico) con
-  los límites de `docs/ACOUSTIC_MODEL.md` §5; antes la barra tenía 5 niveles
+  los límites de `docs/02_Modelo_Acustico_y_Datos/ACOUSTIC_MODEL.md` §5; antes la barra tenía 5 niveles
   hasta 20 %. `_bloque_alcons` compartido por el reporte independiente y la
   página 4 del RT. Se añadió el color del 6.º nivel (Crítico).
 - **Ancho útil común (468 pt)** para tablas, tarjetas y filetes (antes
@@ -188,7 +188,7 @@ públicos, firmas, flujo de guardado ni número de páginas de los casos normale
 - **Cambios de texto a revisar**: "≤ 0.8 s" pasó a "menor o igual a 0.8 s"
   (Helvetica estándar no tiene `≤`); el %ALCONS "Crítico" ahora tiene su propio
   color. Los parámetros del cálculo se imprimen con unidad.
-- Pruebas (`docs/TESTING.md`, punto 8): 23 salones y casos de contenido largo
+- Pruebas (`docs/05_Calidad_y_Validacion/TESTING.md`, punto 8): 23 salones y casos de contenido largo
   sin desbordes ni solapes; números del PDF idénticos al modelo; escala
   idéntica a `evaluar_alcons` en 288 valores; revisión visual rasterizada.
 - No incluido a propósito: feedback al guardar (D-017).
@@ -329,13 +329,13 @@ de la aplicación.
 
 ### Documentación (misma fecha)
 
-Nuevo `docs/RESOURCES.md` (inventario verificado de iconos/GIF/estilos,
+Nuevo `docs/04_Interfaz_y_Recursos/RESOURCES.md` (inventario verificado de iconos/GIF/estilos,
 reglas, formato para nuevos iconos y lista viva de iconos que podrían
-necesitarse). Actualizados: `REQUIREMENTS.md` (requisitos de interfaz
-RNF-UI-01 a 11 y de entorno), `DECISIONS.md` (D-011 a D-017),
-`CURRENT_STATE.md`, `HANDOFF.md` (próximos pasos), `TESTING.md`
-(procedimiento de verificación de UI), `DEPENDENCIES.md` (entorno Linux;
-`requirements.txt` sin cambios), `UI_INVENTORY.md` y `MANIFEST.json`.
+necesitarse). Actualizados: `docs/03_Modulos_y_Requisitos/REQUIREMENTS.md` (requisitos de interfaz
+RNF-UI-01 a 11 y de entorno), `docs/06_Historial_y_Decisiones/DECISIONS.md` (D-011 a D-017),
+`docs/00_General/CURRENT_STATE.md`, `docs/00_General/HANDOFF.md` (próximos pasos), `docs/05_Calidad_y_Validacion/TESTING.md`
+(procedimiento de verificación de UI), `docs/01_Arquitectura_y_Desarrollo/DEPENDENCIES.md` (entorno Linux;
+`requirements.txt` sin cambios), `docs/04_Interfaz_y_Recursos/UI_INVENTORY.md` y `MANIFEST.json`.
 
 ### Pendiente (P3, no implementado)
 
@@ -368,7 +368,7 @@ cambio de firma/lógica de esa función.
 ## 2026-09-14 — UI/UX: responsividad + auditoría profunda de checkbox/ComboBox/navegación
 
 Dos fases de trabajo sobre `Vista/`, aprobadas por bloques pequeños y
-verificadas tras cada uno (ver `docs/UI_INVENTORY.md` para el inventario
+verificadas tras cada uno (ver `docs/04_Interfaz_y_Recursos/UI_INVENTORY.md` para el inventario
 de `.ui` activos/huérfanos que sirvió de base). No se tocó ninguna
 fórmula, cálculo, dato de las 23 aulas, ni la arquitectura MVC+S. No se
 modificó ningún `.ui` directamente: todos los ajustes se aplicaron por

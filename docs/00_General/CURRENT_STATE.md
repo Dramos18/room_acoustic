@@ -101,7 +101,7 @@ debe auditarse antes de eliminarla.
     legacy/de prueba hasta validarlo.
 4.  ~~`Modelo/calculoRT2.py` contiene una construcción `ValueError(...)`
     sin `raise` en la validación del área de objetos adheridos; requiere
-    revisión.~~ **Corregido 2026-09-13** (ver `docs/CHANGELOG.md`).
+    revisión.~~ **Corregido 2026-09-13** (ver `docs/06_Historial_y_Decisiones/CHANGELOG.md`).
 5.  Existen varios `print()` de diagnóstico en lógica de aplicación;
     deben limpiarse gradualmente sin ocultar errores.
 6.  Debe verificarse la gestión de rutas de recursos para ejecución
@@ -118,7 +118,7 @@ modificar inmediatamente el código.
   matplotlib, reportlab, versiones fijadas y probadas en Linux).
 - Se corrigió `Modelo/excel.py` (separadores de ruta `\\` → `os.path.join`
   con segmentos) para que la carga de Excel funcione en Linux; ver
-  `docs/CHANGELOG.md`.
+  `docs/06_Historial_y_Decisiones/CHANGELOG.md`.
 - Sigue sin existir carpeta `tests/`. Sigue sin existir `pyproject.toml`
   (no se ha decidido adoptarlo).
 - El punto 3 de esta sección (`prueba.py` legacy) sigue vigente y sin
@@ -128,9 +128,9 @@ modificar inmediatamente el código.
 
 - Módulo 1 (Tiempo de Reverberación) cerrado visualmente: formulario
   (referencia de calidad) → resultados → guardar PDF. Estructura de la
-  pantalla de resultados y patrón compartido: `docs/UI_INVENTORY.md`.
+  pantalla de resultados y patrón compartido: `docs/04_Interfaz_y_Recursos/UI_INVENTORY.md`.
 - Estilos reutilizables en `Recursos/estilos/` (`estilo.py`, `paleta.py`,
-  `tipografia.py`); recursos gráficos inventariados en `docs/RESOURCES.md`.
+  `tipografia.py`); recursos gráficos inventariados en `docs/04_Interfaz_y_Recursos/RESOURCES.md`.
 - Corregidos: `plt.show()` que abría una ventana extra y bloqueaba el flujo;
   aviso `Unknown property box-shadow` (origen en `vistaGraficaRT.ui/.py`);
   regresión de stretch que dejaba bandas vacías en resultados y Base de
@@ -141,19 +141,19 @@ modificar inmediatamente el código.
   al patrón del Módulo 1 (botones "Ir al Inicio" aún con chevron, encabezados,
   barras, iconos de módulo).
 - Pendientes: mover/redimensionar/maximizar la ventana (D-016), feedback al
-  guardar el PDF (D-017), iconos nuevos opcionales (`RESOURCES.md`), P3 de
-  `CHANGELOG.md`.
+  guardar el PDF (D-017), iconos nuevos opcionales (`docs/04_Interfaz_y_Recursos/RESOURCES.md`), P3 de
+  `docs/06_Historial_y_Decisiones/CHANGELOG.md`.
 - Resultados numéricos: sin cambios (23 salones idénticos al commit anterior
   a los ajustes de resultados).
 - Sigue sin existir carpeta `tests/`; la verificación de UI es un
-  procedimiento manual reproducible (`docs/TESTING.md`).
+  procedimiento manual reproducible (`docs/05_Calidad_y_Validacion/TESTING.md`).
 
 ## Actualización 2026-09-19 — Reportes PDF (UX-07)
 
 - Reportes RT (3/4 páginas) e Inteligibilidad (1 página) estandarizados:
   encabezado único con logo blanco, sin marca de agua, ortografía corregida,
   escala de %ALCONS de 6 niveles igual a la del modelo, tablas con ajuste de
-  texto y paginación. Ver `docs/REPORTS.md`.
+  texto y paginación. Ver `docs/03_Modulos_y_Requisitos/REPORTS.md`.
 - Sin cambios en modelo, datos ni firmas. Feedback al guardar (D-017) sigue
   pendiente. Revisión visual de los PDF por el equipo: POR VALIDAR.
 
@@ -161,16 +161,16 @@ modificar inmediatamente el código.
 
 - **D-019**: clasificación operativa de %ALCons de 6 categorías
   (1,4/4,8/11,4/24,2/46,5) implementada en `Modelo/alcons2.py`,
-  `Datos/utils/reportePDF.py` y la interfaz. Ver `docs/DECISIONS.md` y
-  `docs/ALCONS_CLASSIFICATION_REVIEW.md`.
+  `Datos/utils/reportePDF.py` y la interfaz. Ver `docs/06_Historial_y_Decisiones/DECISIONS.md` y
+  `docs/02_Modelo_Acustico_y_Datos/ALCONS_CLASSIFICATION_REVIEW.md`.
 - **Módulo 2 (Inteligibilidad)**: cerrado visualmente (bloque M2-UX, mismo
   nivel que el Módulo 1). Pantalla de resultados propia
   (`Vista/ventResultadosInteligibilidad.py`), ya no `QMessageBox`; flechas
   de SpinBox corregidas; validación inline; helpers de estilo centralizados.
-  Ver `docs/CHANGELOG.md`.
+  Ver `docs/06_Historial_y_Decisiones/CHANGELOG.md`.
 - Módulo 3 (Base de Datos) sigue pendiente de alinear según
-  `docs/HANDOFF.md`. D-016 (mover, redimensionar, maximizar/restaurar la
+  `docs/00_General/HANDOFF.md`. D-016 (mover, redimensionar, maximizar/restaurar la
   ventana) y D-017 (feedback al guardar el PDF de RT) ya fueron
-  implementados (2026-10-11); ver `docs/DECISIONS.md`.
+  implementados (2026-10-11); ver `docs/06_Historial_y_Decisiones/DECISIONS.md`.
 - Resultados numéricos: sin cambios (23 salones idénticos; Sabine/Eyring y
   %ALCons numérico verificados contra el commit anterior a D-019).

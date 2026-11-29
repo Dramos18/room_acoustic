@@ -100,7 +100,7 @@ son la fuente única. Antes de crear un estilo, color o tamaño se busca ahí.
 
 Un icono se reutiliza solo si realmente representa la acción o entidad. Si no
 existe uno adecuado no se pone otro para llenar el espacio: se documenta en
-`docs/RESOURCES.md` y el equipo proporciona el recurso. Preferencia por
+`docs/04_Interfaz_y_Recursos/RESOURCES.md` y el equipo proporciona el recurso. Preferencia por
 iconografía mínima, coherente y funcional.
 
 **Estado:** Aprobada.
@@ -120,7 +120,7 @@ conclusión) y un bloque independiente de "Inteligibilidad del Habla". El
 gráfico se centra verticalmente respecto al contenido. Matiz conocido: si el
 panel es más alto que la ventana (p. ej. 1366×768) el gráfico queda
 desplazado hacia abajo en la primera pantalla; alternativa documentada en
-`CHANGELOG.md`.
+`docs/06_Historial_y_Decisiones/CHANGELOG.md`.
 
 **Estado:** Aprobada (el matiz queda a criterio del equipo).
 
@@ -128,7 +128,7 @@ desplazado hacia abajo en la primera pantalla; alternativa documentada en
 
 `VentanaConBarra` (frameless) mueve con `move()`, que no funciona en Wayland,
 y no tiene redimensionado. Se implementará como bloque propio con
-`startSystemMove()`/`startSystemResize()`; diagnóstico en `CHANGELOG.md`
+`startSystemMove()`/`startSystemResize()`; diagnóstico en `docs/06_Historial_y_Decisiones/CHANGELOG.md`
 (2026-09-18). Incluye corregir el estado inicial de `maximizado`.
 
 **Estado:** Implementada (2026-10-11) en `Vista/ventanaBarraTitulo.py`
@@ -140,14 +140,14 @@ pasar por el borde.
 ## D-017 — Feedback al guardar el reporte PDF
 
 `ReportePDF.reporte_tiempo_reverberacion` no informa éxito ni error (el de
-inteligibilidad sí). Propuesta en `CHANGELOG.md` (2026-09-18); requiere
+inteligibilidad sí). Propuesta en `docs/06_Historial_y_Decisiones/CHANGELOG.md` (2026-09-18); requiere
 aprobar el cambio de firma de esa función.
 
 **Estado:** Implementada (2026-10-11) en `Datos/utils/reportePDF.py`. El
 cuerpo de `reporte_tiempo_reverberacion` (usada por M1 y M3 vía
 `VentanaGraficaRT`) quedó envuelto en `try/except`, con el mismo
 `QMessageBox` de éxito/error que ya tenía `reporte_inteligibiliad` (M2). No
-hizo falta cambiar la firma del método. Detalle en `docs/CHANGELOG.md`.
+hizo falta cambiar la firma del método. Detalle en `docs/06_Historial_y_Decisiones/CHANGELOG.md`.
 
 ## D-018 — Sistema visual único para los reportes PDF
 
@@ -157,7 +157,7 @@ título, subtítulo y fecha en líneas separadas), pie, jerarquía de títulos, 
 compartido. Se retira la marca de agua del flujo (la función se conserva sin
 uso). La escala de %ALCONS del PDF tiene 6 niveles idénticos a
 `AlconsCalculator.evaluar_alcons`. Solo presentación: sin cambios en fórmulas,
-resultados, estructuras de datos ni firmas. Detalle en `docs/REPORTS.md`.
+resultados, estructuras de datos ni firmas. Detalle en `docs/03_Modulos_y_Requisitos/REPORTS.md`.
 
 **Estado:** Implementada; pendiente de revisión visual del equipo.
 
@@ -172,7 +172,7 @@ nada más de lo descrito aquí.
 
 El equipo aprobó como **criterio operativo del proyecto** una clasificación
 cualitativa de %ALCons de 6 categorías, documentada en detalle en
-`docs/ALCONS_CLASSIFICATION_REVIEW.md`:
+`docs/02_Modelo_Acustico_y_Datos/ALCONS_CLASSIFICATION_REVIEW.md`:
 
 ```
 0 % ≤ x ≤ 1,4 %      → Excelente
@@ -197,7 +197,7 @@ Esta clasificación **reemplazó** (2026-10-11) los umbrales anteriormente
 activos en `Modelo/alcons2.py::evaluar_alcons` y
 `Datos/utils/reportePDF.py::NIVELES_ALCONS` (1,4 / 5 / 11,4 / 24,4 / 47),
 cuyo origen no estaba documentado en el repositorio (ver
-`docs/ALCONS_CLASSIFICATION_REVIEW.md` §11).
+`docs/02_Modelo_Acustico_y_Datos/ALCONS_CLASSIFICATION_REVIEW.md` §11).
 
 **Implementación.** `Modelo/alcons2.py::evaluar_alcons` y
 `Datos/utils/reportePDF.py::NIVELES_ALCONS` usan ya los 6 niveles de esta
@@ -228,13 +228,13 @@ El criterio de transición entre los dos tramos del cálculo de %ALCons se fija 
 - Si r ≤ 3.16 · Dc, se utiliza la expresión de campo directo/reverberante definida en `Modelo/alcons2.py::calcular_alcons`.
 - Si r > 3.16 · Dc, se utiliza la expresión `%ALCons = 9 · TR`.
 
-**Fundamento de la decisión.** El código activo ya implementa 3.16. La revisión bibliográfica registrada en `docs/ALCONS_CLASSIFICATION_REVIEW.md` §3 identifica el mismo umbral en el artículo académico de 2025 localizado para el proyecto, que lo presenta como parte del modelo de Peutz a través de una referencia secundaria. El documento académico Word del proyecto consignaba 3.5 · Dc; para la versión del software aquí documentada, el equipo confirma 3.16 · Dc y deberá actualizar el manuscrito para evitar describir un comportamiento distinto al implementado.
+**Fundamento de la decisión.** El código activo ya implementa 3.16. La revisión bibliográfica registrada en `docs/02_Modelo_Acustico_y_Datos/ALCONS_CLASSIFICATION_REVIEW.md` §3 identifica el mismo umbral en el artículo académico de 2025 localizado para el proyecto, que lo presenta como parte del modelo de Peutz a través de una referencia secundaria. El documento académico Word del proyecto consignaba 3.5 · Dc; para la versión del software aquí documentada, el equipo confirma 3.16 · Dc y deberá actualizar el manuscrito para evitar describir un comportamiento distinto al implementado.
 
 **Alcance.** Esta decisión confirma el umbral de transición; no cambia ni vuelve a validar experimentalmente las ecuaciones, los parámetros ni la distancia crítica. La distancia crítica que utiliza el flujo activo sigue siendo `Dc = 0.21 · sqrt(V / TR_2000Hz)`, llamada desde `generar_reporte()`. La expresión `0.14 · sqrt(Q · R)` permanece definida en `calcular_distancia_critica()`, pero su llamada está comentada y no forma parte del flujo activo. No se declaran equivalentes ambas expresiones.
 
 **Consecuencias documentales.**
-- `docs/ACOUSTIC_MODEL.md` identifica el umbral y distingue la Dc activa de la alternativa no utilizada.
-- `docs/ACADEMIC_ALIGNMENT.md` deja de tratar 3.16 frente a 3.5 como una decisión técnica pendiente y registra la actualización requerida del Word.
-- `docs/SOFTWARE_VALIDATION.md` mantiene pendiente la validación matemática/experimental independiente y la verificación de las ecuaciones de Dc y R en sus fuentes primarias.
+- `docs/02_Modelo_Acustico_y_Datos/ACOUSTIC_MODEL.md` identifica el umbral y distingue la Dc activa de la alternativa no utilizada.
+- `docs/08_Alineacion_Academica/ACADEMIC_ALIGNMENT.md` deja de tratar 3.16 frente a 3.5 como una decisión técnica pendiente y registra la actualización requerida del Word.
+- `docs/05_Calidad_y_Validacion/SOFTWARE_VALIDATION.md` mantiene pendiente la validación matemática/experimental independiente y la verificación de las ecuaciones de Dc y R en sus fuentes primarias.
 
 **Estado:** Criterio de implementación confirmado por el equipo (2026-11-27). Revisión bibliográfica primaria y validación experimental: pendientes.

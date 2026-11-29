@@ -31,7 +31,7 @@ Cuando una tarea afecta software y tesis:
 
 1.  registrar cambio técnico;
 2.  informar impacto académico;
-3.  actualizar `docs/INTEGRATION.md`;
+3.  actualizar `docs/01_Arquitectura_y_Desarrollo/INTEGRATION.md`;
 4.  identificar capturas/tablas/resultados que podrían quedar obsoletos;
 5.  actualizar el Word solo después de validar el software.
 

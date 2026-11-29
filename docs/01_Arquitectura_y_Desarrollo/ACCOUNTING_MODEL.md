@@ -13,6 +13,6 @@ principal de Room Acoustic.
 El modelo relevante del proyecto es el **Acoustic Model**, documentado
 en:
 
-`docs/ACOUSTIC_MODEL.md`
+`docs/02_Modelo_Acustico_y_Datos/ACOUSTIC_MODEL.md`
 
 No utilizar este archivo como fuente para cálculos acústicos.

@@ -38,12 +38,12 @@ Debe permitir generar resultados en PDF.
 
 Los reportes comparten un mismo sistema visual (encabezado con logo, pie con
 paginación, tablas, escala de %ALCONS de 6 niveles idéntica a la del modelo,
-sin truncar textos ni invadir márgenes). Detalle en `docs/REPORTS.md`.
+sin truncar textos ni invadir márgenes). Detalle en `docs/03_Modulos_y_Requisitos/REPORTS.md`.
 
 Nota (2026-10-11, D-019): los límites de esa escala de 6 niveles siguen el
 criterio operativo vigente del proyecto (1.4/4.8/11.4/24.2/46.5), ya
-implementado en el modelo y en el PDF. Ver `docs/ALCONS_CLASSIFICATION_REVIEW.md`
-y `docs/DECISIONS.md`.
+implementado en el modelo y en el PDF. Ver `docs/02_Modelo_Acustico_y_Datos/ALCONS_CLASSIFICATION_REVIEW.md`
+y `docs/06_Historial_y_Decisiones/DECISIONS.md`.
 
 ### RF-08 — Visualización
 
@@ -84,7 +84,7 @@ Estos criterios no deben relajarse sin una decisión académica explícita.
 Añadidos el 2026-09-18 a partir de la auditoría de UX y del cierre visual del
 Módulo 1. Son decisiones del equipo de desarrollo, **no** provienen del Word
 vigente: `POR VALIDAR` con el compañero de documentación antes de citarlos
-en la tesis. Cada uno indica cómo se verifica (ver `docs/TESTING.md`).
+en la tesis. Cada uno indica cómo se verifica (ver `docs/05_Calidad_y_Validacion/TESTING.md`).
 
 | ID | Requisito | Verificación |
 |---|---|---|
@@ -95,19 +95,19 @@ en la tesis. Cada uno indica cómo se verifica (ver `docs/TESTING.md`).
 | RNF-UI-05 | El gráfico crece con la ventana conservando su relación de aspecto y se centra verticalmente; la tabla no crece más allá de sus filas | Capturas; `pixmap` sin deformación |
 | RNF-UI-06 | Una acción de guardar/generar no bloquea ni abre ventanas extra: no se llama a `plt.show()` en el flujo de la aplicación | Flujo real con el backend por defecto de matplotlib |
 | RNF-UI-07 | Los cálculos acústicos no cambian por ajustes de interfaz | Comparación de los 23 salones contra el commit anterior |
-| RNF-UI-08 | Sin emojis como recurso visual; iconografía mínima, coherente y funcional (`docs/RESOURCES.md`) | Búsqueda de emojis en la vista |
+| RNF-UI-08 | Sin emojis como recurso visual; iconografía mínima, coherente y funcional (`docs/04_Interfaz_y_Recursos/RESOURCES.md`) | Búsqueda de emojis en la vista |
 | RNF-UI-09 | Sin advertencias de Qt en terminal durante el flujo del Módulo 1 (p. ej. `Unknown property ...`) | Manejador de mensajes de Qt con traza |
 | RNF-UI-10 | Estilos, colores y tamaños de texto reutilizables se definen una sola vez en `Recursos/estilos/` (`estilo.py`, `paleta.py`, `tipografia.py`); no se duplican por pantalla | Revisión de código |
-| RNF-UI-11 | Componentes consistentes entre módulos: botón "Atrás" 42×42 con icono 22×22, botón principal 224×34 con estados hover/pressed/disabled, flechas de ComboBox/SpinBox, checkbox con ✓ | Inspección de capturas y de `docs/UI_INVENTORY.md` |
+| RNF-UI-11 | Componentes consistentes entre módulos: botón "Atrás" 42×42 con icono 22×22, botón principal 224×34 con estados hover/pressed/disabled, flechas de ComboBox/SpinBox, checkbox con ✓ | Inspección de capturas y de `docs/04_Interfaz_y_Recursos/UI_INVENTORY.md` |
 
 Mover, redimensionar y maximizar/restaurar la ventana (D-016) y el feedback
 al guardar el PDF (D-017) ya están implementados (2026-10-11); ver
-`docs/DECISIONS.md` y `docs/HANDOFF.md`. Pendiente de definir formalmente
+`docs/06_Historial_y_Decisiones/DECISIONS.md` y `docs/00_General/HANDOFF.md`. Pendiente de definir formalmente
 como RNF-UI si el equipo decide formalizarlos.
 
 ## Requisitos de ejecución (entorno)
 
-Ver `docs/DEPENDENCIES.md` para versiones y `requirements.txt` para
+Ver `docs/01_Arquitectura_y_Desarrollo/DEPENDENCIES.md` para versiones y `requirements.txt` para
 instalación reproducible. Resumen: Python 3.13, PySide6, pandas, openpyxl,
 matplotlib, reportlab. Los ajustes de UI de 2026-09-13/18 **no añadieron
 ninguna dependencia**.

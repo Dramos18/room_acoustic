@@ -8,7 +8,7 @@ Fuentes consideradas:
 
 - Documento Word de trabajo de grado, 57 páginas.
 - `CLAUDE.md` y `AI_RULES.md`.
-- `docs/PROJECT_CONTEXT.md`, `ARCHITECTURE.md`, `ACOUSTIC_MODEL.md`, `REQUIREMENTS.md`, `DEPENDENCIES.md`, `REPORTS.md`, `UI_INVENTORY.md`, `DECISIONS.md`, `CHANGELOG.md`, `HANDOFF.md`, `TESTING.md` y `ALCONS_CLASSIFICATION_REVIEW.md`.
+- `docs/00_General/PROJECT_CONTEXT.md`, `docs/01_Arquitectura_y_Desarrollo/ARCHITECTURE.md`, `docs/02_Modelo_Acustico_y_Datos/ACOUSTIC_MODEL.md`, `docs/03_Modulos_y_Requisitos/REQUIREMENTS.md`, `docs/01_Arquitectura_y_Desarrollo/DEPENDENCIES.md`, `docs/03_Modulos_y_Requisitos/REPORTS.md`, `docs/04_Interfaz_y_Recursos/UI_INVENTORY.md`, `docs/06_Historial_y_Decisiones/DECISIONS.md`, `docs/06_Historial_y_Decisiones/CHANGELOG.md`, `docs/00_General/HANDOFF.md`, `docs/05_Calidad_y_Validacion/TESTING.md` y `docs/02_Modelo_Acustico_y_Datos/ALCONS_CLASSIFICATION_REVIEW.md`.
 
 **Corte de revisión:** 2026-11-27.  
 **Importante:** esta es una revisión de trazabilidad documental, no una aprobación académica del contenido ni una validación independiente de las ecuaciones.
@@ -81,7 +81,7 @@ En las primeras páginas aparece una portada con año 2025 y otra página de pre
 
 El Word suministrado describía el régimen cercano con un umbral de 3,5 × Dc (páginas 23–24), mientras que `Modelo/alcons2.py::calcular_alcons` implementa 3,16 × Dc. El equipo confirmó que la documentación del software y la versión académica que describa esta implementación deben adoptar **3,16 × Dc**. No se modificó el código porque ya aplica ese valor.
 
-La revisión de `ALCONS_CLASSIFICATION_REVIEW.md` §3 registra que el artículo de 2025 localizado para el proyecto presenta el mismo umbral por tramos y lo atribuye al modelo de Peutz mediante una referencia secundaria. Esto aporta consistencia documental, pero no equivale a una comprobación directa de la fuente primaria original. La trazabilidad bibliográfica primaria debe completarse antes de afirmar que la formulación ha sido validada exhaustivamente.
+La revisión de `docs/02_Modelo_Acustico_y_Datos/ALCONS_CLASSIFICATION_REVIEW.md` §3 registra que el artículo de 2025 localizado para el proyecto presenta el mismo umbral por tramos y lo atribuye al modelo de Peutz mediante una referencia secundaria. Esto aporta consistencia documental, pero no equivale a una comprobación directa de la fuente primaria original. La trazabilidad bibliográfica primaria debe completarse antes de afirmar que la formulación ha sido validada exhaustivamente.
 
 **Acción sobre el manuscrito:** sustituir la descripción de 3,5 × Dc por 3,16 × Dc en la explicación, ecuación, pseudocódigo, tablas o figuras donde aparezca, y comprobar que no queden referencias contradictorias. Registrar la edición y mantener el Word como documento académico editable; este cambio documental no se ha realizado en esta actualización.
 

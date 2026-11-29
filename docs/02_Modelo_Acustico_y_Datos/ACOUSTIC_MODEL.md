@@ -39,7 +39,7 @@ La absorción equivalente se construye a partir de las áreas, los coeficientes 
 - objetos adheridos, cuya área se descuenta de la superficie base y se contabiliza con su propio material;
 - objetos adicionales, contabilizados según la cantidad y el coeficiente asociado.
 
-Los perfiles y sus limitaciones de trazabilidad se documentan en `ACOUSTIC_DATA_CATALOG.md`. El flujo de procesamiento y los archivos responsables se describen en `MODULES_SPECIFICATION.md`.
+Los perfiles y sus limitaciones de trazabilidad se documentan en `docs/02_Modelo_Acustico_y_Datos/ACOUSTIC_DATA_CATALOG.md`. El flujo de procesamiento y los archivos responsables se describen en `docs/03_Modulos_y_Requisitos/MODULES_SPECIFICATION.md`.
 
 ## 4. Inteligibilidad del habla — %ALCons (Peutz)
 
@@ -102,7 +102,7 @@ La clasificación operativa de seis niveles se encuentra implementada en el mode
 | 24.2 < x ≤ 46.5 | Mala |
 | x > 46.5 | Crítico |
 
-Es una decisión operativa del proyecto: toma los límites superiores publicados por la fuente secundaria revisada, cierra los intervalos no definidos y añade la categoría Crítico. No debe atribuirse literalmente a la fuente bibliográfica. El análisis de procedencia y limitaciones está en `ALCONS_CLASSIFICATION_REVIEW.md`; la decisión formal, en D-019.
+Es una decisión operativa del proyecto: toma los límites superiores publicados por la fuente secundaria revisada, cierra los intervalos no definidos y añade la categoría Crítico. No debe atribuirse literalmente a la fuente bibliográfica. El análisis de procedencia y limitaciones está en `docs/02_Modelo_Acustico_y_Datos/ALCONS_CLASSIFICATION_REVIEW.md`; la decisión formal, en D-019.
 
 ## 5. Parámetros de referencia
 
@@ -111,11 +111,11 @@ El flujo documentado del proyecto establece:
 - distancia de referencia = 1.5 m en los perfiles que la especifican;
 - TR de referencia = 2000 Hz para el cálculo de inteligibilidad.
 
-Los valores particulares de cada perfil se encuentran en `Datos/salones.py` y se inventarían en `ACOUSTIC_DATA_CATALOG.md`.
+Los valores particulares de cada perfil se encuentran en `Datos/salones.py` y se inventarían en `docs/02_Modelo_Acustico_y_Datos/ACOUSTIC_DATA_CATALOG.md`.
 
 ## 6. Trazabilidad y limitaciones metodológicas
 
-- El umbral 3.16 · Dc se adopta como criterio de implementación y se registra en D-020. La fuente académica secundaria identificada en `ALCONS_CLASSIFICATION_REVIEW.md` describe el mismo criterio por tramos y lo atribuye a Peutz a través de una referencia intermedia.
+- El umbral 3.16 · Dc se adopta como criterio de implementación y se registra en D-020. La fuente académica secundaria identificada en `docs/02_Modelo_Acustico_y_Datos/ALCONS_CLASSIFICATION_REVIEW.md` describe el mismo criterio por tramos y lo atribuye a Peutz a través de una referencia intermedia.
 - La ecuación de Dc activa (0.21 · √(V/TR_2000Hz)) está identificada por inspección directa del código. La ecuación alternativa (0.14 · √(Q·R)) está definida pero no se utiliza en el flujo activo.
 - La revisión bibliográfica disponible no permitió verificar carácter por carácter las ecuaciones de Dc y R en la fuente primaria original; las fórmulas aparecen como imágenes en el documento secundario. La procedencia primaria debe completarse antes de afirmar una validación bibliográfica exhaustiva.
 - La validez experimental de los resultados requiere mediciones independientes; no se deduce de que la aplicación ejecute las ecuaciones.

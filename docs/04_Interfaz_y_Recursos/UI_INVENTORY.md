@@ -102,7 +102,7 @@ el pie de `VentanaResultadosInteligibilidad`.
 Pendiente real: el icono de la tarjeta de este módulo en "Iniciar análisis"
 sigue siendo `logoBN.png` (genérico/institucional), no uno temático como
 `ondas-de-audio.png` (M1) o `terapia-musical.png` (M2) — ver
-`docs/RESOURCES.md` (`base-de-datos.png`, recomendado, aún sin aportar por
+`docs/04_Interfaz_y_Recursos/RESOURCES.md` (`base-de-datos.png`, recomendado, aún sin aportar por
 el equipo). También quedan, de menor prioridad, sin resolver: `frameTop`/
 `frameBottom` con QSS propio en vez de los helpers de `estilo.py` (difieren
 en detalles — opacidades, padding — que impiden migrarlos sin cambiar algo
@@ -134,7 +134,7 @@ el ancho de contenido disponible, no una grilla fija que solo se encoge).
 esos módulos en el resto de la app) — deliberadamente sin ícono en Base de
 Datos: `logoBN.png` se ve ilegible a tamaño de ícono pequeño, mismo motivo
 ya señalado para la tarjeta de M3 en "Iniciar análisis" (ver
-`docs/RESOURCES.md`).
+`docs/04_Interfaz_y_Recursos/RESOURCES.md`).
 
 Secciones: "Cómo empezar" (stepper de 5 pasos, horizontal en pantallas
 anchas/vertical en angostas, con un panel de descripción único que cambia
@@ -193,7 +193,7 @@ pantallas sean idénticas, sino que compartan estos elementos:
 | Iconos de módulo | `ondas-de-audio.png` (RT), `terapia-musical.png` (Inteligibilidad) |
 | Sin emojis | Se usan iconos de `Recursos/iconos/` o solo texto |
 | Responsivo | Ancho < 1100 px: columnas apiladas; < 560 px: pie compacto |
-| Ajustes por código | Los `.ui` no se modifican (ver `CHANGELOG.md`, 2026-09-14) |
+| Ajustes por código | Los `.ui` no se modifican (ver `docs/06_Historial_y_Decisiones/CHANGELOG.md`, 2026-09-14) |
 
 Regla de iconos: antes de usar un icono existente preguntarse si
 realmente representa esa acción o entidad; si no, no se pone otro solo para
@@ -206,7 +206,7 @@ stretch 0 y contenido a stretch 1; un `QLabel` con pixmap necesita un
 ancho mínimo explícito para poder encogerse.
 
 Recursos gráficos (iconos, GIF, constantes de estilo) y lista de iconos por
-crear: `docs/RESOURCES.md`.
+crear: `docs/04_Interfaz_y_Recursos/RESOURCES.md`.
 
 ## Inventario .ui → .py generado → controlador (auditoría UI/UX 2026-09-13)
 
@@ -244,7 +244,7 @@ referencias en todo el código Python (no por el nombre del archivo).
 Ninguno de estos archivos se modificó, eliminó ni completó en esta
 fase. Antes de tocarlos en el futuro, se requiere una decisión de
 producto explícita: completar el rediseño "2", archivarlos, o
-eliminarlos (ver `docs/DECISIONS.md`).
+eliminarlos (ver `docs/06_Historial_y_Decisiones/DECISIONS.md`).
 
 ## Regla para capturas de tesis
 

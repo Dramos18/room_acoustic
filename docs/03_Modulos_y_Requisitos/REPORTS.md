@@ -98,16 +98,16 @@ texto `_lineas`, `_recortar`, `_num`, `_cantidad`.
 ## %ALCONS: escala de 6 niveles
 
 `NIVELES_ALCONS` reproduce exactamente `AlconsCalculator.evaluar_alcons`
-(`docs/ACOUSTIC_MODEL.md` §5; criterio operativo vigente, D-019,
+(`docs/02_Modelo_Acustico_y_Datos/ACOUSTIC_MODEL.md` §5; criterio operativo vigente, D-019,
 2026-10-11; límites superiores inclusivos): Excelente ≤ 1.4, Buena ≤ 4.8,
 Regular ≤ 11.4, Pobre ≤ 24.2, Mala ≤ 46.5, Crítico > 46.5.
 `_nivel_alcons(valor)` da el nivel; `_barra_nivel` dibuja seis segmentos con
 nombre y rango, el activo a color completo y un marcador con el valor.
 **Si el modelo cambia sus límites, hay que actualizar `NIVELES_ALCONS`**; la
-prueba de barrido (`docs/TESTING.md`, punto 8) lo detecta. La clasificación
+prueba de barrido (`docs/05_Calidad_y_Validacion/TESTING.md`, punto 8) lo detecta. La clasificación
 textual mostrada es la que devuelve el modelo, sin reescribirla. Justificación
 metodológica completa de estos límites (y distinción frente a la fuente
-bibliográfica): `docs/ALCONS_CLASSIFICATION_REVIEW.md`.
+bibliográfica): `docs/02_Modelo_Acustico_y_Datos/ALCONS_CLASSIFICATION_REVIEW.md`.
 
 ## Unidades y decimales
 
@@ -142,9 +142,9 @@ Los textos que vienen del modelo se imprimen tal cual (solo se quita el prefijo
   uniforme arriba y abajo).
 - El guardado no cambió en este bloque (UX-07): mismo diálogo, mismos
   mensajes. El feedback del reporte RT (D-017) se implementó después, el
-  2026-10-11 — ver `docs/DECISIONS.md` y `docs/CHANGELOG.md`.
+  2026-10-11 — ver `docs/06_Historial_y_Decisiones/DECISIONS.md` y `docs/06_Historial_y_Decisiones/CHANGELOG.md`.
 
 ## Cómo probar
 
-Ver `docs/TESTING.md` (procedimiento de PDF): generar los casos, comprobar
+Ver `docs/05_Calidad_y_Validacion/TESTING.md` (procedimiento de PDF): generar los casos, comprobar
 páginas, márgenes, solapes, números y escala, y rasterizar para revisión visual.

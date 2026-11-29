@@ -3,7 +3,7 @@
 ## Fuente de verdad
 
 1.  Código actual del repositorio = verdad de implementación.
-2.  `docs/ACOUSTIC_MODEL.md` = verdad técnica del modelo matemático
+2.  `docs/02_Modelo_Acustico_y_Datos/ACOUSTIC_MODEL.md` = verdad técnica del modelo matemático
     aprobado.
 3.  Word vigente de la tesis = verdad académica.
 4.  `docs/` = memoria técnica y coordinación.

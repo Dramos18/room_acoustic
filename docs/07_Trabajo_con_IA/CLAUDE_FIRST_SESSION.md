@@ -15,19 +15,19 @@ Antes de modificar cualquier archivo:
 4.  lee `CLAUDE.md`;
 5.  lee `AI_RULES.md`;
 6.  lee:
-    - `docs/PROJECT_CONTEXT.md`
-    - `docs/CURRENT_STATE.md`
-    - `docs/AI_ROLES.md`
-    - `docs/ARCHITECTURE.md`
-    - `docs/REQUIREMENTS.md`
-    - `docs/ACOUSTIC_MODEL.md`
-    - `docs/UI_INVENTORY.md`
-    - `docs/DECISIONS.md`
-    - `docs/INTEGRATION.md`
-    - `docs/HANDOFF.md`
-    - `docs/CODEBASE_AUDIT.md`
-    - `docs/NAMING_AND_TRACEABILITY.md`
-    - `docs/TESTING.md`
+    - `docs/00_General/PROJECT_CONTEXT.md`
+    - `docs/00_General/CURRENT_STATE.md`
+    - `docs/07_Trabajo_con_IA/AI_ROLES.md`
+    - `docs/01_Arquitectura_y_Desarrollo/ARCHITECTURE.md`
+    - `docs/03_Modulos_y_Requisitos/REQUIREMENTS.md`
+    - `docs/02_Modelo_Acustico_y_Datos/ACOUSTIC_MODEL.md`
+    - `docs/04_Interfaz_y_Recursos/UI_INVENTORY.md`
+    - `docs/06_Historial_y_Decisiones/DECISIONS.md`
+    - `docs/01_Arquitectura_y_Desarrollo/INTEGRATION.md`
+    - `docs/00_General/HANDOFF.md`
+    - `docs/05_Calidad_y_Validacion/CODEBASE_AUDIT.md`
+    - `docs/01_Arquitectura_y_Desarrollo/NAMING_AND_TRACEABILITY.md`
+    - `docs/05_Calidad_y_Validacion/TESTING.md`
 
 Después haz una auditoría del código real.
 

@@ -107,7 +107,7 @@ donde S corresponde al área total de las superficies y α_prom al coeficiente m
 
 Si A no es positivo o el argumento del logaritmo no pertenece al dominio utilizado por el código, devuelve `"Infinito"`.
 
-> Las expresiones y constantes aquí transcritas describen el código inspeccionado. La aprobación académica de fórmulas, unidades, hipótesis y redondeos debe mantenerse vinculada a `ACOUSTIC_MODEL.md` y al documento de grado vigente.
+> Las expresiones y constantes aquí transcritas describen el código inspeccionado. La aprobación académica de fórmulas, unidades, hipótesis y redondeos debe mantenerse vinculada a `docs/02_Modelo_Acustico_y_Datos/ACOUSTIC_MODEL.md` y al documento de grado vigente.
 
 ### 3.6 Resultados e interfaz
 
@@ -123,9 +123,9 @@ El gráfico se construye con Matplotlib y se integra en la interfaz. La vista de
 
 ### 3.7 Reporte PDF
 
-La clase `ReportePDF` en `Datos/utils/reportePDF.py` contiene el método `reporte_tiempo_reverberacion(self, resultados)`. Según `REPORTS.md`, el reporte estándar organiza la ficha del salón, resultados RT60 y análisis acústico; incluye la evaluación de inteligibilidad cuando se encuentra disponible en los resultados.
+La clase `ReportePDF` en `Datos/utils/reportePDF.py` contiene el método `reporte_tiempo_reverberacion(self, resultados)`. Según `docs/03_Modulos_y_Requisitos/REPORTS.md`, el reporte estándar organiza la ficha del salón, resultados RT60 y análisis acústico; incluye la evaluación de inteligibilidad cuando se encuentra disponible en los resultados.
 
-La documentación registra feedback de éxito/error al guardar el PDF (D-017). El detalle visual y de paginación se mantiene en `REPORTS.md`.
+La documentación registra feedback de éxito/error al guardar el PDF (D-017). El detalle visual y de paginación se mantiene en `docs/03_Modulos_y_Requisitos/REPORTS.md`.
 
 ### 3.8 Archivos principales y responsabilidades
 
@@ -144,7 +144,7 @@ La documentación registra feedback de éxito/error al guardar el PDF (D-017). E
 
 La documentación del proyecto registra validaciones de dimensiones, áreas de objetos adheridos, coeficientes y campos obligatorios. El detalle normativo debe contrastarse con el Word vigente y con los validadores actuales del formulario.
 
-Pruebas manuales documentadas en `TESTING.md` incluyen flujo M1 con y sin inteligibilidad, navegación, guardado/cancelación de PDF, comparación de resultados numéricos y casos de salones de la base de datos.
+Pruebas manuales documentadas en `docs/05_Calidad_y_Validacion/TESTING.md` incluyen flujo M1 con y sin inteligibilidad, navegación, guardado/cancelación de PDF, comparación de resultados numéricos y casos de salones de la base de datos.
 
 **Pendiente:** convertir las verificaciones manuales en pruebas automatizadas reproducibles y mantener casos de referencia con entradas, resultados esperados, tolerancias y fuente.
 
@@ -219,7 +219,7 @@ La función `evaluar_alcons` implementa la clasificación operativa de seis nive
 | 24.2 < x ≤ 46.5 | Mala |
 | x > 46.5 | Crítico |
 
-La escala continua de seis niveles es una decisión operativa del proyecto basada en los límites superiores de la tabla bibliográfica analizada. No debe atribuirse literalmente a la fuente como si esta publicara seis categorías continuas. La justificación y comparación están en `ALCONS_CLASSIFICATION_REVIEW.md`; la decisión está en `DECISIONS.md`.
+La escala continua de seis niveles es una decisión operativa del proyecto basada en los límites superiores de la tabla bibliográfica analizada. No debe atribuirse literalmente a la fuente como si esta publicara seis categorías continuas. La justificación y comparación están en `docs/02_Modelo_Acustico_y_Datos/ALCONS_CLASSIFICATION_REVIEW.md`; la decisión está en `docs/06_Historial_y_Decisiones/DECISIONS.md`.
 
 ### 4.5 Presentación y reporte
 
@@ -282,7 +282,7 @@ La reutilización de la pantalla de resultados RT es intencional: M3 utiliza el 
 
 ### 5.5 Validación y pruebas conocidas
 
-`TESTING.md` documenta una verificación de los 23 salones comparando resultados de Sabine, Eyring, %ALCons numérico y distancia crítica con una versión anterior del código. También contempla generar PDF para cada salón y comprobar que los datos de identificación se presenten cuando existen.
+`docs/05_Calidad_y_Validacion/TESTING.md` documenta una verificación de los 23 salones comparando resultados de Sabine, Eyring, %ALCons numérico y distancia crítica con una versión anterior del código. También contempla generar PDF para cada salón y comprobar que los datos de identificación se presenten cuando existen.
 
 **Pendiente de auditoría:** comprobar de forma sistemática la integridad del esquema de los 23 diccionarios (claves requeridas, claves opcionales, unidades, materiales existentes en Excel y consistencia entre superficies y objetos). La existencia de 23 entradas no demuestra por sí sola la validez acústica de todos sus datos.
 
@@ -298,11 +298,11 @@ La reutilización de la pantalla de resultados RT es intencional: M3 utiliza el 
 
 ### 6.3 Reportes
 
-`Datos/utils/reportePDF.py` centraliza el diseño y la generación de reportes con ReportLab. `REPORTS.md` es la referencia específica para páginas, estructura, encabezados, pies, tablas, paginación y escala de inteligibilidad.
+`Datos/utils/reportePDF.py` centraliza el diseño y la generación de reportes con ReportLab. `docs/03_Modulos_y_Requisitos/REPORTS.md` es la referencia específica para páginas, estructura, encabezados, pies, tablas, paginación y escala de inteligibilidad.
 
 ### 6.4 Ayuda
 
-`Vista/ventAyuda.py` implementa la Ayuda V1 en Python/PySide6. La documentación de `UI_INVENTORY.md` registra sus seis secciones, navegación, stepper y componentes de flujo. La Ayuda es contenido orientativo de usuario, no un manual académico exhaustivo.
+`Vista/ventAyuda.py` implementa la Ayuda V1 en Python/PySide6. La documentación de `docs/04_Interfaz_y_Recursos/UI_INVENTORY.md` registra sus seis secciones, navegación, stepper y componentes de flujo. La Ayuda es contenido orientativo de usuario, no un manual académico exhaustivo.
 
 ## 7. Flujo general de datos
 
@@ -353,8 +353,8 @@ El diagrama representa las dependencias principales observadas; no sustituye un 
 
 ## 9. Riesgos y asuntos que no deben ocultarse
 
-1. **Documentación desactualizada:** `CURRENT_STATE.md` contiene secciones históricas que contradicen el estado posterior registrado en `HANDOFF.md`, `CHANGELOG.md` y `UI_INVENTORY.md`. Debe reconciliarse sin borrar el historial.
-2. **Pruebas automatizadas:** `TESTING.md` señala que no existe una suite automatizada consolidada en el snapshot documentado.
+1. **Documentación desactualizada:** `docs/00_General/CURRENT_STATE.md` contiene secciones históricas que contradicen el estado posterior registrado en `docs/00_General/HANDOFF.md`, `docs/06_Historial_y_Decisiones/CHANGELOG.md` y `docs/04_Interfaz_y_Recursos/UI_INVENTORY.md`. Debe reconciliarse sin borrar el historial.
+2. **Pruebas automatizadas:** `docs/05_Calidad_y_Validacion/TESTING.md` señala que no existe una suite automatizada consolidada en el snapshot documentado.
 3. **Implementaciones alternativas/legacy:** existen archivos alternativos de cálculo RT y %ALCons. No deben eliminarse sin análisis de referencias y equivalencia.
 4. **Datos de aulas:** debe verificarse la integridad del esquema y de los coeficientes asociados.
 5. **Dominios extremos:** los métodos RT pueden devolver el texto `"Infinito"`; las funciones consumidoras deben manejar de forma coherente resultados numéricos y no numéricos.
@@ -364,20 +364,20 @@ Estos puntos son riesgos documentales/técnicos que requieren tareas específica
 
 ## 10. Documentos relacionados
 
-- `PROJECT_CONTEXT.md` — identidad, alcance y contexto.
-- `CURRENT_STATE.md` — estado consolidado que debe mantenerse actualizado.
-- `ARCHITECTURE.md` — estructura y responsabilidades técnicas.
-- `ACOUSTIC_MODEL.md` — modelo matemático.
-- `REQUIREMENTS.md` — requisitos funcionales y no funcionales.
-- `ALCONS_CLASSIFICATION_REVIEW.md` — fundamento y límites de D-019.
-- `DECISIONS.md` — decisiones de diseño y metodología.
-- `UI_INVENTORY.md` — inventario de pantallas y componentes.
-- `REPORTS.md` — diseño y comportamiento de reportes PDF.
-- `RESOURCES.md` — recursos gráficos y estilos.
-- `TESTING.md` — estrategia y verificaciones conocidas.
-- `INTEGRATION.md` — impacto del software en el documento académico.
-- `DEVELOPMENT_HISTORY.md` — cronología de evolución del proyecto.
-- `ACADEMIC_ALIGNMENT.md` — trazabilidad entre documento de grado e implementación.
+- `docs/00_General/PROJECT_CONTEXT.md` — identidad, alcance y contexto.
+- `docs/00_General/CURRENT_STATE.md` — estado consolidado que debe mantenerse actualizado.
+- `docs/01_Arquitectura_y_Desarrollo/ARCHITECTURE.md` — estructura y responsabilidades técnicas.
+- `docs/02_Modelo_Acustico_y_Datos/ACOUSTIC_MODEL.md` — modelo matemático.
+- `docs/03_Modulos_y_Requisitos/REQUIREMENTS.md` — requisitos funcionales y no funcionales.
+- `docs/02_Modelo_Acustico_y_Datos/ALCONS_CLASSIFICATION_REVIEW.md` — fundamento y límites de D-019.
+- `docs/06_Historial_y_Decisiones/DECISIONS.md` — decisiones de diseño y metodología.
+- `docs/04_Interfaz_y_Recursos/UI_INVENTORY.md` — inventario de pantallas y componentes.
+- `docs/03_Modulos_y_Requisitos/REPORTS.md` — diseño y comportamiento de reportes PDF.
+- `docs/04_Interfaz_y_Recursos/RESOURCES.md` — recursos gráficos y estilos.
+- `docs/05_Calidad_y_Validacion/TESTING.md` — estrategia y verificaciones conocidas.
+- `docs/01_Arquitectura_y_Desarrollo/INTEGRATION.md` — impacto del software en el documento académico.
+- `docs/06_Historial_y_Decisiones/DEVELOPMENT_HISTORY.md` — cronología de evolución del proyecto.
+- `docs/08_Alineacion_Academica/ACADEMIC_ALIGNMENT.md` — trazabilidad entre documento de grado e implementación.
 
 ## 11. Próxima actualización requerida
 
@@ -388,5 +388,5 @@ Cada actualización debe indicar:
 - archivos de código revisados;
 - comportamiento modificado;
 - pruebas ejecutadas y resultado;
-- impacto sobre `ACOUSTIC_MODEL.md`, `REQUIREMENTS.md` y documento académico;
+- impacto sobre `docs/02_Modelo_Acustico_y_Datos/ACOUSTIC_MODEL.md`, `docs/03_Modulos_y_Requisitos/REQUIREMENTS.md` y documento académico;
 - aspectos que continúan POR VALIDAR.

@@ -42,9 +42,9 @@ Reglas:
 4.  Si se aprueba un renombramiento, actualizar todas las referencias en
     una sola operación coherente.
 5.  Nunca dejar referencias parcialmente migradas.
-6.  Registrar los renombramientos importantes en `docs/CHANGELOG.md` y,
-    si afectan arquitectura o integración, en `docs/DECISIONS.md` o
-    `docs/INTEGRATION.md`.
+6.  Registrar los renombramientos importantes en `docs/06_Historial_y_Decisiones/CHANGELOG.md` y,
+    si afectan arquitectura o integración, en `docs/06_Historial_y_Decisiones/DECISIONS.md` o
+    `docs/01_Arquitectura_y_Desarrollo/INTEGRATION.md`.
 7.  Preferir conservar nombres existentes aunque no sean perfectos si el
     cambio no aporta una mejora suficientemente clara.
 8.  Las claves de datos y nombres usados para comunicar módulos deben
@@ -57,12 +57,12 @@ Siempre:
 
 - inspeccionar `git status`;
 - identificar la rama actual;
-- leer `AI_RULES.md`, `docs/PROJECT_CONTEXT.md`,
-  `docs/CURRENT_STATE.md`, `docs/CHANGELOG.md` y `docs/HANDOFF.md`;
-- para cálculos acústicos, leer también `docs/ACOUSTIC_MODEL.md`;
-- para cambios de arquitectura, leer `docs/ARCHITECTURE.md`;
-- para requisitos/UI, leer `docs/REQUIREMENTS.md` y
-  `docs/UI_INVENTORY.md`;
+- leer `AI_RULES.md`, `docs/00_General/PROJECT_CONTEXT.md`,
+  `docs/00_General/CURRENT_STATE.md`, `docs/06_Historial_y_Decisiones/CHANGELOG.md` y `docs/00_General/HANDOFF.md`;
+- para cálculos acústicos, leer también `docs/02_Modelo_Acustico_y_Datos/ACOUSTIC_MODEL.md`;
+- para cambios de arquitectura, leer `docs/01_Arquitectura_y_Desarrollo/ARCHITECTURE.md`;
+- para requisitos/UI, leer `docs/03_Modulos_y_Requisitos/REQUIREMENTS.md` y
+  `docs/04_Interfaz_y_Recursos/UI_INVENTORY.md`;
 - abrir los archivos reales involucrados antes de hacer afirmaciones
   sobre su contenido.
 

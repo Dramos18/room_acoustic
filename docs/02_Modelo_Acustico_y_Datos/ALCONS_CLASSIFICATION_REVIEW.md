@@ -2,7 +2,7 @@
 
 **Estado: CRITERIO OPERATIVO APROBADO E IMPLEMENTADO (2026-10-11, D-019).**
 El equipo aprobó la clasificación de la sección 8 como **criterio operativo
-vigente del software** (registrado en `docs/DECISIONS.md`, D-019) y se
+vigente del software** (registrado en `docs/06_Historial_y_Decisiones/DECISIONS.md`, D-019) y se
 implementó el mismo día en `Modelo/alcons2.py::evaluar_alcons`,
 `Datos/utils/reportePDF.py::NIVELES_ALCONS` y el panel estático del
 formulario de Inteligibilidad (corregido por código en
@@ -57,7 +57,7 @@ La distinción importa porque todo lo que sigue es sobre el punto 2. El punto
 ## 3. Fórmulas y supuestos de Peutz utilizados por el proyecto
 
 Tal como están implementadas en `Modelo/alcons2.py` (sin cambios) y
-documentadas en `docs/ACOUSTIC_MODEL.md` §4:
+documentadas en `docs/02_Modelo_Acustico_y_Datos/ACOUSTIC_MODEL.md` §4:
 
 ```
 R   = (S_TOT · ᾱ) / (1 − ᾱ)              Constante del recinto
@@ -84,7 +84,7 @@ esa ecuación en el artículo**, se señala como limitación (sección 11).
 
 **Nota de trazabilidad (no es parte del cálculo, pero es relevante):**
 `Modelo/alcons2.py::calcular_distancia_critica` implementa `Dc'` pero no se
-usa; `generar_reporte` usa `calcular_dc` (`Dc`). `docs/ACOUSTIC_MODEL.md`
+usa; `generar_reporte` usa `calcular_dc` (`Dc`). `docs/02_Modelo_Acustico_y_Datos/ACOUSTIC_MODEL.md`
 documenta ambas sin indicar cuál es la vigente — ya señalado en la auditoría
 general del 2026-10-06. No se resuelve en este documento (es un tema de la
 fórmula/implementación, no de la clasificación).
@@ -134,7 +134,7 @@ cerrar esos huecos; la fuente no lo hace por el equipo.
 | Artículo académico, Tabla 1 (ref. [20]) | 5 | Excelente, Buena, Regular, Pobre, Mala |
 | `Modelo/alcons2.py::evaluar_alcons` (código actual) | 6 | Excelente, Buena, Regular, Pobre, Mala, **Crítico** |
 | `Datos/utils/reportePDF.py::NIVELES_ALCONS` (PDF, UX-07) | 6 | Idénticos al código (Excelente…Crítico) |
-| `docs/ACOUSTIC_MODEL.md` §5 | 6 | Idénticos al código |
+| `docs/02_Modelo_Acustico_y_Datos/ACOUSTIC_MODEL.md` §5 | 6 | Idénticos al código |
 | Panel estático "Escala %ALCons" del formulario, **antes** de este bloque (`inteligibilidadHabla.ui`, `frame_escala`) | 5 | Excelente, Buena, Regular, Pobre, **Mala** (última fila, sin "Crítico") |
 | Criterio operativo adoptado e implementado (D-019) — modelo, PDF e interfaz | 6 | Excelente, Buena, Regular, Pobre, Mala, Crítico |
 
@@ -162,7 +162,7 @@ resuelve.
 
 ## 8. Criterio operativo de clasificación adoptado por el proyecto (6 categorías)
 
-**CRITERIO OPERATIVO APROBADO E IMPLEMENTADO (D-019, `docs/DECISIONS.md`):**
+**CRITERIO OPERATIVO APROBADO E IMPLEMENTADO (D-019, `docs/06_Historial_y_Decisiones/DECISIONS.md`):**
 
 ```
 0 % ≤ x ≤ 1,4 %      → Excelente
@@ -306,12 +306,12 @@ análisis:**
   en la fuente original.
 - [18] Department for Education (DFE). (2015). *Building Bulletin 93 (BB93):
   Acoustic design of schools*. Europa. (Norma que fija Tr MID ≤ 0,8 s para
-  aulas, ya usada por `Modelo/calculoRT2.py`/`docs/ACOUSTIC_MODEL.md` sin
+  aulas, ya usada por `Modelo/calculoRT2.py`/`docs/02_Modelo_Acustico_y_Datos/ACOUSTIC_MODEL.md` sin
   cambios en esta revisión.)
 
 **Documentos internos del repositorio consultados** (sin modificar):
 `Modelo/alcons2.py`, `Datos/utils/reportePDF.py`, `Datos/salones.py`,
-`docs/ACOUSTIC_MODEL.md`, `docs/REPORTS.md`, `docs/REQUIREMENTS.md`,
+`docs/02_Modelo_Acustico_y_Datos/ACOUSTIC_MODEL.md`, `docs/03_Modulos_y_Requisitos/REPORTS.md`, `docs/03_Modulos_y_Requisitos/REQUIREMENTS.md`,
 `Vista/archivos_pyGenerados/inteligibilidadHabla.py` (panel estático de
 escala).
 
@@ -355,11 +355,11 @@ usarse para completar ni inventar información que no se haya verificado en
 
 | Par comparado | ¿Coinciden? | Detalle |
 |---|---|---|
-| `Modelo/alcons2.py::evaluar_alcons` ↔ `Datos/utils/reportePDF.py::NIVELES_ALCONS` | **Sí** | Mismos 6 niveles, mismos umbrales (1,4/4,8/11,4/24,2/46,5; criterio operativo D-019). `docs/REPORTS.md` documenta esto como contrato deliberado (UX-07/D-019). |
+| `Modelo/alcons2.py::evaluar_alcons` ↔ `Datos/utils/reportePDF.py::NIVELES_ALCONS` | **Sí** | Mismos 6 niveles, mismos umbrales (1,4/4,8/11,4/24,2/46,5; criterio operativo D-019). `docs/03_Modulos_y_Requisitos/REPORTS.md` documenta esto como contrato deliberado (UX-07/D-019). |
 | `Modelo/alcons2.py` ↔ `Vista/ventInteligibilidad.py` (panel "Escala %ALCons") | **Sí** | El panel se corrigió por código (sin tocar el `.ui`) para mostrar las mismas 6 categorías y los mismos umbrales que el modelo, incluyendo un bloque nuevo para "Crítico" que antes no existía. |
-| `Modelo/alcons2.py` ↔ `docs/ACOUSTIC_MODEL.md` §5 | **Sí** | El documento transcribe exactamente los umbrales del código actual (D-019). |
-| `Datos/utils/reportePDF.py` ↔ `docs/REPORTS.md` | **Sí** | `REPORTS.md` describe `NIVELES_ALCONS` tal como está en el código. |
-| `docs/REQUIREMENTS.md` (RF-07) ↔ el resto | **Sí, por referencia** | No fija números propios; dice "escala de %ALCONS de 6 niveles idéntica a la del modelo", y una nota explícita confirma que ya está implementada (D-019). |
+| `Modelo/alcons2.py` ↔ `docs/02_Modelo_Acustico_y_Datos/ACOUSTIC_MODEL.md` §5 | **Sí** | El documento transcribe exactamente los umbrales del código actual (D-019). |
+| `Datos/utils/reportePDF.py` ↔ `docs/03_Modulos_y_Requisitos/REPORTS.md` | **Sí** | `docs/03_Modulos_y_Requisitos/REPORTS.md` describe `NIVELES_ALCONS` tal como está en el código. |
+| `docs/03_Modulos_y_Requisitos/REQUIREMENTS.md` (RF-07) ↔ el resto | **Sí, por referencia** | No fija números propios; dice "escala de %ALCONS de 6 niveles idéntica a la del modelo", y una nota explícita confirma que ya está implementada (D-019). |
 | Criterio operativo adoptado (D-019) ↔ fuente bibliográfica (sección 4) | **Parcial, documentado como tal** | Comparte los 5 límites superiores; difiere en cómo cierra los huecos y añade "Crítico". Ninguna sección de este documento afirma que la fuente presente literalmente la escala de 6 categorías (ver §8, §9) — esto se mantiene igual después de implementar: la distinción fuente/decisión operativa es independiente de que el código ya la use. |
 
 **Antes de esta implementación** existían dos contradicciones, ambas
