@@ -54,3 +54,24 @@ Después quiero que esperes mi decisión sobre qué punto implementar
 primero.
 
 No inventes comportamiento que no hayas verificado leyendo el código.
+
+## Si tu tarea es académica, no técnica (añadido 2026-12-02)
+
+Si quien te invoca te pide trabajar sobre el documento de grado
+(`Academico/proyectoGradoSoftware.docx`) en vez de sobre el código, lee
+primero, en este orden:
+
+1. `docs/07_Trabajo_con_IA/AI_ROLES.md` — sección "Reglas para el trabajo
+   de alineación académica" (las 10 reglas vigentes).
+2. `docs/08_Alineacion_Academica/ACADEMIC_ALIGNMENT.md` — especialmente
+   su sección final, "Informe de transferencia", que resume el estado
+   real sin necesidad de ninguna conversación anterior.
+3. `docs/08_Alineacion_Academica/CHAPTER_MAPPING.md`,
+   `EVIDENCE_MATRIX.md` y `ACADEMIC_STANDARDS.md`.
+4. El documento `Academico/proyectoGradoSoftware.docx` y, si necesitas
+   contexto del antecedente, `Academico/Documento Base - Evaluacion de
+   las condiciones acusticas.pdf`.
+
+No asumas que el trabajo académico está completo por el hecho de que
+existan estos archivos — revisa la sección "Pendiente, en orden de
+prioridad" del Informe de transferencia antes de proponer nada nuevo.

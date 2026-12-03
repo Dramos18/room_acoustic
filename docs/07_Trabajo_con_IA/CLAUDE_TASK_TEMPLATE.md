@@ -17,7 +17,10 @@ Actualmente \[describir comportamiento\].
 - no eliminar archivos sin confirmar;
 - no refactorizar partes no relacionadas;
 - mantener compatibilidad con la arquitectura actual salvo
-  justificación.
+  justificación;
+- si la tarea es académica: no inventar evidencia, no modificar
+  objetivos/metodología por iniciativa propia, no mezclar ICONTEC con
+  APA (ver `docs/07_Trabajo_con_IA/AI_ROLES.md`).
 
 ## Criterios de aceptación
 

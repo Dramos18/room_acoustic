@@ -94,11 +94,23 @@ La formulación y las salidas se describen en MODULES_SPECIFICATION.md y ACOUSTI
 
 En el repositorio existen Datos/coefs_absorcion.xlsx, Datos/coefs_absorcion_basic.xlsx y Datos/coeficientes.xlsx. Modelo/excel.py define cargar_coeficientes_dos() con ruta a coefs_absorcion.xlsx. Controlador/Controlador.py construye desde ese DataFrame el diccionario de coeficientes por material y por las bandas 125, 250, 500, 1000, 2000 y 4000 Hz. También carga coeficientes.xlsx mediante cargar_coeficientes(), pero el controlador inspeccionado no utiliza ese DataFrame para construir el diccionario que consume el motor principal.
 
-No se transcriben aquí coeficientes ni se les atribuye fuente bibliográfica: la inspección documental no confirmó la procedencia de cada valor ni su correspondencia completa con una referencia primaria. Queda pendiente:
-- identificar autor, título, edición/año y página/tabla de cada coeficiente;
+**Procedencia confirmada por los autores (2026-12-02):** los coeficientes de
+absorción provienen de la tabla correspondiente del Documento Base de
+Rodríguez y Jimeno (2020), `Academico/Documento Base - Evaluacion de las
+condiciones acusticas.pdf`. No se transcribe aquí la tabla completa ni se
+identifica todavía la página/tabla exacta dentro de ese documento — queda
+pendiente:
+- localizar la página/tabla exacta dentro del Documento Base y citarla con precisión;
 - confirmar coincidencia exacta entre nombres de materiales y etiquetas del libro activo;
 - documentar unidades y condiciones de ensayo;
 - clasificar coefs_absorcion_basic.xlsx como activo, alternativo o histórico.
+
+**Nota de fiabilidad:** los autores confirman que el Documento Base de 2020
+contiene errores de cálculo ya identificados en otras cifras (ver
+`docs/08_Alineacion_Academica/ACADEMIC_ALIGNMENT.md` §4.7); esto no afecta
+necesariamente a la tabla de coeficientes de absorción en sí, pero es una
+razón adicional para citar la tabla con precisión y no asumir sin más que
+cualquier cifra de ese documento es correcta por el solo hecho de aparecer ahí.
 
 ## 7. Hallazgos de consistencia
 

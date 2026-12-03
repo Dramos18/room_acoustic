@@ -63,7 +63,10 @@ Cuando algo no esté demostrado, identificarlo como **POR VALIDAR**, **PENDIENTE
 - [CLAUDE_TASK_TEMPLATE.md](../07_Trabajo_con_IA/CLAUDE_TASK_TEMPLATE.md): plantilla para definir tareas.
 
 ### 08_Alineacion_Academica — Trabajo de grado
-- [ACADEMIC_ALIGNMENT.md](../08_Alineacion_Academica/ACADEMIC_ALIGNMENT.md): matriz de alineación entre el manuscrito académico y el software.
+- [ACADEMIC_ALIGNMENT.md](../08_Alineacion_Academica/ACADEMIC_ALIGNMENT.md): matriz de alineación entre el manuscrito académico y el software; incluye el informe de transferencia para nuevos colaboradores.
+- [CHAPTER_MAPPING.md](../08_Alineacion_Academica/CHAPTER_MAPPING.md): mapeo capítulo por capítulo del Word (qué conservar, corregir, ampliar o desarrollar).
+- [EVIDENCE_MATRIX.md](../08_Alineacion_Academica/EVIDENCE_MATRIX.md): matriz de trazabilidad objetivo–actividad–evidencia–estado.
+- [ACADEMIC_STANDARDS.md](../08_Alineacion_Academica/ACADEMIC_STANDARDS.md): manual de presentación ICONTEC (NTC 1486:2022) aplicable al proyecto.
 
 ## Reglas de mantenimiento
 
