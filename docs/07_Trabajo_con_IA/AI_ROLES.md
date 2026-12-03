@@ -51,8 +51,12 @@ el documento `Academico/proyectoGradoSoftware.docx` y
 `docs/08_Alineacion_Academica/`. No sustituyen las reglas anteriores de
 este archivo; las complementan.
 
-**Regla 1 — Documento maestro.** `Academico/proyectoGradoSoftware.docx`
-es el único documento académico maestro. Los archivos Markdown de
+**Regla 1 — Documento maestro.** Desde el 2026-12-02 el único documento
+académico maestro es el Google Doc enlazado en
+`docs/08_Alineacion_Academica/DOCUMENTO_MAESTRO_GOOGLE_DOCS.md`.
+`Academico/proyectoGradoSoftware.docx` queda como copia histórica
+desactualizada (la versión anterior de esta regla lo señalaba como
+maestro). Los archivos Markdown de
 `docs/` (especialmente `docs/08_Alineacion_Academica/`) son auxiliares de
 trazabilidad y planificación: no lo sustituyen, no se convierten en una
 tesis paralela.

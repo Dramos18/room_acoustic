@@ -67,6 +67,9 @@ Cuando algo no esté demostrado, identificarlo como **POR VALIDAR**, **PENDIENTE
 - [CHAPTER_MAPPING.md](../08_Alineacion_Academica/CHAPTER_MAPPING.md): mapeo capítulo por capítulo del Word (qué conservar, corregir, ampliar o desarrollar).
 - [EVIDENCE_MATRIX.md](../08_Alineacion_Academica/EVIDENCE_MATRIX.md): matriz de trazabilidad objetivo–actividad–evidencia–estado.
 - [ACADEMIC_STANDARDS.md](../08_Alineacion_Academica/ACADEMIC_STANDARDS.md): manual de presentación ICONTEC (NTC 1486:2022) aplicable al proyecto.
+- [DOCUMENTO_MAESTRO_GOOGLE_DOCS.md](../08_Alineacion_Academica/DOCUMENTO_MAESTRO_GOOGLE_DOCS.md): enlace al documento maestro en Google Docs (vigente desde 2026-12-02) y reglas de edición, narrativa del desarrollo y mención de la IA. **Leer primero.**
+- [PLAN_DE_TRABAJO_DOCUMENTO.md](../08_Alineacion_Academica/PLAN_DE_TRABAJO_DOCUMENTO.md): plan de trabajo en 7 fases para terminar el documento de grado, con la división de tareas entre los autores.
+- [PROTOCOLO_FORMATO_FINAL.md](../08_Alineacion_Academica/PROTOCOLO_FORMATO_FINAL.md): cómo redactar en Google Docs y aplicar el formato ICONTEC al final en Word, con la lista de verificación.
 
 ## Reglas de mantenimiento
 
