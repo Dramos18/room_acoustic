@@ -66,6 +66,17 @@ class VentanaInteligibiliad(QWidget):
         self.ui.label.setWordWrap(True)
         self.ui.labelSubtitulo.setWordWrap(True)
 
+        # Guía del campo TR (decisión D-021). El .ui decía "Optimo para aulas:
+        # 0.4 – 0.8 s", un rango sin fuente; se reemplaza por los criterios de
+        # referencia del software. Se ajusta por código (criterio D-011).
+        self.ui.labelG2.setText(
+            "<b>Tiempo de Reverberación (TR)</b><br/>"
+            "Referencia en aulas: ≤ 0,6 s (NTC 4595:2025, hasta 283 m³); ≤ 0,8 s (BB93)<br/>"
+            "Usar el valor a 2000 Hz.")
+        self.ui.recintoTR.setToolTip(
+            "TR a 2000 Hz. Referencia en aulas: ≤ 0,6 s (NTC 4595:2025, hasta 283 m³) "
+            "o ≤ 0,7 s (hasta 566 m³); comparación BB93: ≤ 0,8 s.")
+
         # Botón "Atrás": tamaño estándar en toda la app, 42×42 / icono
         # 22×22; estiloBotonAtras ya incluye el border-radius circular.
         self.ui.botonAtras.setIcon(QIcon("../Recursos/iconos/angulo-izquierdo.png"))
