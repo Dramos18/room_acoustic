@@ -1,5 +1,57 @@
 # Handoff
 
+## Pendiente para la sesión de Claude Code — 2026-12-04 (D-021 y diseño)
+
+El cambio D-021 (criterios de referencia del Tr MID: NTC 4595:2025 principal,
+BB93 comparación) se implementó desde la sesión de redacción académica en la
+rama `feat/criterios-tr-ntc4595` (PR #32), **sin fusionar**. El equipo lo
+revisará y ajustará desde Claude Code antes de fusionarlo. La sesión
+académica no vuelve a editar el software salvo pedido expreso.
+
+### 1. Revisar y cerrar el PR #32
+
+- Revisar el diff completo (`Modelo/criteriosRT.py`, `Modelo/calculoRT2.py`,
+  `Vista/ventGraficaRT.py`, `Datos/utils/reportePDF.py`,
+  `Vista/ventInteligibilidad.py`, `Vista/ventAyuda.py`,
+  `tests/test_criterios_rt.py`) y la decisión D-021 en `DECISIONS.md`.
+- Repetir la verificación: `python -m unittest tests.test_criterios_rt`;
+  resultados de los 23 salones idénticos a `master`; capturas de resultados
+  (tipo 1, tipo 5, recinto > 566 m³); PDF; arranque de `main.py`.
+- Decidir si se fusiona tal cual o con los ajustes del punto 2.
+
+### 2. Mejoras de diseño propuestas (pendientes de decisión del equipo)
+
+Pantalla de resultados de RT (`Vista/ventGraficaRT.py`):
+- La gráfica queda desplazada hacia abajo y deja un espacio vacío en la parte
+  superior de la columna izquierda (1366×768). Alinearla arriba o centrar el
+  conjunto.
+- El veredicto "DENTRO / FUERA DEL CRITERIO" ocupa mucho ancho en tipografía
+  VALOR; evaluar un tamaño menor o dividirlo en dos líneas.
+- La línea con los dos criterios (NTC y BB93) se puede convertir en dos
+  "chips" o mosaicos pequeños, con el mismo lenguaje de `_tile_trmid`, en vez
+  de texto plano con `<br>`.
+- En la tabla por banda, considerar una columna o marca que indique qué
+  bandas superan el criterio.
+
+Gráfica (`Modelo/calculoRT2.py::graficar_rt60`):
+- La leyenda en `upper right` puede tapar las curvas en salones con TR alto;
+  evaluar `loc="best"` o leyenda fuera del área de trazado.
+- Las etiquetas de 125 y 250 Hz se solapan en el eje X (escala lineal);
+  evaluar eje logarítmico o posiciones equiespaciadas por banda.
+
+Reporte PDF (`Datos/utils/reportePDF.py`):
+- Ajustes de diseño a definir por el equipo en la página 3 (tarjetas,
+  tabla de criterios, semáforo y caja de conclusión) para mantener la
+  jerarquía visual de D-018.
+- Verificar en un visor real (Adobe/Chrome) que "m³", "m²" y "≤" se ven
+  bien: la fuente Helvetica no se incrusta y el visor de pruebas del
+  entorno de la sesión no mostró los superíndices (el texto sí está en el PDF).
+
+Condición de ocupación (D-021, pendiente):
+- La NTC fija sus valores con media ocupación y la BB93 con el salón
+  desocupado. Decidir si el software indica explícitamente con qué condición
+  se calculó cada salón (algunos perfiles usan "Área de audiencia ocupada").
+
 ## Continuidad vigente — 2026-11-27
 
 Esta sección reemplaza el orden de prioridades de las notas históricas que siguen. Antes de implementar, verificar el estado local, la rama y el commit; la documentación de esta rama no significa que el entorno local del desarrollador esté sincronizado.
