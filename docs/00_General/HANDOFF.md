@@ -47,6 +47,35 @@ Reporte PDF (`Datos/utils/reportePDF.py`):
   bien: la fuente Helvetica no se incrusta y el visor de pruebas del
   entorno de la sesión no mostró los superíndices (el texto sí está en el PDF).
 
+### 3. Cambios derivados de los objetivos del documento de grado (2026-12-04)
+
+El equipo ajustó la redacción de los objetivos específicos en el Google Doc
+(pendiente de aceptar como sugerencia). El software debe quedar alineado:
+
+- **Objetivo específico 4 → exportar resultados a Excel.** Nueva redacción:
+  "Permitir la personalización del análisis acústico, mediante el ajuste de
+  los parámetros del aula, la presentación comparativa de los modelos de
+  cálculo de Sabine y Eyring y la elección del formato de salida (PDF o
+  Excel)." Hoy solo existe PDF. Implementar la exportación a `.xlsx` de los
+  resultados de RT (por banda, Sabine y Eyring, Tr MID y criterios D-021) y,
+  si aplica, de %ALCons. `openpyxl` ya es dependencia del proyecto (no hace
+  falta otra librería). Agregar el botón junto a "Generar PDF" en M1/M3 y M2.
+  **No** se agrega selección de modelo: el software calcula siempre Sabine y
+  Eyring para compararlos; esa es la decisión del equipo.
+- **Objetivo específico 3 → verificación matemática, no validación
+  experimental.** Nueva redacción: "Verificar matemáticamente el software,
+  mediante la comparación de sus resultados con cálculos de referencia, y
+  generar un informe técnico sobre su usabilidad y precisión." Actualizar
+  `docs/08_Alineacion_Academica/EVIDENCE_MATRIX.md` y `ACADEMIC_ALIGNMENT.md`
+  con la nueva redacción. La validación experimental queda declarada como
+  limitación y trabajo futuro, no como objetivo incumplido.
+- **Distribución (decisión pendiente del equipo).** Recomendación: licencia
+  MIT (archivo `LICENSE`), repositorio público y un ejecutable de Windows
+  generado con PyInstaller (modo carpeta, `--onedir`) publicado en GitHub
+  Releases. PySide6 es LGPLv3: incluir el texto de la LGPL y un aviso de uso
+  de PySide6/Qt junto al ejecutable. No elegir licencia ni publicar sin
+  confirmación del equipo.
+
 Condición de ocupación (D-021, pendiente):
 - La NTC fija sus valores con media ocupación y la BB93 con el salón
   desocupado. Decidir si el software indica explícitamente con qué condición
