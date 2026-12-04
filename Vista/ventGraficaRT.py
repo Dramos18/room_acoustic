@@ -6,6 +6,9 @@ from PySide6.QtWidgets import (
     QBoxLayout, QLabel, QHeaderView, QAbstractItemView,
 )
 from Datos.utils.reportePDF import ReportePDF
+from Modelo.criteriosRT import (
+    evaluar_desde_resultados, texto_limite, texto_estado, ESTADO_DENTRO, ESTADO_FUERA,
+)
 from Vista.archivos_pyGenerados.vistaGraficaRT import Ui_formGraficoRT
 from Recursos.estilos import paleta, tipografia
 from Recursos.estilos.estilo import (
@@ -251,8 +254,11 @@ class VentanaGraficaRT(QWidget):
         texto.setSpacing(0)
         texto.addWidget(self._etiqueta("Condición acústica", tipografia.AUXILIAR, paleta.TEXTO_SECUNDARIO))
         texto.addWidget(ui.labelIndicador)
-        texto.addWidget(self._etiqueta("Criterio: Tr MID ≤ 0.8 s en Sabine y Eyring (BB93)",
-                                       tipografia.AUXILIAR, paleta.TEXTO_SECUNDARIO))
+        # El texto del criterio depende del volumen del salón (NTC 4595:2025);
+        # se rellena en mostrar_info().
+        self._label_criterio = self._etiqueta("", tipografia.AUXILIAR, paleta.TEXTO_SECUNDARIO)
+        self._label_criterio.setWordWrap(True)
+        texto.addWidget(self._label_criterio)
         fila.addLayout(texto, 1)
         lay_tr.addWidget(self._tarjeta_estado)
 
@@ -522,8 +528,13 @@ class VentanaGraficaRT(QWidget):
         self.labelTrMidSabine.setText(f"{trmid_sabine:.2f} s")
         self.labelTrMidEyring.setText(f"{trmid_eyring:.2f} s")
 
-        # Evaluar si es óptimo
-        es_optimo = trmid_sabine <= 0.8 and trmid_eyring <= 0.8
+        # Comparar con los criterios de referencia (decisión D-021):
+        # NTC 4595:2025 como criterio principal y BB93 como comparación.
+        criterios = evaluar_desde_resultados(self.resultados)
+        ntc, bb93 = criterios["ntc"], criterios["bb93"]
+        principal = criterios[criterios["principal"]]
+        es_optimo = principal["estado"] == ESTADO_DENTRO
+        volumen_txt = f"{criterios['volumen']:.1f}".replace(".", ",")
 
         # El estado se comunica con color + icono (✓ / ✗) + texto, para no
         # depender solo del color.
@@ -535,13 +546,24 @@ class VentanaGraficaRT(QWidget):
             f"border: 2px solid {color}; border-radius: 23px; }}")
         self._icono_estado.setPixmap(
             QIcon(_ICONO_OPTIMO if es_optimo else _ICONO_NO_OPTIMO).pixmap(QSize(22, 22)))
-        self.ui.labelIndicador.setText("ÓPTIMA" if es_optimo else "NO ÓPTIMA")
+        self.ui.labelIndicador.setText("DENTRO DEL CRITERIO" if es_optimo else "FUERA DEL CRITERIO")
         self.ui.labelIndicador.setStyleSheet(estiloTexto(tipografia.VALOR, color, negrita=True))
 
+        self._label_criterio.setText(
+            f"Criterio {ntc['nombre']} (V = {volumen_txt} m³): "
+            + (f"{texto_limite(ntc)} · {texto_estado(ntc, corto=True)}" if ntc["limite"] is not None
+               else "sin requisito para más de 566 m³")
+            + "<br>"
+            f"Comparación {bb93['nombre']}: {texto_limite(bb93)} · {texto_estado(bb93, corto=True)}"
+        )
+
         tooltip_text = (
-            "El tiempo de reverberación medio (Tr MID) se calcula promediando los valores de 500 Hz, 1000 Hz y 2000 Hz, "
-            "ya que estas frecuencias contienen la mayor energía de la voz humana. Según los estándares acústicos, "
-            "el Tr MID en aulas debe ser menor o igual a 0.8 segundos para garantizar una buena inteligibilidad del habla."
+            "El tiempo de reverberación medio (Tr MID) es el promedio de 500, 1000 y 2000 Hz, las bandas "
+            "con mayor energía de la voz. Se compara con dos criterios de referencia: la NTC 4595:2025 "
+            "(Colombia), cuyo límite depende del volumen del aula (0,6 s hasta 283 m³; 0,7 s hasta 566 m³), "
+            "y la BB93 (Reino Unido), 0,8 s. El salón queda dentro de un criterio si el Tr MID de Sabine "
+            "y el de Eyring no superan el límite. Ninguna de las dos normas se redactó para aulas "
+            "universitarias; se usan como referencia técnica."
         )
 
         self._tarjeta_estado.setToolTip(tooltip_text)
@@ -550,22 +572,8 @@ class VentanaGraficaRT(QWidget):
         #conclusion
         self.ui.labelConclusion.setWordWrap(True)  # Para que se ajuste al tamaño del QLabel
         self.ui.labelConclusion.setStyleSheet(estiloTexto(tipografia.CUERPO))
+        self.ui.labelConclusion.setText(_texto_conclusion(criterios))
 
-        # Mostrar conclusión según el resultado
-        if es_optimo:
-            self.ui.labelConclusion.setText(
-                "<b>La condición acústica de este salón es óptima</b>, ya que el Tiempo de Reverberación medio (Tr MID) "
-                "se encuentra dentro del rango recomendado (≤ 0.8 s) para aulas de clase según el estándar "
-                "<b>BUILDING BULLETIN 93 (BB93)</b>. "
-                "Esto garantiza una adecuada inteligibilidad del habla y confort auditivo durante las actividades académicas."
-            )
-        else:
-            self.ui.labelConclusion.setText(
-                "<b>La condición acústica de este salón no es óptima</b>, debido a que el Tiempo de Reverberación medio (Tr MID) "
-                "supera el límite máximo permitido de 0.8 segundos, establecido por el estándar "
-                "<b>BUILDING BULLETIN 93 (BB93)</b> para espacios educativos. "
-                "Esto puede afectar la claridad del habla y disminuir la calidad del entorno de aprendizaje."
-            )
     def mostrar_alcons(self):
 
         reporte = self.resultados.get("reporte_inteligibilidad")
@@ -608,3 +616,32 @@ class VentanaGraficaRT(QWidget):
                 "Una menor pérdida de consonantes (%ALCONS bajo) indica mejor claridad del habla en el salón."
                 "</span>"
             )
+
+
+def _texto_conclusion(criterios):
+    """Conclusión del RT en pantalla según los dos criterios de referencia (D-021)."""
+    ntc, bb93 = criterios["ntc"], criterios["bb93"]
+    principal = criterios[criterios["principal"]]
+    lim_p = texto_limite(principal)
+    if principal["estado"] == ESTADO_DENTRO:
+        texto = (f"<b>El Tr MID de este salón está dentro del criterio de referencia</b> "
+                 f"({principal['nombre']}, {lim_p}), lo que favorece la inteligibilidad del habla "
+                 f"y el confort auditivo durante las clases.")
+    elif principal["estado"] == ESTADO_FUERA:
+        texto = (f"<b>El Tr MID de este salón está fuera del criterio de referencia</b> "
+                 f"({principal['nombre']}, {lim_p}). Un tiempo de reverberación alto puede solapar "
+                 f"las palabras del docente y aumentar el esfuerzo de escucha y de voz.")
+    else:
+        texto = "<b>No fue posible comparar el Tr MID con el criterio de referencia.</b>"
+    if criterios["principal"] == "ntc":
+        if bb93["estado"] == ESTADO_DENTRO:
+            texto += (f" Con el criterio de comparación {bb93['nombre']} ({texto_limite(bb93)}) "
+                      f"el salón sí queda dentro.")
+        elif bb93["estado"] == ESTADO_FUERA:
+            texto += (f" También supera el criterio de comparación {bb93['nombre']} "
+                      f"({texto_limite(bb93)}).")
+    else:
+        texto += f" La {ntc['nombre']} no fija requisito para aulas de más de 566 m³."
+    texto += (" <i>Resultado estimado con modelos de predicción; no sustituye una medición en sitio.</i>")
+    return texto
+

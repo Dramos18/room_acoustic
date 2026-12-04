@@ -1,5 +1,31 @@
 # Changelog
 
+## 2026-12-04 — D-021: criterios de referencia del Tr MID (NTC 4595:2025 + BB93)
+
+- Nuevo `Modelo/criteriosRT.py`: `tr_mid`, `limite_ntc4595`, `evaluar_criterios`
+  y textos de apoyo. No calcula RT; compara el Tr MID ya calculado.
+- `Modelo/calculoRT2.py`: `calcular_resultados()` añade `volumen` y
+  `criterios_rt`; `graficar_rt60()` recibe `volumen` (opcional) y dibuja la
+  línea NTC (verde, continua) y la línea BB93 (roja, punteada) rotuladas.
+- `Vista/ventGraficaRT.py`: veredicto "DENTRO / FUERA DEL CRITERIO" según el
+  criterio principal, línea con los dos criterios y su resultado, tooltip y
+  conclusión nuevos (sin "cumple la norma").
+- `Datos/utils/reportePDF.py` (página 3): tarjetas con los dos límites, tabla
+  "Comparación con los Criterios de Referencia", semáforo con el criterio
+  principal, textos de interpretación y conclusión; texto de la gráfica en
+  la página 2. `_semaforo` acepta un texto opcional (compatible).
+- `Vista/ventInteligibilidad.py`: la guía del campo TR decía "Optimo para
+  aulas: 0.4 – 0.8 s" (sin fuente); ahora muestra los criterios de referencia
+  (por código, sin regenerar el `.ui`, D-011).
+- `Vista/ventAyuda.py`: la página de RT añade "Criterios de referencia".
+- Nueva prueba automatizada `tests/test_criterios_rt.py` (8 casos: umbrales
+  inclusivos de la Tabla 21, regla Sabine + Eyring, recinto > 566 m³, valores
+  "Infinito"). Ejecutar: `python -m unittest tests.test_criterios_rt`.
+- **Verificación**: `sabine_rt`, `eyring_rt` y reporte de %ALCons idénticos en
+  los 23 salones frente a `master`; capturas offscreen de resultados (tipo 1,
+  tipo 5 y un recinto de 720 m³), Ayuda e Inteligibilidad; PDF de los tres
+  casos (4 páginas, sin desbordes); arranque real de `main.py` sin errores.
+
 ## 2026-10-11 — D-017 implementada: feedback al guardar el PDF de RT
 
 `Datos/utils/reportePDF.py::ReportePDF.reporte_tiempo_reverberacion` (usada

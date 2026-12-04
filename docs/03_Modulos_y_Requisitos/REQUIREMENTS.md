@@ -89,7 +89,7 @@ en la tesis. Cada uno indica cómo se verifica (ver `docs/05_Calidad_y_Validacio
 | ID | Requisito | Verificación |
 |---|---|---|
 | RNF-UI-01 | La pantalla de resultados de RT muestra primero el resultado principal: un único bloque "Tiempo de Reverberación" (veredicto, Tr MID Sabine y Eyring, tabla por banda, conclusión); la inteligibilidad es un bloque independiente debajo | Captura de resultados con y sin inteligibilidad |
-| RNF-UI-02 | El veredicto óptima / no óptima se comunica con color + icono (✓ / ✗) + texto, nunca solo con color; el criterio (Tr MID ≤ 0.8 s en Sabine y Eyring) se muestra en pantalla | Captura de un salón óptimo (tipos 5 y 12) y uno no óptimo |
+| RNF-UI-02 | El veredicto dentro / fuera del criterio se comunica con color + icono (✓ / ✗) + texto, nunca solo con color; se muestran en pantalla el criterio principal (NTC 4595:2025, límite según volumen) y el de comparación (BB93, Tr MID ≤ 0,8 s), ambos evaluados con Sabine y Eyring (D-021) | Captura de un salón dentro y fuera de BB93 (tipos 5 y 12 frente a tipo 1) y de un recinto > 566 m³ (NTC sin requisito) |
 | RNF-UI-03 | Cuando la inteligibilidad no se calculó, se indica claramente sin competir visualmente con el resultado de RT; cuando sí, se muestra `%ALCONS` y su evaluación | Ídem RNF-UI-01 |
 | RNF-UI-04 | La pantalla es utilizable de 500×400 a 1920×1080 sin recortes ni scroll horizontal: gráfico y panel lado a lado desde 1100 px de ancho y apilados por debajo; pie compacto por debajo de 560 px | Capturas en 1920×1080, 1366×768, 800×600 y 500×400 |
 | RNF-UI-05 | El gráfico crece con la ventana conservando su relación de aspecto y se centra verticalmente; la tabla no crece más allá de sus filas | Capturas; `pixmap` sin deformación |

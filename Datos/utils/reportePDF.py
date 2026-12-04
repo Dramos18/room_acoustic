@@ -24,6 +24,9 @@ from reportlab.pdfgen import canvas
 from PySide6.QtWidgets import QFileDialog, QMessageBox
 
 from Recursos.estilos import paleta
+from Modelo.criteriosRT import (
+    evaluar_desde_resultados, texto_limite, texto_estado, ESTADO_DENTRO, ESTADO_FUERA,
+)
 from Recursos.estilos.estilo import estiloWarning
 
 
@@ -320,13 +323,14 @@ def _mini_card(c, x, y, etiqueta: str, valor: str, ancho: float = 130, alto: flo
             c.drawCentredString(x + w / 2, y + 17 - i * 11 + (5 if len(lineas) == 1 else 0), linea)
 
 
-def _semaforo(c, x, y, es_optimo: bool, radio: float = 9):
+def _semaforo(c, x, y, es_optimo: bool, radio: float = 9, texto: str = None):
     """
     Estado de la condición acústica: círculo de color con ✓ o ✗ (dibujados con
     trazos, sin imágenes) y texto; no depende solo del color.
     """
     color = COLOR_VERDE if es_optimo else COLOR_ROJO
-    texto = "ÓPTIMA" if es_optimo else "NO ÓPTIMA"
+    if texto is None:
+        texto = "ÓPTIMA" if es_optimo else "NO ÓPTIMA"
     cx, cy = x + radio, y + radio
     c.setFillColorRGB(*color)
     c.circle(cx, cy, radio, fill=True, stroke=False)
@@ -774,8 +778,9 @@ def _dibujar_reporte_rt(doc, resultados):
     _seccion(doc, "Comparación Gráfica: Sabine vs Eyring", reservar=280)
     _parrafos(doc, [
         "La gráfica muestra el Tiempo de Reverberación (RT60) calculado con dos métodos: Sabine (rojo) "
-        "y Eyring (azul). Cada punto corresponde a una banda de frecuencia. La línea horizontal punteada "
-        "roja indica el límite recomendado de 0.8 s según la norma BB93 para aulas escolares."
+        "y Eyring (azul). Cada punto corresponde a una banda de frecuencia. La línea verde continua "
+        "marca el criterio de referencia de la NTC 4595:2025 para el volumen de este salón y la línea "
+        "punteada roja, el criterio de comparación de la BB93 (0,8 s)."
     ], tam=T_AUX, leading=11, fuente=FUENTE_I, color=COLOR_TEXTO_SEC)
 
     grafica = resultados.get("grafica")
@@ -805,46 +810,67 @@ def _dibujar_reporte_rt(doc, resultados):
     doc.pagina("Interpretación del Tiempo de Reverberación")
     _titulo_pagina(doc, "Análisis Acústico — Tiempo de Reverberación")
 
-    sabine_mid = [sabine[f] for f in [500, 1000, 2000] if f in sabine]
-    eyring_mid = [eyring[f] for f in [500, 1000, 2000] if f in eyring]
-    trmid_sabine = sum(sabine_mid) / len(sabine_mid) if sabine_mid else 0
-    trmid_eyring = sum(eyring_mid) / len(eyring_mid) if eyring_mid else 0
-    es_optimo    = trmid_sabine <= 0.8 and trmid_eyring <= 0.8
+    criterios = evaluar_desde_resultados(resultados)
+    ntc, bb93 = criterios["ntc"], criterios["bb93"]
+    principal = criterios[criterios["principal"]]
+    trmid_sabine = criterios["tr_mid_sabine"]
+    trmid_eyring = criterios["tr_mid_eyring"]
+    es_optimo = principal["estado"] == ESTADO_DENTRO
 
     _seccion(doc, "Tr MID — Tiempo de Reverberación Medio (500, 1000 y 2000 Hz)", reservar=60)
     _fila_cards(doc, [
         ("Tr MID Sabine", _num(trmid_sabine, 2, "s")),
         ("Tr MID Eyring", _num(trmid_eyring, 2, "s")),
-        ("Límite BB93", "0.80 s"),
+        ("Criterio NTC 4595:2025", texto_limite(ntc)),
+        ("Comparación BB93", texto_limite(bb93)),
     ])
 
-    _seccion(doc, "Evaluación de la Condición Acústica", reservar=40)
+    _seccion(doc, "Comparación con los Criterios de Referencia", reservar=80)
+    _tabla(doc, [("Criterio", 0.30, 'l'), ("Límite Tr MID", 0.20, 'l'),
+                 ("Condición de la norma", 0.24, 'l'), ("Resultado", 0.26, 'l')],
+           [[f"{ntc['nombre']} (principal)", texto_limite(ntc), ntc["condicion"], texto_estado(ntc)],
+            [f"{bb93['nombre']} (comparación)", texto_limite(bb93), bb93["condicion"], texto_estado(bb93)]],
+           primera_bold=True)
+
     doc.asegurar(30)
-    _semaforo(doc.c, MARGEN + 4, doc.y - 24, es_optimo, radio=11)
+    _semaforo(doc.c, MARGEN + 4, doc.y - 24, es_optimo, radio=11,
+              texto=f"{'DENTRO' if es_optimo else 'FUERA'} DEL CRITERIO {principal['nombre']}")
     doc.y -= 24 + GAP_BLOQUE
 
     _seccion(doc, "Cómo Interpretar estos Resultados", reservar=60)
     _parrafos(doc, [
         "El Tr MID es el promedio del tiempo de reverberación a 500 Hz, 1000 Hz y 2000 Hz. Estas "
         "frecuencias son las más relevantes para la comprensión de la voz humana.",
-        "Un Tr MID menor o igual a 0.8 s se considera óptimo para aulas según la norma BB93 (Reino "
-        "Unido), la cual es adoptada como referencia internacional en diseño acústico educativo.",
-        "Si el Tr MID supera 0.8 s, las palabras del docente pueden solaparse entre sí, dificultando "
-        "la comprensión y aumentando el esfuerzo auditivo de los estudiantes.",
+        "El criterio principal es la NTC 4595:2025 (ICONTEC), norma colombiana vigente para ambientes "
+        "escolares: fija un Tr MID máximo de 0,6 s en aulas de hasta 283 m³ y de 0,7 s en aulas de hasta "
+        "566 m³. Como comparación se muestra la BB93 (Reino Unido), que fija 0,8 s y fue el criterio del "
+        "estudio de 2020 del Bloque H. Ninguna de las dos normas se redactó para aulas universitarias; "
+        "aquí se usan como referencia técnica.",
+        "Si el Tr MID supera el criterio, las palabras del docente pueden solaparse entre sí, dificultando "
+        "la comprensión y aumentando el esfuerzo auditivo de los estudiantes y el esfuerzo vocal del docente.",
+        "Los valores son estimaciones obtenidas con los modelos de Sabine y Eyring a partir de los datos "
+        "ingresados; no sustituyen una medición en sitio.",
     ])
 
-    if es_optimo:
+    if principal["estado"] == ESTADO_DENTRO:
         conclusion = (
-            "La condición acústica de este salón es ÓPTIMA. El Tr MID se encuentra dentro del rango "
-            "recomendado (menor o igual a 0.8 s), lo que garantiza adecuada inteligibilidad del habla "
-            "y confort auditivo para docentes y estudiantes."
+            f"El Tr MID de este salón está DENTRO del criterio de referencia {principal['nombre']} "
+            f"({texto_limite(principal)}), lo que favorece la inteligibilidad del habla y el confort "
+            f"auditivo de docentes y estudiantes."
         )
     else:
         conclusion = (
-            "La condición acústica de este salón NO es ÓPTIMA. El Tr MID supera el límite de 0.8 s "
-            "establecido por la norma BB93. Esto puede afectar la claridad del habla y reducir la "
-            "calidad del entorno de aprendizaje. Se recomienda evaluar el uso de materiales absorbentes."
+            f"El Tr MID de este salón está FUERA del criterio de referencia {principal['nombre']} "
+            f"({texto_limite(principal)}). Esto puede afectar la claridad del habla y aumentar el "
+            f"esfuerzo de escucha y de voz. Se recomienda evaluar el uso de materiales absorbentes."
         )
+    if criterios["principal"] == "ntc":
+        if bb93["estado"] == ESTADO_DENTRO:
+            conclusion += f" Con el criterio de comparación BB93 ({texto_limite(bb93)}) el salón sí queda dentro."
+        elif bb93["estado"] == ESTADO_FUERA:
+            conclusion += f" También supera el criterio de comparación BB93 ({texto_limite(bb93)})."
+    else:
+        conclusion += " La NTC 4595:2025 no fija requisito para aulas de más de 566 m³."
     _caja_conclusion(doc, "Conclusión:", conclusion, es_optimo)
 
     # ════════════════════════════════════════

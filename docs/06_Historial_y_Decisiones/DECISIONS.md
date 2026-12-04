@@ -238,3 +238,53 @@ El criterio de transición entre los dos tramos del cálculo de %ALCons se fija 
 - `docs/05_Calidad_y_Validacion/SOFTWARE_VALIDATION.md` mantiene pendiente la validación matemática/experimental independiente y la verificación de las ecuaciones de Dc y R en sus fuentes primarias.
 
 **Estado:** Criterio de implementación confirmado por el equipo (2026-11-27). Revisión bibliográfica primaria y validación experimental: pendientes.
+
+
+## D-021 — Criterios de referencia del Tr MID: NTC 4595:2025 (principal) y BB93 (comparación)
+
+El veredicto del tiempo de reverberación deja de depender solo de la BB93
+(Tr MID ≤ 0,8 s) y pasa a usar dos criterios de referencia, implementados en
+`Modelo/criteriosRT.py`:
+
+| Criterio | Rol | Límite del Tr MID (500, 1000 y 2000 Hz) | Condición de la norma |
+|---|---|---|---|
+| NTC 4595:2025 (ICONTEC), numeral 8.4.8, Tabla 21 | Principal | ≤ 0,6 s si V ≤ 283 m³; ≤ 0,7 s si 283 < V ≤ 566 m³; sin requisito si V > 566 m³ | Media ocupación. La norma cita ANSI/ASA S12.60:2010, Parte 1 |
+| BB93 (Department for Education, Reino Unido, V17 de febrero de 2015), Tabla 6 | Comparación | ≤ 0,8 s (aula, sala de seminario; edificación nueva) | Amoblado y desocupado |
+
+Regla de evaluación (sin cambios respecto al criterio anterior): el salón
+queda dentro de un criterio solo si el Tr MID de Sabine y el de Eyring no
+superan el límite. Si la NTC no fija requisito (V > 566 m³), el veredicto
+principal usa la BB93.
+
+**Fundamento.** La NTC 4595:2025 es la norma colombiana vigente (ratificada
+por el Consejo Directivo de ICONTEC el 2025-11-19) y fija el límite según el
+volumen del aula. La BB93 se conserva como comparación por continuidad con
+el estudio de 2020 del Bloque H (Rodríguez y Jimeno), que la usó como
+criterio. Ninguna de las dos normas aplica formalmente a la educación
+superior: la NTC 4595:2025 cubre instalaciones escolares de preescolar,
+básica y media (numeral 1.1), y la BB93 excluye universidades e instituciones
+de educación superior, aunque indica que muchas de sus especificaciones son
+deseables y pueden usarse como guía (secciones 0.3.5 y 0.3.6). Por eso el
+software y el documento usan "criterio de referencia" y "dentro / fuera del
+criterio", y no "cumplimiento normativo".
+
+**Alcance.** No cambia ningún cálculo: Sabine, Eyring, %ALCons, Dc y los
+datos de los 23 salones quedan iguales (verificado contra `master`). Cambian
+la comparación y su presentación: gráfica (línea NTC según volumen + línea
+BB93), pantalla de resultados de RT, reporte PDF (página 3), guía del campo
+TR del formulario de Inteligibilidad (ajuste por código, criterio D-011) y
+página de Ayuda de RT. `calcular_resultados()` añade las claves `volumen` y
+`criterios_rt`; ningún consumidor existente depende de su ausencia.
+
+**Efecto sobre el Bloque H.** Los 23 tipos de salón tienen V ≤ 283 m³
+(límite NTC 0,6 s). Con la NTC ninguno queda dentro del criterio; con la BB93
+quedan dentro los tipos 5 y 12. Esto coincide con la conclusión del estudio
+de 2020 (ningún salón con tiempo de reverberación óptimo).
+
+**Pendiente.** La condición de ocupación del cálculo depende de los datos
+ingresados (algunos salones de la base usan "Área de audiencia ocupada" en el
+piso); la comparación con condiciones distintas de ocupación queda declarada
+como limitación. Validación experimental: pendiente, como en D-019/D-020.
+
+**Estado:** Aprobada por el equipo (2026-12-04) e implementada.
+

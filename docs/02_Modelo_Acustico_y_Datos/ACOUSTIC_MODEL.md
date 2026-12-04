@@ -113,6 +113,15 @@ El flujo documentado del proyecto establece:
 
 Los valores particulares de cada perfil se encuentran en `Datos/salones.py` y se inventarían en `docs/02_Modelo_Acustico_y_Datos/ACOUSTIC_DATA_CATALOG.md`.
 
+### 5.1 Criterios de referencia del Tr MID (D-021)
+
+El Tr MID es el promedio del RT60 en 500, 1000 y 2000 Hz y se calcula por separado para Sabine y Eyring. El veredicto lo compara, en `Modelo/criteriosRT.py`, con:
+
+- **NTC 4595:2025, Tabla 21 (criterio principal):** ≤ 0,6 s si V ≤ 283 m³; ≤ 0,7 s si 283 < V ≤ 566 m³; sin requisito si V > 566 m³. Condición de la norma: media ocupación.
+- **BB93 (2015), Tabla 6 (criterio de comparación):** ≤ 0,8 s. Condición de la norma: amoblado y desocupado.
+
+El salón queda dentro de un criterio solo si Sabine y Eyring no superan el límite. Ninguna de las dos normas aplica formalmente a la educación superior; se usan como referencia técnica. Este bloque no modifica el cálculo del RT60.
+
 ## 6. Trazabilidad y limitaciones metodológicas
 
 - El umbral 3.16 · Dc se adopta como criterio de implementación y se registra en D-020. La fuente académica secundaria identificada en `docs/02_Modelo_Acustico_y_Datos/ALCONS_CLASSIFICATION_REVIEW.md` describe el mismo criterio por tramos y lo atribuye a Peutz a través de una referencia intermedia.
