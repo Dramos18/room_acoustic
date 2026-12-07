@@ -6,51 +6,105 @@ La sesión de redacción académica reescribió el Marco Referencial (6.1, 6.2 y
 6.3) del documento de grado como **sugerencias** en el Google Doc compartido.
 No se modificó código. Lo siguiente queda para resolver desde Claude Code:
 
-### 1. Distancia crítica de Peutz (D-022, POR VALIDAR)
+### 1. Distancia crítica de Peutz — CORREGIR (D-022, decisión: Opción A)
 
-- `Modelo/alcons2.py::generar_reporte()` usa `calcular_dc()` =
-  `0.21 · √(V/TR2000)`, que en Peutz es la distancia **límite**, y
-  `calcular_alcons()` la vuelve a multiplicar por 3.16 (factor aplicado dos
-  veces).
-- El documento de grado (6.1.5) adopta Carrión (1998): `Dc = 0.14 · √(Q·R)`
-  y frontera `r = 3.16 · Dc`. Eso corresponde a activar
-  `calcular_distancia_critica(Q, R)` (Opción A de D-022).
-- Impacto en los 23 salones con r = 1,5 m: **ninguno** (todos quedan en el
-  tramo cercano con ambas fórmulas). Cambia el comportamiento para distancias
-  de oyente entre ≈ 2,1 m y ≈ 9 m.
-- Hacer: decidir A o B, implementar, prueba de regresión sobre los 23
-  salones, actualizar ACOUSTIC_MODEL §4.2 y D-022.
+Decisión del equipo (2026-12-07): el documento de grado ya está corregido y
+el software debe quedar igual.
 
-### 2. ᾱ usado en R
+- Error: `Modelo/alcons2.py::generar_reporte()` usa `calcular_dc()` =
+  `0.21 · √(V/TR2000)`. Esa expresión ya es la distancia **límite** de Peutz
+  (incluye el factor ≈ 3,16), y `calcular_alcons()` la vuelve a multiplicar
+  por 3.16. El factor queda aplicado dos veces.
+- Hacer:
+  1. Activar `calcular_distancia_critica(Q, R)` = `0.14 · √(Q·R)` (Carrión,
+     1998), con Q = 2.
+  2. Mantener la frontera `r ≤ 3.16 · Dc` en `calcular_alcons()`.
+  3. Dejar de usar `calcular_dc()` para Dc. Si se conserva, renombrarla o
+     documentarla como "distancia límite" (revisar referencias antes; regla
+     de trazabilidad del CLAUDE.md).
+  4. Prueba de regresión sobre los 23 tipos de salón. Resultado esperado con
+     r = 1,5 m: %ALCons sin cambios, porque todos siguen en el tramo cercano.
+  5. Actualizar ACOUSTIC_MODEL §4.2, D-022 (estado: aprobada) y CHANGELOG.
 
-- `R = S·ᾱ/(1−ᾱ)` toma `inteligibilidad['coeficiente_medio']` fijo de
-  `Datos/salones.py` (0,24 en varios tipos) en lugar de ᾱ = A/S calculado en
-  `calcular_resultados()`. Decidir cuál usar (D-022, punto 3).
+### 2. ᾱ usado en R — CORREGIR
 
-### 3. Diferencias con el estudio base (Rodríguez y Jimeno, 2020)
+- Error: `R = S·ᾱ/(1−ᾱ)` toma `inteligibilidad['coeficiente_medio']` fijo de
+  `Datos/salones.py` (0,24). Ese valor no sale de los materiales del salón y
+  contradice su propio TR: un TR2000 ≈ 1,2 s implica ᾱ2000 ≈ 0,12.
+- Lo correcto: ᾱ es el coeficiente medio de absorción del mismo salón y de
+  la misma banda con la que se calcula el %ALCons (2000 Hz):
+  `ᾱ = A(2000) / S_total`, con A(2000) la absorción total que ya calcula
+  `calcular_resultados()` (superficies + objetos adicionales) y S_total la
+  superficie interior total.
+- Hacer: calcular ᾱ así y pasarlo a R; dejar de usar `coeficiente_medio` de
+  `salones.py` para R (conservar la clave si otra parte la lee; verificar).
+- Verificación hecha en la sesión académica (cálculo reproducible, no en el
+  código): tipo 1 → ᾱ ≈ 0,124 y 3,16·Dc ≈ 3,6 m. El mínimo de 3,16·Dc en los
+  23 tipos es ≈ 2,09 m, mayor que 1,5 m: los resultados actuales no cambian.
 
-Para el capítulo de Resultados (no son errores del software, pero hay que
-explicarlas):
+### 3. Estudio base (Rodríguez y Jimeno, 2020) — análisis para Resultados
 
-- El estudio base reporta Dc = 0,019 m y aplica `%ALCons = 9·TR` a todos los
-  salones (clasificación "pobre"; tipo 1: TR 1,89 s → 17,01 %). El software
-  da 1,03 %–9,35 % (tramo cercano) con r = 1,5 m.
-- TR a 2000 Hz distinto: tipo 1 = 1,19 s en el software frente a 1,89 s en
-  el estudio base. Probable origen: coeficientes de absorción distintos
-  (la fuente de los coeficientes del Excel sigue pendiente en
-  `ACOUSTIC_DATA_CATALOG.md`).
-- El estudio base usa 3,16 (no 3,5). El 3,5 solo aparecía en el Word del
-  equipo y ya se corrigió en el Marco Referencial.
+No se cambia nada en el documento hasta llegar al capítulo de Resultados.
 
-### 4. Coherencia con el documento de grado
+**Error de cálculo en el estudio base (verificado matemáticamente):**
 
-- Metodología: retirar o matizar "validación mediante mediciones reales"; no
-  hay mediciones propias (usar los términos de EVIDENCE_MATRIX).
-- Bibliografía: la entrada ANSI/ASA S12.60:2010 no se agregó (la NTC
-  4595:2025 la cita; agregar solo si el texto la cita directamente).
-- Escala de %ALCons de seis niveles: el documento explica que "aceptable" de
-  Carrión aparece como "regular" en el software. Si se prefiere, unificar el
-  rótulo en la interfaz y el PDF.
+- Su Dc = 0,019 m coincide con `0.14 · √(Q/R)` (divide en lugar de
+  multiplicar): tipos 1, 2 y 3 → 0,019, 0,024 y 0,022 m.
+- Con su propio R = 105,82 el valor correcto es Dc ≈ 2,04 m y
+  3,16·Dc ≈ 6,4 m > 1,5 m. Corresponde la fórmula de campo cercano, no
+  `9·TR`.
+- %ALCons corregido con sus propios TR: 3,43 %–9,46 % (tipo 1: 3,75 % con
+  Sabine y 3,60 % con Eyring). Clasificación "buena/regular", no "pobre".
+  La conclusión de inteligibilidad pobre del estudio viene de ese error.
+
+**Otras inconsistencias internas del estudio base:**
+
+- R no cuadra: 293,04 · 0,24 / 0,76 = 92,5, no 105,82.
+- ᾱ = 0,24 contradice su propio TR (que implica ᾱ2000 ≈ 0,06).
+- S_total = 293,04 m² frente a 232,74 m² geométricos del tipo 1.
+- Tipo 13 a 1000 Hz: Eyring (1,47 s) > Sabine (1,24 s). Es imposible, porque
+  Eyring siempre da un TR menor o igual que Sabine.
+- La tabla de coeficientes cita una página weebly (fuente débil).
+
+**Diferencias de TR (tipo 1: 1,19 s en el software, 1,89 s en el estudio):**
+
+- Las fórmulas son las mismas. La diferencia está en los datos de entrada
+  (coeficientes y mobiliario).
+- Sin mobiliario el software da TR2000 = 3,49 s. Las 42 "Butaca bien
+  tapizada" dominan la absorción.
+- El tipo 17 va al revés: 2,74 s en el software frente a 1,69 s en el estudio.
+- Ningún TR puede declararse correcto hasta validar los datos (abajo). El
+  método de cálculo del software sí es correcto.
+
+### 4. Validación de datos de entrada (POR VALIDAR)
+
+- Fuente de `Datos/coefs_absorcion.xlsx` (39 materiales). Se parece a la
+  tabla de Miyara / mercado argentino (Fonac, Sonex, Durlock). Confirmar y
+  citar en `ACOUSTIC_DATA_CATALOG.md`.
+- Tipo de silla real del Bloque H: ¿tapizada o pupitre de plástico/madera?
+  Verificar con las fotos del Anexo 5 del estudio base o en sitio. Si no son
+  tapizadas, el material "Butaca bien tapizada" sobrestima la absorción.
+- Semántica de los valores de butaca: ¿absorción por unidad (sabinos por
+  asiento) o coeficiente por m²? El código hace `cantidad × coef`, que solo
+  es correcto si es absorción por unidad.
+- "Butaca de madera" no existe en `coefs_absorcion.xlsx`: si un salón la usa,
+  aporta 0 sin aviso. Agregar el material o validar el nombre al cargar.
+- Revisar el tipo 17 (TR mucho mayor que en el estudio base).
+
+### 5. Coherencia con el documento de grado
+
+- Metodología (7.1): queda como sugerencia la frase matizada "verificación
+  del software … con cálculos de referencia y con el estudio de 2020 … sin
+  mediciones en sitio" y se retiró la nota FUENTE PENDIENTE. Pendientes de
+  decisión del equipo (no se tocaron): la frase de la Introducción sobre
+  "mediciones reales", el objetivo específico "Validar el software mediante
+  mediciones reales…", la viñeta "Validación con salones reales del bloque
+  H" (7.2.3.4) y la introducción de Resultados ("mediciones
+  experimentales"). Según EVIDENCE_MATRIX, lo que existe es "verificado
+  matemáticamente", no "validado experimentalmente".
+- Bibliografía: la entrada ANSI/ASA S12.60:2010 no se agrega.
+- Escala de %ALCons: "aceptable" de Carrión aparece como "regular" en el
+  software. Si se prefiere, unificar el rótulo en la interfaz y el PDF.
 
 ## Pendiente para la sesión de Claude Code — 2026-12-04 (D-021 y diseño)
 

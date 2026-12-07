@@ -289,7 +289,7 @@ como limitación. Validación experimental: pendiente, como en D-019/D-020.
 **Estado:** Aprobada por el equipo (2026-12-04) e implementada.
 
 
-## D-022 — Distancia crítica del modelo de Peutz y origen del ᾱ de R (PROPUESTA, POR VALIDAR)
+## D-022 — Distancia crítica del modelo de Peutz y origen del ᾱ de R (APROBADA, pendiente de implementación)
 
 **Contexto.** Durante la redacción del Marco Referencial (2026-12-05/07) se
 contrastó el código con la fuente adoptada en el documento de grado
@@ -335,6 +335,15 @@ paso al tramo `9 · TR`.
 **Alcance de esta entrada.** Solo documentación. No se modificó código en la
 sesión académica. El documento de grado (6.1.5) ya describe la Opción A.
 
-**Estado:** POR VALIDAR — pendiente de decisión del equipo e implementación
-desde Claude Code.
+**Decisión del equipo (2026-12-07).**
+1. Se adopta la Opción A: `Dc = 0,14 · √(Q · R)` con Q = 2 y frontera
+   `r ≤ 3,16 · Dc`.
+2. ᾱ de R = A(2000) / S_total del propio salón (misma banda que el %ALCons).
+   Se deja de usar `inteligibilidad['coeficiente_medio']` para R.
+3. Verificación previa (cálculo reproducible fuera del código): con ᾱ = A/S,
+   3,16 · Dc mínimo en los 23 tipos ≈ 2,09 m > 1,5 m (tipo 1: ᾱ ≈ 0,124,
+   3,16 · Dc ≈ 3,6 m). Los %ALCons actuales no cambian.
+
+**Estado:** APROBADA — pendiente de implementación y prueba de regresión
+desde Claude Code (ver HANDOFF 2026-12-07, puntos 1 y 2).
 

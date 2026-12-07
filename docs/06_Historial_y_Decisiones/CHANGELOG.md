@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-07 (2) — D-022 aprobada y análisis del estudio base (sin cambios de código)
+
+- `DECISIONS.md`: D-022 pasa a APROBADA (Opción A; ᾱ = A(2000)/S_total),
+  pendiente de implementación.
+- `HANDOFF.md`: instrucciones definitivas para corregir Dc y ᾱ; análisis del
+  estudio base de 2020 (error de Dc = 0,14·√(Q/R), %ALCons corregido
+  3,43 %–9,46 %, inconsistencias de R, ᾱ, S_total y Eyring del tipo 13);
+  lista de validación de datos de entrada (fuente de coeficientes, tipo de
+  silla, semántica por unidad, "Butaca de madera" ausente, tipo 17).
+
 ## 2026-12-07 — Documentación: inconsistencias de Dc y ᾱ (D-022, sin cambios de código)
 
 - `DECISIONS.md`: nueva D-022 (POR VALIDAR) sobre la distancia crítica de
