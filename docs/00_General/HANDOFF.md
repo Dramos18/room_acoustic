@@ -72,27 +72,78 @@ No se cambia nada en el documento hasta llegar al capítulo de Resultados.
   (coeficientes y mobiliario).
 - Sin mobiliario el software da TR2000 = 3,49 s. Las 42 "Butaca bien
   tapizada" dominan la absorción.
-- El tipo 17 va al revés: 2,74 s en el software frente a 1,69 s en el estudio.
-- Ningún TR puede declararse correcto hasta validar los datos (abajo). El
-  método de cálculo del software sí es correcto.
+- El tipo 17 va al revés: 2,74 s en el software frente a 1,69 s en el
+  estudio. Causa verificada: material sin datos (punto 4).
+- Ningún TR puede declararse correcto hasta validar los datos (puntos 4 y
+  5). El método de cálculo del software sí es correcto.
 
-### 4. Validación de datos de entrada (POR VALIDAR)
+### 4. Materiales que no existen en la tabla de coeficientes — CORREGIR (error verificado)
 
-- Fuente de `Datos/coefs_absorcion.xlsx` (39 materiales). Se parece a la
-  tabla de Miyara / mercado argentino (Fonac, Sonex, Durlock). Confirmar y
-  citar en `ACOUSTIC_DATA_CATALOG.md`.
-- Tipo de silla real del Bloque H: ¿tapizada o pupitre de plástico/madera?
-  Verificar con las fotos del Anexo 5 del estudio base o en sitio. Si no son
-  tapizadas, el material "Butaca bien tapizada" sobrestima la absorción.
-- Semántica de los valores de butaca: ¿absorción por unidad (sabinos por
-  asiento) o coeficiente por m²? El código hace `cantidad × coef`, que solo
-  es correcto si es absorción por unidad.
-- "Butaca de madera" no existe en `coefs_absorcion.xlsx`: si un salón la usa,
-  aporta 0 sin aviso. Agregar el material o validar el nombre al cargar.
-- Revisar el tipo 17 (TR mucho mayor que en el estudio base).
+`calcular_absorcion()` omite sin aviso cualquier material que no esté en
+`Datos/coefs_absorcion.xlsx` (`if material in coeficientes`), así que su
+absorción queda en 0 y el TR sale más alto de lo que corresponde. Se
+verificó con los 23 tipos:
 
-### 5. Coherencia con el documento de grado
+| Tipo | Material en `salones.py` | Problema | TR 2000 Hz actual → con el nombre corregido |
+|---|---|---|---|
+| 8 | Techo: `Hormigón Normal` | En el Excel es `Hormigón normal` (mayúscula) | 1,49 s → 1,42 s |
+| 9 | Techo: `Hormigón Normal` | Igual | 1,78 s → 1,67 s |
+| 14 | Techo: `Hormigón Normal` | Igual | 1,08 s → 1,04 s |
+| 15 | Techo: `Hormigón Normal` | Igual | 1,42 s → 1,35 s |
+| 16 | Techo: `Hormigón Normal` | Igual | 1,58 s → 1,50 s |
+| 17 | 20 × `Escritorios de madera y metal` | No existe en el Excel: las 20 sillas aportan 0 | 2,74 s → depende del coeficiente que se adopte |
 
+Esto explica la anomalía del tipo 17 (2,74 s frente a 1,69 s del estudio
+base): no es un problema del modelo sino un material sin datos.
+
+Hacer:
+1. Corregir `Hormigón Normal` → `Hormigón normal` en los tipos 8, 9, 14,
+   15 y 16 (o normalizar mayúsculas al buscar).
+2. Tipo 17: agregar al Excel un material de pupitre/silla escolar con
+   valores **por unidad** (m² por silla) de una fuente publicada, o
+   asignar uno existente que corresponda al mobiliario real.
+3. Validación: si un material de un salón o del formulario no existe en la
+   tabla, avisar al usuario (o lanzar error) en lugar de sumar 0.
+4. Prueba automatizada: todos los materiales de los 23 tipos existen en la
+   tabla de coeficientes.
+5. Regresión de RT y %ALCons de los 23 tipos; registrar los valores que
+   cambian en CHANGELOG.
+
+### 5. Tabla de coeficientes de absorción (POR VALIDAR, se revisa con el equipo)
+
+- `Datos/coeficientes.xlsx` (223 materiales, **no se usa** en el cálculo)
+  coincide con la compilación "Tablas de Absorción" del curso de
+  Acondicionamiento Acústico de la FADU (Universidad de la República,
+  Uruguay). `Datos/coefs_absorcion.xlsx` (39 materiales, el que usa el
+  software) es un subconjunto con nombres del mercado argentino. Ninguna
+  de las dos es fuente primaria: hay que identificar y citar la fuente
+  publicada de cada valor (p. ej. libros de texto de acústica o ensayos
+  ISO 354) antes de presentarlos como datos verificados.
+- Ampliar `coefs_absorcion.xlsx` con los materiales que faltan (pupitres,
+  sillas escolares, butaca de madera, personas) desde una fuente
+  publicada, conservando nombres y columnas actuales.
+- **Objetos por unidad.** El documento (6.1.2, ecuación 1) y el código
+  (`cantidad × coef`) tratan sillas y mesas como área de absorción
+  equivalente por objeto (m² por unidad). Es lo correcto, y el equipo lo
+  confirma. La compilación FADU no declara unidades para las filas de
+  butacas: confirmar con la fuente primaria que esos valores son m² por
+  unidad y no coeficientes por m².
+- **Tipo de silla real del Bloque H**: sin confirmar (tapizada o pupitre).
+  Si no son tapizadas, "Butaca bien tapizada" sobrestima la absorción y el
+  TR real sería mayor. Pendiente del equipo.
+- La mesa del docente se registra como `Madera compensada sin cámara`
+  (coeficiente por m²) con cantidad 1. Revisar si debe ser área × coef.
+
+### 6. Coherencia con el documento de grado
+
+- Estado del Google Doc (2026-12-07): sugerencias aceptadas hasta el Marco
+  Legal (capítulos 1 a 6) y en la bibliografía. Quedan como sugerencias
+  solo las tres de Objetivos (4.1 y 4.2) y las dos de Metodología (7.1).
+  En 6.1.5 se sugirió apoyar la formulación de Dc en Carrión y no en el
+  estudio de 2020. Ese estudio se usa como antecedente y fuente del
+  levantamiento de las aulas, no como fuente de fórmulas o datos.
+- El Marco Teórico ya describe el modelo correcto (ecuaciones 1 a 9). Cuando
+  se implementen los puntos 1, 2 y 4, el software queda alineado con él.
 - Metodología (7.1): queda como sugerencia la frase matizada "verificación
   del software … con cálculos de referencia y con el estudio de 2020 … sin
   mediciones en sitio" y se retiró la nota FUENTE PENDIENTE. Pendientes de

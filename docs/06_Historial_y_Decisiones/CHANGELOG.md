@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-12-07 (3) — Materiales sin coeficiente y tabla de absorción (sin cambios de código)
+
+- `HANDOFF.md`: error verificado: materiales que no existen en
+  `coefs_absorcion.xlsx` suman absorción 0 sin aviso (`Hormigón Normal` en
+  los tipos 8, 9, 14, 15 y 16; `Escritorios de madera y metal` en el tipo
+  17, que explica su TR de 2,74 s). Instrucciones de corrección, validación
+  y prueba.
+- `HANDOFF.md`: origen de `coeficientes.xlsx` (compilación FADU, Uruguay;
+  no es fuente primaria), ampliación de la tabla, objetos por unidad
+  (m² por objeto) y tipo de silla del Bloque H (POR VALIDAR).
+
 ## 2026-12-07 (2) — D-022 aprobada y análisis del estudio base (sin cambios de código)
 
 - `DECISIONS.md`: D-022 pasa a APROBADA (Opción A; ᾱ = A(2000)/S_total),
