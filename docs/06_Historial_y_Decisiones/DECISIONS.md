@@ -288,3 +288,53 @@ como limitación. Validación experimental: pendiente, como en D-019/D-020.
 
 **Estado:** Aprobada por el equipo (2026-12-04) e implementada.
 
+
+## D-022 — Distancia crítica del modelo de Peutz y origen del ᾱ de R (PROPUESTA, POR VALIDAR)
+
+**Contexto.** Durante la redacción del Marco Referencial (2026-12-05/07) se
+contrastó el código con la fuente adoptada en el documento de grado
+(Carrión Isbert, *Diseño acústico de espacios arquitectónicos*, Edicions UPC,
+1998, p. 61 y 68) y con Bistafa y Bradley (JAES 48(6), 2000):
+
+- Carrión define la distancia crítica como `Dc = 0,14 · √(Q · R)` y fija la
+  frontera entre los dos tramos de %ALCons en `r = 3,16 · Dc` (√10, punto en
+  que el campo directo cae 10 dB por debajo del reverberante), con Q = 2 y
+  TR a 2 kHz.
+- La expresión `0,21 · √(V / TR)` corresponde en Peutz a la **distancia
+  límite** (que ya incluye el factor ≈ 3,16 sobre la distancia crítica), no a
+  la distancia crítica.
+- `Modelo/alcons2.py::generar_reporte()` usa `calcular_dc(V, TR2000) =
+  0,21 · √(V/TR)` y `calcular_alcons()` la multiplica otra vez por 3,16. El
+  factor queda aplicado dos veces. `calcular_distancia_critica(Q, R) =
+  0,14 · √(Q·R)` existe pero su llamada está comentada.
+- `R` se calcula con un ᾱ fijo tomado de `Datos/salones.py`
+  (`inteligibilidad['coeficiente_medio']`, p. ej. 0,24), no con el
+  ᾱ = A/S que el propio programa obtiene en el cálculo de RT.
+
+**Impacto numérico verificado (script de comparación, 23 salones, r = 1,5 m,
+Q = 2, TR a 2000 Hz de Sabine).** Umbral del software (3,16 · 0,21√(V/TR)):
+5,39–9,32 m. Umbral de Carrión (3,16 · 0,14√(Q·R)): 2,10–3,80 m. En los 23
+salones r = 1,5 m queda por debajo de ambos umbrales, de modo que **todos los
+%ALCons reportados son idénticos** con cualquiera de las dos formulaciones
+(1,03 %–9,35 %). La diferencia aparecería con distancias de oyente mayores
+(entre ≈ 2,1 m y ≈ 9 m, según el salón), donde el software subestimaría el
+paso al tramo `9 · TR`.
+
+**Propuesta (requiere decisión del equipo antes de tocar el código).**
+1. Opción A (recomendada, coherente con el documento de grado): activar
+   `calcular_distancia_critica(Q, R)` en `generar_reporte()` y mantener el
+   umbral `3.16 · Dc` (D-020). `calcular_dc()` queda sin uso o se documenta
+   como distancia límite.
+2. Opción B: conservar `0,21 · √(V/TR)` pero tratarla como distancia límite
+   y comparar `r` contra ella sin multiplicar por 3,16.
+3. En ambos casos, decidir si R usa el ᾱ fijo de `salones.py` o ᾱ = A/S del
+   cálculo de RT (más coherente con el resto del modelo). Registrar el cambio
+   como modificación matemática (CLAUDE.md §5–6), con prueba de regresión
+   sobre los 23 salones y explicación en el reporte.
+
+**Alcance de esta entrada.** Solo documentación. No se modificó código en la
+sesión académica. El documento de grado (6.1.5) ya describe la Opción A.
+
+**Estado:** POR VALIDAR — pendiente de decisión del equipo e implementación
+desde Claude Code.
+

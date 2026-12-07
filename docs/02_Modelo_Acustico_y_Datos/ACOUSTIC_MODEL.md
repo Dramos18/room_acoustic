@@ -69,6 +69,8 @@ Dc' = 0.14 · √(Q · R)
 
 Esta segunda expresión **no está activa en el flujo de generación del reporte**: la llamada correspondiente permanece comentada. No se deben presentar ambas expresiones como equivalentes ni intercambiarlas sin una decisión metodológica y pruebas de impacto.
 
+> **Inconsistencia detectada (2026-12-07, D-022, POR VALIDAR).** Según Carrión (1998, p. 61 y 68), la distancia crítica es `0.14 · √(Q · R)` y la frontera de Peutz es `3.16 · Dc`. La expresión `0.21 · √(V/TR)` corresponde a la distancia *límite* de Peutz, que ya contiene el factor ≈ 3,16; al multiplicarla otra vez por 3.16 en `calcular_alcons()` el factor queda aplicado dos veces. Además, `R` usa el ᾱ fijo de `Datos/salones.py` y no ᾱ = A/S. Para los 23 salones con r = 1,5 m el resultado no cambia (r queda por debajo de ambos umbrales), pero el comportamiento difiere para distancias mayores. El documento de grado ya describe la formulación de Carrión. La corrección del código queda propuesta en D-022.
+
 ### 4.3 Cálculo por tramos
 
 El criterio de transición confirmado para la implementación del proyecto es **3.16 · Dc**:
@@ -126,7 +128,8 @@ El salón queda dentro de un criterio solo si Sabine y Eyring no superan el lím
 
 - El umbral 3.16 · Dc se adopta como criterio de implementación y se registra en D-020. La fuente académica secundaria identificada en `docs/02_Modelo_Acustico_y_Datos/ALCONS_CLASSIFICATION_REVIEW.md` describe el mismo criterio por tramos y lo atribuye a Peutz a través de una referencia intermedia.
 - La ecuación de Dc activa (0.21 · √(V/TR_2000Hz)) está identificada por inspección directa del código. La ecuación alternativa (0.14 · √(Q·R)) está definida pero no se utiliza en el flujo activo.
-- La revisión bibliográfica disponible no permitió verificar carácter por carácter las ecuaciones de Dc y R en la fuente primaria original; las fórmulas aparecen como imágenes en el documento secundario. La procedencia primaria debe completarse antes de afirmar una validación bibliográfica exhaustiva.
+- Fuente primaria de las ecuaciones de Dc, R y del umbral 3,16: verificada en Carrión Isbert (1998), p. 61 (Dc y R) y p. 68 (r = 3,16 · Dc, Q = 2, 2 kHz); escala cualitativa en la Tabla 1.6 (p. 69). La distinción entre distancia crítica y distancia límite se apoya en Bistafa y Bradley (2000). Ver D-022.
+- La revisión bibliográfica disponible no permitió verificar carácter por carácter las ecuaciones de Dc y R en la fuente primaria original; las fórmulas aparecen como imágenes en el documento secundario. La procedencia primaria debe completarse antes de afirmar una validación bibliográfica exhaustiva. *(Actualización 2026-12-07: verificada en Carrión, 1998; ver la línea siguiente.)*
 - La validez experimental de los resultados requiere mediciones independientes; no se deduce de que la aplicación ejecute las ecuaciones.
 
 ## 7. Regla de control de cambios

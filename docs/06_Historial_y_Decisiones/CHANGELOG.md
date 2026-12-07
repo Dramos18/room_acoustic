@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026-12-07 — Documentación: inconsistencias de Dc y ᾱ (D-022, sin cambios de código)
+
+- `DECISIONS.md`: nueva D-022 (POR VALIDAR) sobre la distancia crítica de
+  Peutz (0,21·√(V/TR) es la distancia límite; el factor 3,16 se aplica dos
+  veces) y el ᾱ fijo usado en R.
+- `ACOUSTIC_MODEL.md`: nota de inconsistencia en §4.2 y fuente primaria
+  verificada (Carrión, 1998, p. 61, 68 y 69) en §6.
+- `HANDOFF.md`: pendientes para Claude Code (D-022, ᾱ de R, diferencias con
+  el estudio base de 2020, coherencia con Metodología).
+- Verificación: script de comparación sobre los 23 salones (r = 1,5 m): los
+  %ALCons son idénticos con ambas formulaciones de Dc.
+
 ## 2026-12-04 — D-021: criterios de referencia del Tr MID (NTC 4595:2025 + BB93)
 
 - Nuevo `Modelo/criteriosRT.py`: `tr_mid`, `limite_ntc4595`, `evaluar_criterios`

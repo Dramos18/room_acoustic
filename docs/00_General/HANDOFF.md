@@ -1,5 +1,57 @@
 # Handoff
 
+## Pendiente para la sesión de Claude Code — 2026-12-07 (Marco Referencial e inconsistencias)
+
+La sesión de redacción académica reescribió el Marco Referencial (6.1, 6.2 y
+6.3) del documento de grado como **sugerencias** en el Google Doc compartido.
+No se modificó código. Lo siguiente queda para resolver desde Claude Code:
+
+### 1. Distancia crítica de Peutz (D-022, POR VALIDAR)
+
+- `Modelo/alcons2.py::generar_reporte()` usa `calcular_dc()` =
+  `0.21 · √(V/TR2000)`, que en Peutz es la distancia **límite**, y
+  `calcular_alcons()` la vuelve a multiplicar por 3.16 (factor aplicado dos
+  veces).
+- El documento de grado (6.1.5) adopta Carrión (1998): `Dc = 0.14 · √(Q·R)`
+  y frontera `r = 3.16 · Dc`. Eso corresponde a activar
+  `calcular_distancia_critica(Q, R)` (Opción A de D-022).
+- Impacto en los 23 salones con r = 1,5 m: **ninguno** (todos quedan en el
+  tramo cercano con ambas fórmulas). Cambia el comportamiento para distancias
+  de oyente entre ≈ 2,1 m y ≈ 9 m.
+- Hacer: decidir A o B, implementar, prueba de regresión sobre los 23
+  salones, actualizar ACOUSTIC_MODEL §4.2 y D-022.
+
+### 2. ᾱ usado en R
+
+- `R = S·ᾱ/(1−ᾱ)` toma `inteligibilidad['coeficiente_medio']` fijo de
+  `Datos/salones.py` (0,24 en varios tipos) en lugar de ᾱ = A/S calculado en
+  `calcular_resultados()`. Decidir cuál usar (D-022, punto 3).
+
+### 3. Diferencias con el estudio base (Rodríguez y Jimeno, 2020)
+
+Para el capítulo de Resultados (no son errores del software, pero hay que
+explicarlas):
+
+- El estudio base reporta Dc = 0,019 m y aplica `%ALCons = 9·TR` a todos los
+  salones (clasificación "pobre"; tipo 1: TR 1,89 s → 17,01 %). El software
+  da 1,03 %–9,35 % (tramo cercano) con r = 1,5 m.
+- TR a 2000 Hz distinto: tipo 1 = 1,19 s en el software frente a 1,89 s en
+  el estudio base. Probable origen: coeficientes de absorción distintos
+  (la fuente de los coeficientes del Excel sigue pendiente en
+  `ACOUSTIC_DATA_CATALOG.md`).
+- El estudio base usa 3,16 (no 3,5). El 3,5 solo aparecía en el Word del
+  equipo y ya se corrigió en el Marco Referencial.
+
+### 4. Coherencia con el documento de grado
+
+- Metodología: retirar o matizar "validación mediante mediciones reales"; no
+  hay mediciones propias (usar los términos de EVIDENCE_MATRIX).
+- Bibliografía: la entrada ANSI/ASA S12.60:2010 no se agregó (la NTC
+  4595:2025 la cita; agregar solo si el texto la cita directamente).
+- Escala de %ALCons de seis niveles: el documento explica que "aceptable" de
+  Carrión aparece como "regular" en el software. Si se prefiere, unificar el
+  rótulo en la interfaz y el PDF.
+
 ## Pendiente para la sesión de Claude Code — 2026-12-04 (D-021 y diseño)
 
 El cambio D-021 (criterios de referencia del Tr MID: NTC 4595:2025 principal,
