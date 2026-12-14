@@ -51,6 +51,17 @@ resultados que aún no hay).
 - Diagrama de Gantt / cronograma: sin crear.
 - Flujo de actividades de verificación: revisar coherencia con 8.2.4.
 
+## Formato de leyendas (2026-12-14, 17:40)
+
+- Numeración de tablas y figuras sin cambios en esta revisión.
+- Títulos sugeridos en Google Docs: Figuras 7–13 (Daniel) con los nombres de
+  pantalla de la Tabla 11; Tabla 1 y Figuras 1, 3, 5 y 6 del cap. 7 con el
+  formato "Tabla/Figura N. Título" (esta sesión).
+- En Word: estilo único de leyenda (12 pt, NTC 1486:2022), "conservar con
+  el siguiente" para que la leyenda no quede separada (Tabla 14, Figura 12)
+  y "(Continuación)" en las tablas que pasan de página (6, 7, 8, 12–17,
+  19–22; ya tienen la fila de encabezado fija en Google Docs).
+
 ## Notas
 
 - Las Tablas 2 a 5 anteriores (fichas) eran tarea de Daniel; las nuevas

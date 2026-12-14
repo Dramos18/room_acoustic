@@ -125,6 +125,74 @@ del componente de criterios, 2026-12-14, Python 3.13). Nada se declara
 **Detalles de formato para el paso final en Word:** primera columna
 angosta en Tablas 10 y 18; revisar sangrías de las tablas pegadas.
 
+### 2026-12-14 (17:40) — Diseño del capítulo 8 según NTC 1486:2022
+
+Encargo: `PROMPT_REVISION_FORMATO_CAP8.md` (preparado desde la sesión de
+Daniel). Todo en modo sugerencia, salvo las propiedades de tabla (Google
+Docs las aplica directamente). Durante la sesión el equipo aceptó gran
+parte del capítulo 8 y Daniel estuvo editando a la vez.
+
+**A. Títulos de tablas y figuras (caps. 7 y 8)**
+- "Tabla 1 Requisitos Técnicos Funcionales" → "Tabla 1. Requisitos técnicos
+  funcionales" (sigue la nota de 7.4.3.1: se elimina al aceptar la Tabla 7).
+- "Figura 5 Flujo…" → "Figura 5. Flujo de actividades de prueba del software".
+- "Figura 6 Diagrama de Componentes – Fase de Implementación Final" →
+  "Figura 6. Diagrama de componentes – fase de implementación final".
+- Figuras 1 y 3: se quitó el punto final; Fuente de la Figura 1:
+  "Elaboración Propia" → "elaboración propia".
+- Figuras 7 a 13 ya tenían la sugerencia de Daniel; no se tocaron.
+- Los números de figura del capítulo 7 son campos (en el esquema aparecen
+  como "Figura ."); el número real lo pone Word.
+
+**B. Estilos**
+- Párrafo inicial de 8.2.2.4 y nota de edición tras la Tabla 17: de
+  "Título" a texto normal, Arial 12, justificado (la nota, en cursiva como
+  las demás).
+- Tabla 1 y Figuras 1, 5 y 6 del cap. 7: de "Título" a texto normal
+  (Arial; Figura 1 en negrita y 10 pt como las demás del cap. 7).
+- Viñetas sueltas delante de Tabla 1 y Figuras 3–5: no se ven en Google
+  Docs; quedan para Word (como ya dice el HANDOFF).
+
+**C. Párrafos vacíos**
+- Antes de 8.2.2: dos párrafos vacíos de texto normal sugeridos para
+  borrar (no se encontró un título vacío de nivel 3; mobilebasic tampoco lo
+  muestra).
+- Entre Figuras 9–10, 10–11 y 11–12: un renglón vacío cada uno, sugerido
+  para borrar.
+- Antes de BIBLIOGRAFÍA: siete párrafos vacíos sugeridos para borrar, salto
+  de página insertado y título centrado. Sin numeral (texto normal).
+
+**D. Tablas largas** (6, 7, 8, 12–17, 19–22): "Fijar filas de
+encabezado = 1" activado; con eso Google Docs desactiva "Permitir que la
+fila se desborde por las páginas". En Word: repetir encabezado y agregar
+"(Continuación)" en la parte que pasa de página.
+
+**E. Propuesta sin aplicar (requiere confirmación de Emanuel y Daniel):**
+pasar las Tablas 12–17 (fichas, ~6 páginas) a un Anexo A y dejar en
+8.2.2.4 una tabla resumen (componente, archivos, requisitos, estado).
+
+**F. Señalado sin corregir (decisiones para el paso a Word):**
+- Títulos de 3.er y 4.º nivel en mayúscula sostenida en todo el documento;
+  la NTC 1486:2022 (4.2.2.2) pide mayúscula inicial para 3.º y 4.º nivel
+  (con punto seguido y texto en el mismo renglón).
+- En 6.3 los títulos están en Tipo Título ("Normativa Nacional Sobre
+  Ruido Y…").
+- Python 3.9 en la bibliografía y la nota 10; el capítulo 8 dice 3.13.
+- Capturas de las Figuras 8 a 12 con "Activar Windows", de una versión
+  anterior.
+- Leyendas y fuentes de los caps. 6–7 están en estilo "Título" (aparecen
+  en el esquema); las del cap. 8 en texto normal. En Word todas pasan al
+  estilo de título de tabla/figura.
+- Tamaño de las leyendas: 10 pt negrita (caps. 6–7) frente a 12 pt normal
+  (cap. 8); unificar en Word (la NTC indica 12 pt).
+- Leyendas separadas de su tabla o figura por salto de página (Tabla 14,
+  Figura 12): en Word, "conservar con el siguiente".
+- BIBLIOGRAFÍA no tiene estilo de título; en Word debe entrar a la tabla
+  de contenido sin numeral.
+- Al final del capítulo 8 hay un bloque con el texto del encargo pegado y
+  ya sugerido para borrar (no lo escribió esta sesión): aceptar esa
+  eliminación.
+
 ## Propuestas para el software
 
 Ninguna nueva. El capítulo 8 reescrito depende de que se implementen
