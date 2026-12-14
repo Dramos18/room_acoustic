@@ -83,9 +83,54 @@ no corregidos):
 
 **Cambios en el Google Doc en esta entrada:** ninguno.
 
+### 2026-12-14 — Reescritura del capítulo 8 (en modo sugerencia)
+
+Por pedido de Emanuel (16:35 y 16:42) se reescribió el capítulo 8
+completo directamente en el Google Doc, como **sugerencias** (lo anterior
+queda tachado, nada se aceptó). Texto fuente: `CAPITULO_8_PROPUESTA.md`.
+
+**Estructura sugerida:** 8.1 Introducción · 8.2 Resultados por fase
+(Tabla 6) · 8.2.1 Fase de análisis (antes "Fase de análisis y revisión de
+antecedentes"; RF Tabla 7, RNF Tabla 8, modelo de cálculo Tabla 9, datos
+de partida) · 8.2.2 Fase de diseño (arquitectura Tabla 10, interfaz
+Tabla 11, flujo de navegación, fichas Tablas 12–17 que sustituyen las
+antiguas Tablas 2–5, estructura de los datos Tabla 18; título 8.2.2.5
+renombrado a "Diseño de la estructura de los datos") · 8.2.3 Fase de
+implementación (primera versión, etapa de ajustes, Tablas 19–20, nota al
+pie al repositorio) · 8.2.4 Fase de pruebas y verificación (pruebas
+realizadas, inconsistencias Tabla 21, verificación matemática y usabilidad
+como PENDIENTE) · 8.2.5 Documentación y entrega · 8.3 Aplicación a los 23
+tipos de salón (PENDIENTE) · 8.4 Síntesis frente a los objetivos
+(Tabla 22).
+
+**Figuras:** ninguna se borró; Figuras 7–13 se conservan con notas de
+edición. Inventario y propuestas en `FIGURAS_Y_TABLAS_PENDIENTES.md`.
+
+**Estados usados:** "implementado" y "probado" (8 pruebas automatizadas
+del componente de criterios, 2026-12-14, Python 3.13). Nada se declara
+"verificado matemáticamente" ni "validado experimentalmente".
+
+**Preguntas abiertas para Emanuel y Daniel:**
+
+1. Fechas de inicio y fin de la primera versión y de la reanudación (8.2.3.1
+   y 7.4.2).
+2. ¿Se hará la prueba de usabilidad con cinco usuarios? (8.2.4.4).
+3. ¿D-019 y D-020 tienen el aval del director? (Tabla 20).
+4. Cómo presentar el error de Dc del estudio de 2020 (8.3), con el director.
+5. Daniel debe confirmar las fichas nuevas (Tablas 12–17).
+6. Formato de la cita del repositorio (nota al pie, POR VALIDAR).
+7. Filas OE3 y OE4 de la Tabla 22, según se decidan las sugerencias de los
+   objetivos.
+
+**Detalles de formato para el paso final en Word:** primera columna
+angosta en Tablas 10 y 18; revisar sangrías de las tablas pegadas.
+
 ## Propuestas para el software
 
-Ninguna nueva en esta entrada. Siguen vigentes las del `HANDOFF.md`
+Ninguna nueva. El capítulo 8 reescrito depende de que se implementen
+(en este orden): corrección de nombres de materiales y material del tipo
+17, D-022 (Dc con ecuación 7 y ᾱ = A/S), hoja de referencia del plan de
+pruebas. Siguen vigentes las del `HANDOFF.md`
 (D-022, ᾱ de R, materiales sin coeficiente, plan de pruebas, exportación a
 Excel si se aprueba el objetivo 4, distribución).
 
