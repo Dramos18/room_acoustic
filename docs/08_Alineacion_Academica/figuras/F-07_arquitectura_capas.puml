@@ -1,0 +1,57 @@
+@startuml F-07_arquitectura_capas
+' Propuesta F-07: actualización de la Figura 7 (Arquitectura MVC+S del sistema).
+' Fuente: Tabla 10 de CAPITULO_8_PROPUESTA.md; carpetas y archivos verificados
+' en la rama feat/criterios-tr-ntc4595 (2026-12-14).
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam componentStyle rectangle
+left to right direction
+
+package "Vista" {
+  [Inicio y selección de análisis\n(main.py, ventIniciarAnalisis.py)] as V0
+  [Formulario TR (M1)\n(ventTiempoReverberacion.py)] as V1
+  [Resultados TR (M1 y M3)\n(ventGraficaRT.py)] as V2
+  [Inteligibilidad (M2)\n(ventInteligibilidad.py,\nventResultadosInteligibilidad.py)] as V3
+  [Base de datos (M3)\n(ventInfoBD.py)] as V4
+  [Ayuda\n(ventAyuda.py)] as V5
+  [Diseños Qt Designer (.ui)\ny clases generadas] as VUI
+}
+
+package "Controlador" {
+  [controlTR.py\nprocesar_datos] as C1
+  [Controlador.py\nmateriales y coeficientes] as C2
+}
+
+package "Modelo" {
+  [calculoRT2.py\náreas, absorción,\nSabine, Eyring] as M1
+  [alcons2.py\nR, Dc, %ALCons, nivel] as M2
+  [criteriosRT.py\nTr MID, NTC 4595:2025, BB93] as M3
+}
+
+package "Datos" {
+  [salones.py\n23 tipos de salón] as D1
+  [coefs_absorcion.xlsx\ncoeficientes por banda] as D2
+  [reportePDF.py\nreportes (ReportLab)] as D3
+}
+
+package "Recursos" {
+  [Íconos, GIF y estilos\n(paleta, tipografía)] as R1
+}
+
+V1 --> C1 : datos del aula
+V4 --> C1 : salón elegido
+V4 ..> D1 : lee
+V1 ..> C2 : listas de materiales
+C2 ..> D2 : lee
+C1 --> M1 : calcular_resultados
+M1 --> M2 : inteligibilidad (opcional)
+M1 --> M3 : evaluar_criterios
+M1 ..> D2 : coeficientes
+V3 --> M2 : generar_reporte
+C1 --> V2 : resultados
+V2 --> D3 : reporte TR
+V3 --> D3 : reporte %ALCons
+V0 ..> R1
+V2 ..> R1
+@enduml

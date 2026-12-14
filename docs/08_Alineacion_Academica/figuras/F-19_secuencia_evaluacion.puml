@@ -1,0 +1,40 @@
+@startuml F-19_secuencia_evaluacion
+' Propuesta F-19: secuencia de una evaluación del módulo de tiempo de reverberación
+' (8.2.3). Funciones verificadas en el código (2026-12-14). M3 entra por el mismo
+' controlador con el registro del salón elegido.
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Arial
+
+actor Usuario
+participant "Formulario TR\n(Vista)" as F
+participant "controlTR\n(Controlador)" as C
+participant "calculoRT2\n(Modelo)" as M
+participant "criteriosRT\n(Modelo)" as K
+participant "alcons2\n(Modelo)" as A
+participant "Resultados TR\n(Vista)" as R
+participant "reportePDF\n(Datos)" as P
+
+Usuario -> F : ingresa datos y presiona\nIniciar análisis
+F -> F : validar dimensiones, materiales\ny objetos adheridos
+alt datos inválidos
+  F --> Usuario : mensaje junto al campo
+else datos válidos
+  F -> C : procesar_datos(datos)
+  C -> M : calcular_resultados(datos)
+  M -> M : áreas, absorción por banda,\nSabine y Eyring
+  M -> K : evaluar_criterios(Sabine, Eyring, V)
+  K --> M : estado NTC 4595:2025 y BB93
+  opt inteligibilidad activada
+    M -> A : generar_reporte(...)
+    A --> M : R, Dc, %ALCons y nivel
+  end
+  M --> C : resultados
+  C --> F : resultados
+  F -> R : mostrar resultados
+  R --> Usuario : veredicto, Tr MID, tabla y gráfica
+  Usuario -> R : Guardar reporte PDF
+  R -> P : reporte_tiempo_reverberacion(resultados)
+  P --> Usuario : guardado o error
+end
+@enduml

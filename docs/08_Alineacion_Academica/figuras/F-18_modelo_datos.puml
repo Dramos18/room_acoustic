@@ -1,0 +1,58 @@
+@startuml F-18_modelo_datos
+' Propuesta F-18: modelo de datos (8.2.2.5, Tabla 18).
+' Claves verificadas en Datos/salones.py y columnas en Datos/coefs_absorcion.xlsx (2026-12-14).
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Arial
+hide methods
+hide circle
+
+class "TipoDeSalon\n(salones.py)" as TS {
+  Tipo : entero
+  aulas : texto [opcional]
+}
+class Dimensiones {
+  largo : m
+  ancho : m
+  altura : m
+}
+class "Superficie\n(Frontal, Trasera, Izquierda,\nDerecha, Piso, Techo)" as SUP {
+  material : texto
+}
+class ObjetoAdherido {
+  nombre : texto
+  material : texto
+  area : m²
+}
+class ObjetoAdicional {
+  nombre : texto
+  material : texto
+  cantidad : unidades
+}
+class "Inteligibilidad\n[opcional]" as IH {
+  distancia : m
+  coeficiente_medio : adimensional
+}
+class "Material\n(coefs_absorcion.xlsx)" as MAT {
+  Material : texto (llave)
+  125 Hz … 4000 Hz : coeficientes
+}
+
+TS "1" *-- "1" Dimensiones
+TS "1" *-- "6" SUP
+SUP "1" *-- "0..*" ObjetoAdherido
+TS "1" *-- "0..*" ObjetoAdicional
+TS "1" *-- "0..1" IH
+SUP "0..*" --> "1" MAT : material
+ObjetoAdherido "0..*" --> "1" MAT : material
+ObjetoAdicional "0..*" --> "1" MAT : material
+
+note bottom of MAT
+  Regla de integridad: todo material registrado
+  debe existir en la hoja (hoy falla en 6 tipos, 8.2.4.2).
+end note
+note right of IH
+  Con D-022, coeficiente_medio se reemplaza
+  por ᾱ = A/S calculado (ecuación 2).
+end note
+@enduml
