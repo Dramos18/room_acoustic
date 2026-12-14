@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-14 (3) — Revisión del capítulo 8 (sin cambios de código)
+
+- Google Doc: sugerencias de Daniel sobre el capítulo 8 de Emanuel (títulos,
+  títulos de figuras, referencia a la NTC, nota del capítulo 7, bibliografía).
+- Nuevo `PROMPT_REVISION_FORMATO_CAP8.md` con las tareas de diseño ICONTEC
+  para la sesión de Emanuel; `HANDOFF.md` actualizado.
+
 ## 2026-12-14 (2) — Capítulo 7 aceptado en el documento (sin cambios de código)
 
 - Google Doc: se aceptaron las sugerencias del capítulo 7. Los títulos

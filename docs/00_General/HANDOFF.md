@@ -6,6 +6,21 @@
 > `docs/08_Alineacion_Academica/BITACORA_SESION_ACADEMICA.md`. Esa sesión
 > no modifica código; sus propuestas se deciden desde Claude Code.
 
+## Revisión del capítulo 8 desde la sesión de Daniel — 2026-12-14, 17:30
+
+- **Contenido de la sesión de Emanuel verificado contra el código**: primer
+  commit del 20-04-2025 con 70 archivos, funciones de la Tabla 9, 8 pruebas de
+  `test_criterios_rt.py` aprobadas, volúmenes de 89,1 a 219,1 m³, umbral
+  3,16·Dc de 5,39–9,32 m (código actual) frente a 2,08–3,77 m (con D-022) y
+  TR de los tipos 8, 9, 14, 15 y 16. Sin errores de contenido.
+- **Sugerencias de Daniel encima de las de Emanuel** (sin aceptar): "Tabla 21
+  de la NTC" → "NTC 4595:2025 según el volumen del aula"; títulos de 4.º nivel
+  en mayúscula inicial; títulos de las Figuras 7 a 13 con el formato "Figura
+  N. Título"; nota de 7.4.3.1 (la Tabla 1 queda reemplazada por la Tabla 7);
+  BIBLIOGRAFÍA con tilde; entrada del repositorio en la bibliografía.
+- **Pendiente de diseño para la sesión de Emanuel**: ver
+  `docs/08_Alineacion_Academica/PROMPT_REVISION_FORMATO_CAP8.md`.
+
 ## Estado — 2026-12-14, tarde (capítulo 7 ACEPTADO)
 
 El equipo aprobó el capítulo 7 (Metodología) y **todas sus sugerencias
