@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-14 (2) — Capítulo 7 aceptado en el documento (sin cambios de código)
+
+- Google Doc: se aceptaron las sugerencias del capítulo 7. Los títulos
+  7.4.3.1–7.4.3.5 se rehicieron para conservar el numeral (NTC 1486 exige
+  numeración hasta el 4.º nivel) y se quitó "Actividades realizadas:".
+- Quedan sin aceptar, por decisión del equipo: objetivo específico 3,
+  4.1/4.2 e Introducción.
+- `HANDOFF.md`: estado del capítulo, método para editar títulos numerados
+  y formato menor pendiente. `CHAPTER_MAPPING.md` §7 actualizado.
+
 ## 2026-12-14 — Plan de pruebas y pendientes de la Metodología (sin cambios de código)
 
 - Nuevo `docs/05_Calidad_y_Validacion/PLAN_DE_PRUEBAS.md`: pruebas

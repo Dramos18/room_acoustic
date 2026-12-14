@@ -1,9 +1,42 @@
 # Handoff
 
+## Estado — 2026-12-14, tarde (capítulo 7 ACEPTADO)
+
+El equipo aprobó el capítulo 7 (Metodología) y **todas sus sugerencias
+quedaron aceptadas** en el Google Doc. Lo que sigue en esta sección describe
+el contenido vigente del capítulo.
+
+- **Encabezados de 4.º nivel.** Al aceptar el reemplazo de los títulos de
+  las fases se perdía el numeral (7.4.3.1…). NTC 1486:2022 (4.2.2.2, ver
+  `docs/08_Alineacion_Academica/ACADEMIC_STANDARDS.md` §4) exige
+  numeración decimal hasta el cuarto nivel, así que el numeral **debe
+  quedarse**. Se corrigió: 7.4.3.1 Fase de análisis, 7.4.3.2 Fase de
+  diseño, 7.4.3.3 Fase de implementación, 7.4.3.4 Fase de pruebas y
+  verificación, 7.4.3.5 Fase de documentación y entrega (numerados, en
+  negrita; se quitó la línea "Actividades realizadas:").
+- **Causa y método** (para futuras ediciones con Claude en Google Docs):
+  una sugerencia que reemplaza un encabezado seleccionando el párrafo
+  completo incluye su ¶; al aceptarla, el encabezado se fusiona con el
+  párrafo siguiente y pierde lista y estilo. Para cambiar un título numerado:
+  seleccionar solo el texto del título (sin el ¶) y reemplazarlo; no
+  reemplazar el párrafo entero.
+- **Sin aceptar, a propósito (lo sabe el equipo):** las 3 sugerencias de
+  Objetivos (objetivo específico 3 y textos de 4.1/4.2) y la frase de la
+  Introducción sobre "mediciones reales". Quedan pendientes de decisión.
+  No aceptarlas ni modificarlas sin instrucción explícita.
+- **Formato menor pendiente (aplicar en la pasada final en Word):** quedan
+  viñetas sueltas delante de los títulos de Tabla 1 y Figuras 3, 4 y 5 del
+  capítulo 7 (la de Figura 6 ya se quitó). Notas de edición y marcadores
+  de figura en cursiva siguen en el texto hasta que se resuelvan.
+- Citas del capítulo (nota al pie, NTC 1486): Hernández Sampieri;
+  Bransford y Stein (IDEAL); Sommerville; Hunt y Thomas (DRY, en
+  Bibliografía); Oberkampf y Trucano (verificación). Sin cambios de
+  referencias adicionales en esta sesión.
+
 ## Pendiente — 2026-12-14 (capítulo 7, Metodología)
 
 La sesión de redacción reescribió el capítulo 7 del Google Doc como
-**sugerencias** (sin aceptar). Nueva estructura: 7.1 Tipo y enfoque (tabla
+sugerencias, ya aceptadas (ver la sección anterior). Nueva estructura: 7.1 Tipo y enfoque (tabla
 de clasificación), 7.2 Unidad de análisis y fuentes de datos, 7.3
 Operacionalización de las variables, 7.4 Marco metodológico integrado
 (7.4.1 Método IDEAL, 7.4.2 Desarrollo incremental y tablero Kanban, 7.4.3
