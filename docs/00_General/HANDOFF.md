@@ -1,5 +1,11 @@
 # Handoff
 
+> **Sesión académica (Emanuel), desde el 2026-12-14:** su registro de
+> revisiones, cambios al Google Doc, pendientes y propuestas para el
+> software está en
+> `docs/08_Alineacion_Academica/BITACORA_SESION_ACADEMICA.md`. Esa sesión
+> no modifica código; sus propuestas se deciden desde Claude Code.
+
 ## Estado — 2026-12-14, tarde (capítulo 7 ACEPTADO)
 
 El equipo aprobó el capítulo 7 (Metodología) y **todas sus sugerencias
