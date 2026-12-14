@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-14 — Plan de pruebas y pendientes de la Metodología (sin cambios de código)
+
+- Nuevo `docs/05_Calidad_y_Validacion/PLAN_DE_PRUEBAS.md`: pruebas
+  unitarias con unittest y casos calculados a mano, pruebas de datos,
+  verificación contra hoja de referencia, integración y usabilidad
+  (5 usuarios).
+- `HANDOFF.md`: pendientes del capítulo 7 (manual de usuario en Ayuda, sin
+  video demo; figuras por elaborar; traslados al capítulo 8; fechas).
+
 ## 2026-12-07 (3) — Materiales sin coeficiente y tabla de absorción (sin cambios de código)
 
 - `HANDOFF.md`: error verificado: materiales que no existen en

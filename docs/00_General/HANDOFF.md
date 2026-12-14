@@ -1,5 +1,45 @@
 # Handoff
 
+## Pendiente — 2026-12-14 (capítulo 7, Metodología)
+
+La sesión de redacción reescribió el capítulo 7 del Google Doc como
+**sugerencias** (sin aceptar). Nueva estructura: 7.1 Tipo y enfoque (tabla
+de clasificación), 7.2 Unidad de análisis y fuentes de datos, 7.3
+Operacionalización de las variables, 7.4 Marco metodológico integrado
+(7.4.1 Método IDEAL, 7.4.2 Desarrollo incremental y tablero Kanban, 7.4.3
+Fases del desarrollo: análisis, diseño, implementación, pruebas y
+verificación, documentación y entrega). No se modificó código.
+
+### Para Claude Code (software)
+
+1. **Pruebas unitarias**: seguir
+   `docs/05_Calidad_y_Validacion/PLAN_DE_PRUEBAS.md` (unittest, casos con
+   valores calculados a mano, pruebas de datos, verificación contra hoja de
+   referencia de los 23 tipos). Escribir las de Dc y ᾱ después de aplicar
+   D-022.
+2. **Manual de usuario** dentro de la sección de Ayuda del software. **No
+   habrá video demo**; no mencionarlo en ningún entregable.
+3. **Prueba de usabilidad** con 5 usuarios, después de las correcciones del
+   HANDOFF (plan en PLAN_DE_PRUEBAS.md §6).
+
+### Para el documento (pendientes del equipo)
+
+- Precisar fechas: primera versión (≈ 3 meses), pausa y etapa de ajustes;
+  si el tablero Kanban se retomó (nota en cursiva en 7.4.2).
+- Figuras por elaborar en PlantUML (marcadas en cursiva en el documento):
+  marco metodológico integrado (7.4), cronograma de Gantt (7.4.3) y flujo
+  de verificación (7.4.3.4, reemplaza la figura actual de pruebas).
+- Trasladar a 8.2.1 la tabla de requisitos funcionales y la figura de la
+  lógica del sistema; crear la tabla de requisitos no funcionales.
+- Trasladar a 8.2.2 la figura de componentes de la fase de diseño; la de la
+  fase de entrega se traslada o se elimina.
+- Renumerar tablas y figuras del capítulo al final.
+- Siguen sin resolver: frase de la Introducción sobre "mediciones reales",
+  sugerencias pendientes del objetivo específico 3 y de 4.1/4.2, e
+  introducción de Resultados ("mediciones experimentales").
+- Bibliografía: se agregó Hunt y Thomas (1999) para DRY y se quitó la
+  entrada de Wikipedia; la nota de LinkedIn sobre IDEAL se eliminó.
+
 ## Pendiente para la sesión de Claude Code — 2026-12-07 (Marco Referencial e inconsistencias)
 
 La sesión de redacción académica reescribió el Marco Referencial (6.1, 6.2 y
