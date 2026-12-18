@@ -222,6 +222,19 @@ pendientes) en `CAPITULO_7_REVISION.md`.
   nivel en mayúscula inicial (todo el documento, en Word); nota de
   Bransford y Stein (6.1.7) sin ciudad ni editorial.
 
+### 2026-12-18 (17:10) — Recuperación del trabajo y verificación de acceso
+
+- Inventario en `INVENTARIO_SUGERENCIAS_CAP7.md`: las «~330» son las 326
+  operaciones de la primera generación (cambio palabra por palabra) y las
+  130 son las mismas modificaciones agrupadas. Ambos lotes se guardaron en
+  `herramientas/operaciones/`.
+- El Google Doc no cambió desde la lectura base (misma revisión, índices
+  idénticos).
+- Segundo intento de escritura en modo sugerencia: «Permission denied».
+  **Trabajo detenido** hasta que la cuenta conectada tenga permiso.
+- Ajuste pendiente para la consolidación: el párrafo de objetivos de 7.4
+  debe citar la formulación aprobada y declarar lo no ejecutado (OE3, OE4).
+
 ## Propuestas para el software
 
 Ninguna nueva. El capítulo 8 reescrito depende de que se implementen
