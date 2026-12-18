@@ -1,0 +1,59 @@
+// Figura 1 del capítulo 7: Diseño metodológico del proyecto (numeral 7.4).
+// Fuente reproducible (Graphviz). Exportar:
+//   dot -Tpng -Gdpi=200 F-C7-01_diseno_metodologico.dot -o F-C7-01_diseno_metodologico.png
+//   dot -Tsvg F-C7-01_diseno_metodologico.dot -o F-C7-01_diseno_metodologico.svg
+// Tres niveles (investigación, solución del problema con IDEAL, construcción
+// del producto en cinco fases), su relación (líneas punteadas: paso de IDEAL
+// que se concreta en cada fase) y los objetivos específicos (OE) a los que
+// contribuye cada fase. Coincide con las Tablas 1 a 4 del capítulo 7.
+digraph diseno_metodologico {
+  graph [rankdir=TB, fontname="Arial", fontsize=13, nodesep=0.3, ranksep=0.6,
+         bgcolor="white", pad=0.2, newrank=true];
+  node  [fontname="Arial", fontsize=11, shape=box, style="rounded,filled",
+         fillcolor="white", penwidth=1.2, margin="0.10,0.06", width=1.9, height=0.8];
+  edge  [fontname="Arial", fontsize=9.5, arrowsize=0.7];
+
+  subgraph cluster_inv {
+    label="Nivel 1. Investigación (7.1 a 7.3): qué se estudia y con qué datos";
+    labeljust=l; style="filled"; fillcolor="#DEEAF6"; color="#1F3864";
+    node [color="#1F3864"]; edge [color="#1F3864"];
+    n1 [label="Enfoque cuantitativo,\npropósito aplicado"];
+    n2 [label="Diseño no experimental\ny transversal"];
+    n3 [label="Unidad de análisis:\n23 tipos de salón\n(fuentes secundarias)"];
+    n4 [label="Variables de entrada,\nparámetros, derivadas\ny de salida (Tabla 2)"];
+    n1 -> n2 -> n3 -> n4;
+    { rank=same; n1; n2; n3; n4; }
+  }
+
+  subgraph cluster_ideal {
+    label="Nivel 2. Solución del problema (7.4.1): método IDEAL, cíclico (desde L se regresa al paso que corresponda)";
+    labeljust=l; style="filled"; fillcolor="#E2EFDA"; color="#375623";
+    node [color="#375623"]; edge [color="#375623"];
+    I [label="I. Identificar\nel problema"];
+    D [label="D. Definir y\nrepresentar"];
+    E [label="E. Explorar\nestrategias"];
+    A [label="A. Actuar"];
+    L [label="L. Logros:\nobservar y evaluar"];
+    I -> D -> E -> A -> L;
+    { rank=same; I; D; E; A; L; }
+  }
+
+  subgraph cluster_fases {
+    label="Nivel 3. Construcción del producto (7.4.2 y 7.4.3): desarrollo incremental en cinco fases\lGestión y control: tablero Kanban, Git y GitHub, registro de decisiones técnicas\l";
+    labeljust=l; labelloc=b; style="filled"; fillcolor="#FFF2CC"; color="#7F6000";
+    node [color="#7F6000"]; edge [color="#7F6000"];
+    F1 [label="Análisis\n(OE1)"];
+    F2 [label="Diseño:\narquitectura MVC\n(OE2)"];
+    F3 [label="Implementación\n(OE1, OE2, OE4)"];
+    F4 [label="Pruebas y\nverificación\n(OE1, OE2, OE3)"];
+    F5 [label="Documentación\ny entrega\n(OE2, OE3)"];
+    F1 -> F2 -> F3 -> F4 -> F5;
+    { rank=same; F1; F2; F3; F4; F5; }
+  }
+
+  n4 -> A [color="#1F3864", label=" datos y variables: insumos\n del método de solución", weight=10];
+  n1 -> I [style=invis, weight=10]; n3 -> E [style=invis, weight=10]; n2 -> D [style=invis, weight=10];
+  edge [style=dotted, color="#404040", arrowhead=vee];
+  I -> F1 [weight=10]; D -> F1 [constraint=false]; E -> F2 [weight=10]; A -> F3 [weight=10];
+  L -> F4 [weight=10]; L -> F5 [constraint=false];
+}

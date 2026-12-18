@@ -1,0 +1,38 @@
+// Figura 5 del capítulo 7: Procedimiento de verificación matemática por tipo
+// de salón (numeral 7.4.3.4). Reemplaza la figura anterior "Flujo de
+// actividades de prueba del software", como indicaba la nota del capítulo.
+// Tolerancias tomadas de la Tabla 5 y de PLAN_DE_PRUEBAS.md §4.
+// Exportar: dot -Tpng -Gdpi=200 F-C7-05_flujo_verificacion.dot -o F-C7-05_flujo_verificacion.png
+digraph flujo_verificacion {
+  graph [rankdir=TB, fontname="Arial", fontsize=12, nodesep=0.4, ranksep=0.35,
+         bgcolor="white", pad=0.2];
+  node  [fontname="Arial", fontsize=10.5, shape=box, style="rounded,filled",
+         fillcolor="white", color="#1F3864", penwidth=1.2, margin="0.12,0.06"];
+  edge  [fontname="Arial", fontsize=9.5, color="#1F3864", arrowsize=0.7];
+
+  ini [label="Seleccionar un tipo de salón\n(1 a 23)", shape=box, style="rounded,filled", fillcolor="#DEEAF6"];
+  dat [label="Datos del levantamiento: dimensiones,\nmateriales, objetos y mobiliario"];
+  sw  [label="Cálculo con el software:\nTR (Sabine y Eyring) por banda,\nTr MID, R, Dc y %ALCons"];
+  ref [label="Cálculo independiente en la\nhoja de referencia, con las\necuaciones (1) a (9)"];
+  cmp [label="Comparar los resultados\nbanda por banda"];
+  dec [label="¿Diferencia ≤ 0,01 s en el TR\ny ≤ 0,1 puntos en el %ALCons?", shape=diamond, style="filled", fillcolor="#FFF2CC", color="#7F6000", margin="0.02,0.02"];
+  ok  [label="Aceptado: registrar el\nresultado como evidencia", fillcolor="#E2EFDA", color="#375623"];
+  cau [label="Identificar la causa:\ndato de entrada, ecuación\no implementación"];
+  cor [label="Corregir y ejecutar la\nprueba de regresión"];
+  mas [label="¿Quedan tipos\npor verificar?", shape=diamond, style="filled", fillcolor="#FFF2CC", color="#7F6000", margin="0.02,0.02"];
+  fin [label="Informe de verificación", style="rounded,filled", fillcolor="#DEEAF6"];
+
+  ini -> dat;
+  dat -> sw; dat -> ref;
+  sw -> cmp; ref -> cmp;
+  cmp -> dec;
+  dec -> ok  [label=" sí"];
+  dec -> cau [label=" no"];
+  cau -> cor;
+  cor -> sw  [label=" volver a calcular", constraint=false];
+  ok -> mas;
+  mas -> ini [label=" sí", constraint=false];
+  mas -> fin [label=" no"];
+  { rank=same; sw; ref; }
+  { rank=same; ok; cau; }
+}
