@@ -6,6 +6,20 @@
 > `docs/08_Alineacion_Academica/BITACORA_SESION_ACADEMICA.md`. Esa sesión
 > no modifica código; sus propuestas se deciden desde Claude Code.
 
+## Revisión del capítulo 7 desde la sesión de Emanuel — 2026-12-18
+
+- Diagnóstico y texto propuesto en
+  `docs/08_Alineacion_Academica/CAPITULO_7_REVISION.md`; figuras 1, 2 y 5 en
+  `docs/08_Alineacion_Academica/figuras/F-C7-*` (Graphviz, con PNG y SVG).
+- **No aplicado al Google Doc**: la cuenta de Google conectada a la sesión
+  solo tiene lectura. Hace falta darle permiso de edición o aplicar las
+  sugerencias desde el navegador.
+- La numeración 7.1–7.4.3.5 y las Tablas 1–5 no cambian: el capítulo 8 las
+  cita. Cambia el título de 7.4 («Diseño metodológico») y el orden de las
+  figuras del capítulo (1 diseño, 2 línea de tiempo, 3 Kanban, 4 proceso
+  MVC, 5 verificación).
+- Sin cambios de código.
+
 ## Revisión del capítulo 8 desde la sesión de Daniel — 2026-12-14, 17:30
 
 - **Contenido de la sesión de Emanuel verificado contra el código**: primer

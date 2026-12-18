@@ -73,6 +73,11 @@ qué hacer con cada capítulo antes de darlo por definitivo.
   renumeración final. Ver `docs/00_General/HANDOFF.md`.
 - **No tocar sin instrucción:** objetivo específico 3, 4.1/4.2 y la frase
   de la Introducción ("mediciones reales"), todavía sin decidir.
+- **Revisión integral (2026-12-18), pendiente de aplicar al Google Doc:**
+  ver `CAPITULO_7_REVISION.md`. 7.4 pasa a «Diseño metodológico» (tres
+  niveles y correspondencia con los OE); figuras 1, 2 y 5 nuevas; se
+  resuelven las fechas registradas en el repositorio. Queda pendiente la
+  fecha de inicio de la primera etapa.
 
 ## 8. Resultados y Desarrollo — el capítulo con más trabajo pendiente
 

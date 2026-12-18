@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-12-18 — Revisión integral del capítulo 7 (sin cambios de código)
+
+- Nuevo `docs/08_Alineacion_Academica/CAPITULO_7_REVISION.md`: diagnóstico,
+  texto propuesto, referencias verificadas y pendientes del capítulo 7.
+- Figuras nuevas del capítulo 7 en Graphviz (`figuras/F-C7-01`, `F-C7-02`,
+  `F-C7-05`, con PNG y SVG).
+- Google Doc sin cambios: la escritura por API fue rechazada por falta de
+  permiso de edición de la cuenta conectada.
+- `HANDOFF.md`, `CHAPTER_MAPPING.md` y la bitácora de la sesión académica
+  actualizados.
+
 ## 2026-12-14 (3) — Revisión del capítulo 8 (sin cambios de código)
 
 - Google Doc: sugerencias de Daniel sobre el capítulo 8 de Emanuel (títulos,

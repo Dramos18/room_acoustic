@@ -193,6 +193,35 @@ pasar las Tablas 12–17 (fichas, ~6 páginas) a un Anexo A y dejar en
   ya sugerido para borrar (no lo escribió esta sesión): aceptar esa
   eliminación.
 
+### 2026-12-18 — Revisión integral del capítulo 7 (Metodología)
+
+Encargo de Emanuel bajo el protocolo de trabajo académico. Detalle completo
+(diagnóstico de 15 puntos, texto resultante, figuras, referencias y
+pendientes) en `CAPITULO_7_REVISION.md`.
+
+- **Cambios propuestos:** introducción del capítulo; 7.2 con estilo de
+  texto normal (estaba en «Título 2»); 7.4 retitulado «Diseño metodológico»
+  con tres niveles y correspondencia con los OE; MVC ubicado como decisión
+  de la fase de diseño; fechas de la primera etapa y de la reanudación
+  tomadas del repositorio; filas R y Dc en la Tabla 2; fila de pruebas de
+  regresión en la Tabla 5; correcciones de fidelidad (hoja de referencia
+  prevista, no usada; PlantUML no usado en la fase de diseño; criterios de
+  referencia en la etapa de ajustes).
+- **Figuras nuevas** (Graphviz, en `figuras/`): 1 diseño metodológico, 2
+  línea de tiempo con hitos registrados (sustituye el Gantt), 5
+  procedimiento de verificación (reemplaza la figura de pruebas).
+- **Referencias verificadas:** Hernández Sampieri p. 6, 92, 152-154;
+  Sommerville p. 32-33; Manual de Frascati (FECYT, 2018), párr. 2.29 y
+  2.32, p. 54 (nota nueva).
+- **Google Doc:** **sin cambios**. La API rechazó la escritura («Permission
+  denied»): la cuenta conectada solo puede leer. Las 130 sugerencias quedan
+  preparadas para aplicarse cuando haya permiso de edición o por el
+  navegador.
+- **Pendientes:** fecha de inicio de la primera etapa; Kanban en la etapa
+  de ajustes; decisión de los OE3/OE4; mención de la IA; títulos de 3.er
+  nivel en mayúscula inicial (todo el documento, en Word); nota de
+  Bransford y Stein (6.1.7) sin ciudad ni editorial.
+
 ## Propuestas para el software
 
 Ninguna nueva. El capítulo 8 reescrito depende de que se implementen

@@ -1,9 +1,16 @@
 # Capítulo 7 (Metodología): revisión integral del 2026-12-18
 
 Sesión académica de Emanuel. Este documento registra el diagnóstico, los
-cambios aplicados al Google Doc como **sugerencias** (nada se aceptó), el
-texto resultante y lo que queda pendiente. Fuente del encargo: solicitud de
-Emanuel del 2026-12-18 bajo el protocolo de trabajo académico.
+cambios propuestos para el capítulo 7, el texto resultante y lo que queda
+pendiente. Fuente del encargo: solicitud de Emanuel del 2026-12-18 bajo el
+protocolo de trabajo académico.
+
+**Estado (2026-12-18): cambios NO aplicados todavía al Google Doc.** Se
+prepararon como 130 operaciones en modo sugerencia (API de Google Docs,
+`writeMode: SUGGEST`), pero la cuenta de Google conectada a la sesión solo
+tiene permiso de lectura sobre el documento («Permission denied»). La
+llamada falló completa; el documento no cambió. Para aplicarlos hace falta
+dar permiso de edición a esa cuenta o hacerlo desde el navegador.
 
 ## 1. Fuentes revisadas
 
