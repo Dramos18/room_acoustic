@@ -132,7 +132,7 @@ para completar un bloque de trabajo. Ninguno se crea sin aprobación.
 | `guardar.png` (o `pdf.png`) | Botón "Guardar Reporte PDF" | Solo texto | Opcional (el texto ya es claro) | Baja |
 | `ayuda.png` | Botón "Ayuda" de Inicio, cuando se conecte la sección de ayuda | `?` de texto | Opcional | Baja |
 | `iniciar.png` (▶) | Botón "Iniciar Análisis" de Inicio | `▶` de texto | Opcional | Baja |
-| `informacion.png` | Ayuda contextual junto a criterios (p. ej. Tr MID ≤ 0.8 s) o nota "no calculada" | Tooltip / texto | Opcional | Baja |
+| `informacion.png` | Ayuda contextual junto a criterios (p. ej. NTC 4595:2025 y BB93, D-021) o nota "no calculada" | Tooltip / texto | Opcional | Baja |
 | `exito.png` / `error.png` | Mensajes al guardar el reporte (propuesta pendiente en `docs/06_Historial_y_Decisiones/CHANGELOG.md`) | No hay mensaje | Opcional, ligado a esa propuesta | Baja |
 | `aula.png` | Encabezado de sección en Base de Datos | Texto | Opcional | Baja |
 | `superficie-*.png` (6) | Marcas de las tarjetas de superficie de Base de Datos | Glifos `▣ ◧ ◨ ▬ ▲` | Opcional | Baja |

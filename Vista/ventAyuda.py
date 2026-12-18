@@ -663,6 +663,26 @@ class VentanaAyuda(QWidget):
         ])
         self._piezas_responsivas.append(flujo)
         lay.addWidget(flujo)
+
+        # Criterios de referencia del veredicto (decisión D-021).
+        lay.addWidget(_separador())
+        lay.addWidget(_etiqueta("Criterios de referencia", tipografia.SUBTITULO, "white", negrita=True))
+        criterios = QWidget()
+        lay_criterios = QVBoxLayout(criterios)
+        lay_criterios.setContentsMargins(0, 0, 0, 0)
+        lay_criterios.setSpacing(6)
+        lay_criterios.addWidget(_mosaico_acento(
+            "criterioNTC", "NTC 4595:2025 · PRINCIPAL", paleta.ESTADO_OPTIMO,
+            texto_valor="Tr MID ≤ 0,6 s hasta 283 m³; ≤ 0,7 s hasta 566 m³; sin requisito por encima."))
+        lay_criterios.addWidget(_mosaico_acento(
+            "criterioBB93", "BB93 · COMPARACIÓN", paleta.ACENTO,
+            texto_valor="Tr MID ≤ 0,8 s. Criterio del estudio de 2020 del Bloque H."))
+        lay.addWidget(criterios)
+        lay.addWidget(_etiqueta(
+            "El Tr MID es el promedio de 500, 1000 y 2000 Hz. El salón queda dentro de un criterio "
+            "si Sabine y Eyring no superan el límite. Ninguna de las dos normas se redactó para aulas "
+            "universitarias: se usan como referencia técnica.",
+            tipografia.AUXILIAR, paleta.TEXTO_SECUNDARIO))
         return cont
 
     # ── Página Inteligibilidad (M2) ──────────────────────────────────

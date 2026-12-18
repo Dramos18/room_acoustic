@@ -1,5 +1,101 @@
 # Changelog
 
+## 2026-12-18 — Revisión integral del capítulo 7 (sin cambios de código)
+
+- Nuevo `docs/08_Alineacion_Academica/CAPITULO_7_REVISION.md`: diagnóstico,
+  texto propuesto, referencias verificadas y pendientes del capítulo 7.
+- Figuras nuevas del capítulo 7 en Graphviz (`figuras/F-C7-01`, `F-C7-02`,
+  `F-C7-05`, con PNG y SVG).
+- Google Doc sin cambios: la escritura por API fue rechazada por falta de
+  permiso de edición de la cuenta conectada.
+- `HANDOFF.md`, `CHAPTER_MAPPING.md` y la bitácora de la sesión académica
+  actualizados.
+
+## 2026-12-14 (3) — Revisión del capítulo 8 (sin cambios de código)
+
+- Google Doc: sugerencias de Daniel sobre el capítulo 8 de Emanuel (títulos,
+  títulos de figuras, referencia a la NTC, nota del capítulo 7, bibliografía).
+- Nuevo `PROMPT_REVISION_FORMATO_CAP8.md` con las tareas de diseño ICONTEC
+  para la sesión de Emanuel; `HANDOFF.md` actualizado.
+
+## 2026-12-14 (2) — Capítulo 7 aceptado en el documento (sin cambios de código)
+
+- Google Doc: se aceptaron las sugerencias del capítulo 7. Los títulos
+  7.4.3.1–7.4.3.5 se rehicieron para conservar el numeral (NTC 1486 exige
+  numeración hasta el 4.º nivel) y se quitó "Actividades realizadas:".
+- Quedan sin aceptar, por decisión del equipo: objetivo específico 3,
+  4.1/4.2 e Introducción.
+- `HANDOFF.md`: estado del capítulo, método para editar títulos numerados
+  y formato menor pendiente. `CHAPTER_MAPPING.md` §7 actualizado.
+
+## 2026-12-14 — Plan de pruebas y pendientes de la Metodología (sin cambios de código)
+
+- Nuevo `docs/05_Calidad_y_Validacion/PLAN_DE_PRUEBAS.md`: pruebas
+  unitarias con unittest y casos calculados a mano, pruebas de datos,
+  verificación contra hoja de referencia, integración y usabilidad
+  (5 usuarios).
+- `HANDOFF.md`: pendientes del capítulo 7 (manual de usuario en Ayuda, sin
+  video demo; figuras por elaborar; traslados al capítulo 8; fechas).
+
+## 2026-12-07 (3) — Materiales sin coeficiente y tabla de absorción (sin cambios de código)
+
+- `HANDOFF.md`: error verificado: materiales que no existen en
+  `coefs_absorcion.xlsx` suman absorción 0 sin aviso (`Hormigón Normal` en
+  los tipos 8, 9, 14, 15 y 16; `Escritorios de madera y metal` en el tipo
+  17, que explica su TR de 2,74 s). Instrucciones de corrección, validación
+  y prueba.
+- `HANDOFF.md`: origen de `coeficientes.xlsx` (compilación FADU, Uruguay;
+  no es fuente primaria), ampliación de la tabla, objetos por unidad
+  (m² por objeto) y tipo de silla del Bloque H (POR VALIDAR).
+
+## 2026-12-07 (2) — D-022 aprobada y análisis del estudio base (sin cambios de código)
+
+- `DECISIONS.md`: D-022 pasa a APROBADA (Opción A; ᾱ = A(2000)/S_total),
+  pendiente de implementación.
+- `HANDOFF.md`: instrucciones definitivas para corregir Dc y ᾱ; análisis del
+  estudio base de 2020 (error de Dc = 0,14·√(Q/R), %ALCons corregido
+  3,43 %–9,46 %, inconsistencias de R, ᾱ, S_total y Eyring del tipo 13);
+  lista de validación de datos de entrada (fuente de coeficientes, tipo de
+  silla, semántica por unidad, "Butaca de madera" ausente, tipo 17).
+
+## 2026-12-07 — Documentación: inconsistencias de Dc y ᾱ (D-022, sin cambios de código)
+
+- `DECISIONS.md`: nueva D-022 (POR VALIDAR) sobre la distancia crítica de
+  Peutz (0,21·√(V/TR) es la distancia límite; el factor 3,16 se aplica dos
+  veces) y el ᾱ fijo usado en R.
+- `ACOUSTIC_MODEL.md`: nota de inconsistencia en §4.2 y fuente primaria
+  verificada (Carrión, 1998, p. 61, 68 y 69) en §6.
+- `HANDOFF.md`: pendientes para Claude Code (D-022, ᾱ de R, diferencias con
+  el estudio base de 2020, coherencia con Metodología).
+- Verificación: script de comparación sobre los 23 salones (r = 1,5 m): los
+  %ALCons son idénticos con ambas formulaciones de Dc.
+
+## 2026-12-04 — D-021: criterios de referencia del Tr MID (NTC 4595:2025 + BB93)
+
+- Nuevo `Modelo/criteriosRT.py`: `tr_mid`, `limite_ntc4595`, `evaluar_criterios`
+  y textos de apoyo. No calcula RT; compara el Tr MID ya calculado.
+- `Modelo/calculoRT2.py`: `calcular_resultados()` añade `volumen` y
+  `criterios_rt`; `graficar_rt60()` recibe `volumen` (opcional) y dibuja la
+  línea NTC (verde, continua) y la línea BB93 (roja, punteada) rotuladas.
+- `Vista/ventGraficaRT.py`: veredicto "DENTRO / FUERA DEL CRITERIO" según el
+  criterio principal, línea con los dos criterios y su resultado, tooltip y
+  conclusión nuevos (sin "cumple la norma").
+- `Datos/utils/reportePDF.py` (página 3): tarjetas con los dos límites, tabla
+  "Comparación con los Criterios de Referencia", semáforo con el criterio
+  principal, textos de interpretación y conclusión; texto de la gráfica en
+  la página 2. `_semaforo` acepta un texto opcional (compatible).
+- `Vista/ventInteligibilidad.py`: la guía del campo TR decía "Optimo para
+  aulas: 0.4 – 0.8 s" (sin fuente); ahora muestra los criterios de referencia
+  (por código, sin regenerar el `.ui`, D-011).
+- `Vista/ventAyuda.py`: la página de RT añade "Criterios de referencia".
+- Nueva prueba automatizada `tests/test_criterios_rt.py` (8 casos: umbrales
+  inclusivos de la Tabla 21, regla Sabine + Eyring, recinto > 566 m³, valores
+  "Infinito"). Ejecutar: `python -m unittest tests.test_criterios_rt`.
+- **Verificación**: `sabine_rt`, `eyring_rt` y reporte de %ALCons idénticos en
+  los 23 salones frente a `master`; capturas offscreen de resultados (tipo 1,
+  tipo 5 y un recinto de 720 m³), Ayuda e Inteligibilidad; PDF de los tres
+  casos (4 páginas, sin desbordes); arranque real de `main.py` sin errores.
+
 ## 2026-10-11 — D-017 implementada: feedback al guardar el PDF de RT
 
 `Datos/utils/reportePDF.py::ReportePDF.reporte_tiempo_reverberacion` (usada

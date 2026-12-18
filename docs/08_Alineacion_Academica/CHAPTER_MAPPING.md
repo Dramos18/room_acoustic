@@ -58,14 +58,26 @@ qué hacer con cada capítulo antes de darlo por definitivo.
 
 ## 7. Metodología
 
-- **Contenido actual:** completo, las 5 fases y el método I.D.E.A.L. están
-  bien planteados y representan fielmente lo que ocurrió (Kanban confirmado
-  como evidencia real, ver `ACADEMIC_ALIGNMENT.md` §5).
-- **Corregir (alta prioridad):** la frase de la Fase de Prueba *"Validación
-  con salones reales del bloque H"* debe reescribirse para no confundirse
-  con validación experimental — texto propuesto en `ACADEMIC_ALIGNMENT.md` §4.6.
-- **Conservar:** el resto del planteamiento metodológico, no requiere
-  metodología distinta ni retrospectiva.
+- **Estado (2026-12-14):** reescrito y **aceptado** en el Google Doc.
+  Estructura: 7.1 Tipo y enfoque (tabla), 7.2 Unidad de análisis y fuentes
+  de datos, 7.3 Operacionalización de las variables, 7.4 Marco metodológico
+  integrado (7.4.1 IDEAL, 7.4.2 desarrollo incremental y Kanban, 7.4.3
+  fases 7.4.3.1–7.4.3.5, numeradas según NTC 1486 hasta el 4.º nivel).
+- **Resuelto:** la Fase de pruebas ahora distingue verificación matemática
+  y usabilidad; la validación experimental queda fuera del alcance (6.1.6).
+  Plan de pruebas en Tabla 5, respaldado por
+  `docs/05_Calidad_y_Validacion/PLAN_DE_PRUEBAS.md`.
+- **Pendiente del equipo:** fechas reales (≈ 3 meses, pausa, ajustes;
+  Kanban retomado o no), figuras PlantUML marcadas en cursiva, traslados de
+  tabla/figuras a 8.2.1 y 8.2.2, tabla de requisitos no funcionales,
+  renumeración final. Ver `docs/00_General/HANDOFF.md`.
+- **No tocar sin instrucción:** objetivo específico 3, 4.1/4.2 y la frase
+  de la Introducción ("mediciones reales"), todavía sin decidir.
+- **Revisión integral (2026-12-18), pendiente de aplicar al Google Doc:**
+  ver `CAPITULO_7_REVISION.md`. 7.4 pasa a «Diseño metodológico» (tres
+  niveles y correspondencia con los OE); figuras 1, 2 y 5 nuevas; se
+  resuelven las fechas registradas en el repositorio. Queda pendiente la
+  fecha de inicio de la primera etapa.
 
 ## 8. Resultados y Desarrollo — el capítulo con más trabajo pendiente
 

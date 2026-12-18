@@ -1,0 +1,51 @@
+@startuml F-13_flujo_navegacion
+' Propuesta F-13: actualización de la Figura 13 (Diagrama de flujo de navegación).
+' Fuente: UI_INVENTORY.md y 8.2.2.3 de CAPITULO_8_PROPUESTA.md.
+' Cada pantalla tiene "Atrás" (pantalla anterior) e "Ir al inicio".
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Arial
+hide empty description
+
+[*] --> Inicio
+Inicio --> SeleccionAnalisis : Iniciar
+Inicio --> Ayuda : Ayuda
+
+state Ayuda {
+  [*] --> MenuTemas
+  MenuTemas --> Tema : elegir tema
+  Tema --> MenuTemas : Atrás
+  note right of Tema
+    Cómo empezar · Tiempo de reverberación
+    Inteligibilidad · Base de datos
+    Resultados y PDF · Acerca del proyecto
+  end note
+}
+Ayuda --> Inicio : Volver al inicio
+
+SeleccionAnalisis : Iniciar análisis
+SeleccionAnalisis --> FormularioTR : Tiempo de reverberación
+SeleccionAnalisis --> FormularioIH : Inteligibilidad del habla
+SeleccionAnalisis --> BaseDatos : Base de datos del Bloque H
+
+FormularioTR : M1 · dimensiones, materiales,\nobjetos e inteligibilidad (opcional)
+FormularioTR --> FormularioTR : datos inválidos\n(mensaje junto al campo)
+FormularioTR --> ResultadosTR : Iniciar análisis
+
+BaseDatos : M3 · elegir tipo de salón (1 a 23)
+BaseDatos --> BaseDatos : sin selección\n(mensaje junto a la lista)
+BaseDatos --> ResultadosTR : Iniciar análisis
+
+ResultadosTR : veredicto, Tr MID, tabla,\ngráfica e inteligibilidad
+ResultadosTR --> ReportePDF : Guardar reporte PDF
+
+FormularioIH : M2 · cinco datos
+FormularioIH --> FormularioIH : datos inválidos
+FormularioIH --> ResultadosIH : Calcular
+ResultadosIH : %ALCons, nivel y escala
+ResultadosIH --> ReportePDF : Guardar reporte PDF
+
+ReportePDF : guardado / error / cancelado
+ResultadosTR --> Inicio : Ir al inicio
+ResultadosIH --> Inicio : Ir al inicio
+@enduml

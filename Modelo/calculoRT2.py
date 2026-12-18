@@ -6,6 +6,7 @@ from Controlador.Controlador import obtener_lista_materiales, obtener_coeficient
 import math
 import matplotlib.pyplot as plt
 from Modelo.alcons2 import AlconsCalculator
+from Modelo.criteriosRT import evaluar_criterios, limite_ntc4595, BB93_LIMITE, NTC4595_NOMBRE, BB93_NOMBRE
 
 coeficientes = obtener_coeficientes_materiales()
 
@@ -401,7 +402,7 @@ def graficar_rt602(rt60, rt60_eyring):
     plt.tight_layout()  # Ajuste automático de los márgenes
     plt.show()
 
-def graficar_rt60(rt60, rt60_eyring, nombre=None):
+def graficar_rt60(rt60, rt60_eyring, nombre=None, volumen=None):
     """
     Genera un gráfico comparativo del RT60 por frecuencia calculado con Sabine y Eyring.
     Retorna el gráfico como un objeto BytesIO.
@@ -457,10 +458,15 @@ def graficar_rt60(rt60, rt60_eyring, nombre=None):
 
     plt.grid(axis="both", color="gray", linestyle="--", linewidth=0.5, alpha=0.7)
 
-    # Línea de referencia de 0.8 s (BB93). Se rotula para que aparezca en la
-    # leyenda: antes era una línea roja sin explicación.
-    plt.axhline(y=0.8, color="red", linewidth=0.8, linestyle="--", alpha=0.8,
-                label="Límite 0.8 s (BB93)")
+    # Líneas de los criterios de referencia del Tr MID (decisión D-021):
+    # NTC 4595:2025 (principal, depende del volumen) y BB93 (comparación).
+    # Se dibujan solo si se conoce el volumen; sin él se conserva la línea BB93.
+    limite_ntc = limite_ntc4595(volumen) if volumen else None
+    if limite_ntc is not None:
+        plt.axhline(y=limite_ntc, color="#2E7D32", linewidth=1.2, linestyle="-", alpha=0.9,
+                    label=f"Criterio {NTC4595_NOMBRE}: {limite_ntc:.1f} s".replace(".", ","))
+    plt.axhline(y=BB93_LIMITE, color="red", linewidth=0.8, linestyle="--", alpha=0.8,
+                label=f"Comparación {BB93_NOMBRE}: {BB93_LIMITE:.1f} s".replace(".", ","))
 
     # Leyenda
     plt.legend(fontsize=12, loc="upper right")
@@ -547,7 +553,7 @@ def calcular_resultados(datos):
     eyring_rt = calcular_rt60_eyring(volumen, area_total, absorcion)
 
     # Generar la gráfica comparativa de RT60 y guardar en BytesIO
-    grafico_buffer = graficar_rt60(sabine_rt, eyring_rt, aulas)  # Modificaremos `graficar_rt60`.
+    grafico_buffer = graficar_rt60(sabine_rt, eyring_rt, aulas, volumen)
 
     # Inicializar el diccionario de resultados
     resultados = {
@@ -556,7 +562,11 @@ def calcular_resultados(datos):
         "grafica": grafico_buffer,  # Gráfico guardado en BytesIO
         "salon": salon,  # Detalles del salón procesado
         "detalle": detalles,
-        "reporte_inteligibilidad": None  # Por defecto, no hay reporte de inteligibilidad
+        "reporte_inteligibilidad": None,  # Por defecto, no hay reporte de inteligibilidad
+        "volumen": volumen,
+        # Comparación del Tr MID con NTC 4595:2025 y BB93 (decisión D-021).
+        # No modifica ningún valor de RT60.
+        "criterios_rt": evaluar_criterios(sabine_rt, eyring_rt, volumen),
     }
 
     # Si se proporciona información de inteligibilidad, generar el reporte

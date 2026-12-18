@@ -238,3 +238,112 @@ El criterio de transición entre los dos tramos del cálculo de %ALCons se fija 
 - `docs/05_Calidad_y_Validacion/SOFTWARE_VALIDATION.md` mantiene pendiente la validación matemática/experimental independiente y la verificación de las ecuaciones de Dc y R en sus fuentes primarias.
 
 **Estado:** Criterio de implementación confirmado por el equipo (2026-11-27). Revisión bibliográfica primaria y validación experimental: pendientes.
+
+
+## D-021 — Criterios de referencia del Tr MID: NTC 4595:2025 (principal) y BB93 (comparación)
+
+El veredicto del tiempo de reverberación deja de depender solo de la BB93
+(Tr MID ≤ 0,8 s) y pasa a usar dos criterios de referencia, implementados en
+`Modelo/criteriosRT.py`:
+
+| Criterio | Rol | Límite del Tr MID (500, 1000 y 2000 Hz) | Condición de la norma |
+|---|---|---|---|
+| NTC 4595:2025 (ICONTEC), numeral 8.4.8, Tabla 21 | Principal | ≤ 0,6 s si V ≤ 283 m³; ≤ 0,7 s si 283 < V ≤ 566 m³; sin requisito si V > 566 m³ | Media ocupación. La norma cita ANSI/ASA S12.60:2010, Parte 1 |
+| BB93 (Department for Education, Reino Unido, V17 de febrero de 2015), Tabla 6 | Comparación | ≤ 0,8 s (aula, sala de seminario; edificación nueva) | Amoblado y desocupado |
+
+Regla de evaluación (sin cambios respecto al criterio anterior): el salón
+queda dentro de un criterio solo si el Tr MID de Sabine y el de Eyring no
+superan el límite. Si la NTC no fija requisito (V > 566 m³), el veredicto
+principal usa la BB93.
+
+**Fundamento.** La NTC 4595:2025 es la norma colombiana vigente (ratificada
+por el Consejo Directivo de ICONTEC el 2025-11-19) y fija el límite según el
+volumen del aula. La BB93 se conserva como comparación por continuidad con
+el estudio de 2020 del Bloque H (Rodríguez y Jimeno), que la usó como
+criterio. Ninguna de las dos normas aplica formalmente a la educación
+superior: la NTC 4595:2025 cubre instalaciones escolares de preescolar,
+básica y media (numeral 1.1), y la BB93 excluye universidades e instituciones
+de educación superior, aunque indica que muchas de sus especificaciones son
+deseables y pueden usarse como guía (secciones 0.3.5 y 0.3.6). Por eso el
+software y el documento usan "criterio de referencia" y "dentro / fuera del
+criterio", y no "cumplimiento normativo".
+
+**Alcance.** No cambia ningún cálculo: Sabine, Eyring, %ALCons, Dc y los
+datos de los 23 salones quedan iguales (verificado contra `master`). Cambian
+la comparación y su presentación: gráfica (línea NTC según volumen + línea
+BB93), pantalla de resultados de RT, reporte PDF (página 3), guía del campo
+TR del formulario de Inteligibilidad (ajuste por código, criterio D-011) y
+página de Ayuda de RT. `calcular_resultados()` añade las claves `volumen` y
+`criterios_rt`; ningún consumidor existente depende de su ausencia.
+
+**Efecto sobre el Bloque H.** Los 23 tipos de salón tienen V ≤ 283 m³
+(límite NTC 0,6 s). Con la NTC ninguno queda dentro del criterio; con la BB93
+quedan dentro los tipos 5 y 12. Esto coincide con la conclusión del estudio
+de 2020 (ningún salón con tiempo de reverberación óptimo).
+
+**Pendiente.** La condición de ocupación del cálculo depende de los datos
+ingresados (algunos salones de la base usan "Área de audiencia ocupada" en el
+piso); la comparación con condiciones distintas de ocupación queda declarada
+como limitación. Validación experimental: pendiente, como en D-019/D-020.
+
+**Estado:** Aprobada por el equipo (2026-12-04) e implementada.
+
+
+## D-022 — Distancia crítica del modelo de Peutz y origen del ᾱ de R (APROBADA, pendiente de implementación)
+
+**Contexto.** Durante la redacción del Marco Referencial (2026-12-05/07) se
+contrastó el código con la fuente adoptada en el documento de grado
+(Carrión Isbert, *Diseño acústico de espacios arquitectónicos*, Edicions UPC,
+1998, p. 61 y 68) y con Bistafa y Bradley (JAES 48(6), 2000):
+
+- Carrión define la distancia crítica como `Dc = 0,14 · √(Q · R)` y fija la
+  frontera entre los dos tramos de %ALCons en `r = 3,16 · Dc` (√10, punto en
+  que el campo directo cae 10 dB por debajo del reverberante), con Q = 2 y
+  TR a 2 kHz.
+- La expresión `0,21 · √(V / TR)` corresponde en Peutz a la **distancia
+  límite** (que ya incluye el factor ≈ 3,16 sobre la distancia crítica), no a
+  la distancia crítica.
+- `Modelo/alcons2.py::generar_reporte()` usa `calcular_dc(V, TR2000) =
+  0,21 · √(V/TR)` y `calcular_alcons()` la multiplica otra vez por 3,16. El
+  factor queda aplicado dos veces. `calcular_distancia_critica(Q, R) =
+  0,14 · √(Q·R)` existe pero su llamada está comentada.
+- `R` se calcula con un ᾱ fijo tomado de `Datos/salones.py`
+  (`inteligibilidad['coeficiente_medio']`, p. ej. 0,24), no con el
+  ᾱ = A/S que el propio programa obtiene en el cálculo de RT.
+
+**Impacto numérico verificado (script de comparación, 23 salones, r = 1,5 m,
+Q = 2, TR a 2000 Hz de Sabine).** Umbral del software (3,16 · 0,21√(V/TR)):
+5,39–9,32 m. Umbral de Carrión (3,16 · 0,14√(Q·R)): 2,10–3,80 m. En los 23
+salones r = 1,5 m queda por debajo de ambos umbrales, de modo que **todos los
+%ALCons reportados son idénticos** con cualquiera de las dos formulaciones
+(1,03 %–9,35 %). La diferencia aparecería con distancias de oyente mayores
+(entre ≈ 2,1 m y ≈ 9 m, según el salón), donde el software subestimaría el
+paso al tramo `9 · TR`.
+
+**Propuesta (requiere decisión del equipo antes de tocar el código).**
+1. Opción A (recomendada, coherente con el documento de grado): activar
+   `calcular_distancia_critica(Q, R)` en `generar_reporte()` y mantener el
+   umbral `3.16 · Dc` (D-020). `calcular_dc()` queda sin uso o se documenta
+   como distancia límite.
+2. Opción B: conservar `0,21 · √(V/TR)` pero tratarla como distancia límite
+   y comparar `r` contra ella sin multiplicar por 3,16.
+3. En ambos casos, decidir si R usa el ᾱ fijo de `salones.py` o ᾱ = A/S del
+   cálculo de RT (más coherente con el resto del modelo). Registrar el cambio
+   como modificación matemática (CLAUDE.md §5–6), con prueba de regresión
+   sobre los 23 salones y explicación en el reporte.
+
+**Alcance de esta entrada.** Solo documentación. No se modificó código en la
+sesión académica. El documento de grado (6.1.5) ya describe la Opción A.
+
+**Decisión del equipo (2026-12-07).**
+1. Se adopta la Opción A: `Dc = 0,14 · √(Q · R)` con Q = 2 y frontera
+   `r ≤ 3,16 · Dc`.
+2. ᾱ de R = A(2000) / S_total del propio salón (misma banda que el %ALCons).
+   Se deja de usar `inteligibilidad['coeficiente_medio']` para R.
+3. Verificación previa (cálculo reproducible fuera del código): con ᾱ = A/S,
+   3,16 · Dc mínimo en los 23 tipos ≈ 2,09 m > 1,5 m (tipo 1: ᾱ ≈ 0,124,
+   3,16 · Dc ≈ 3,6 m). Los %ALCons actuales no cambian.
+
+**Estado:** APROBADA — pendiente de implementación y prueba de regresión
+desde Claude Code (ver HANDOFF 2026-12-07, puntos 1 y 2).
+

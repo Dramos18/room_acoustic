@@ -1,0 +1,51 @@
+// Figura 2 del capítulo 7: Línea de tiempo del proyecto con los hitos
+// registrados (numeral 7.4.2). Reemplaza el cronograma de Gantt previsto,
+// porque las fechas de cada fase no están registradas; solo se incluyen
+// hitos con evidencia en el repositorio (commits, CHANGELOG, DECISIONS) o en
+// DOCUMENTO_MAESTRO_GOOGLE_DOCS.md. La fecha de inicio de la primera etapa
+// queda pendiente de los autores.
+// Exportar: dot -Tpng -Gdpi=200 F-C7-02_linea_tiempo.dot -o F-C7-02_linea_tiempo.png
+digraph linea_tiempo {
+  graph [rankdir=TB, newrank=true, fontname="Arial", fontsize=13, nodesep=0.3,
+         bgcolor="white", pad=0.2, ranksep=0.5];
+  node  [fontname="Arial", fontsize=10, shape=box, style="rounded,filled",
+         fillcolor="white", penwidth=1.1, margin="0.10,0.05", width=1.6];
+  edge  [color="#404040", arrowsize=0.6, penwidth=1.2];
+
+  subgraph cluster_e1 {
+    label="Etapa 1. Primera versión\n(periodo cercano a tres meses)"; labeljust=c;
+    style="filled"; fillcolor="#DEEAF6"; color="#1F3864"; node [color="#1F3864"];
+    h0 [label="Inicio\n(fecha por precisar)", style="rounded,dashed,filled"];
+    h1 [label="20-abr-2025\nPrimer registro en el\nrepositorio: tres módulos,\ninterfaz y reporte PDF"];
+    h2 [label="25-abr-2025\nAjustes de ventana\ny del reporte PDF"];
+    h3 [label="02-may-2025\nCreación del\ndocumento de grado"];
+    h0 -> h1 -> h2 -> h3;
+    { rank=same; h0; h1; h2; h3; }
+  }
+
+  p [label="Pausa del\nproyecto", shape=box, style="filled", fillcolor="#F2F2F2", color="#808080", fontcolor="#404040"];
+
+  subgraph cluster_e2 {
+    label="Etapa 2. Ajustes y mejoras"; labeljust=c;
+    style="filled"; fillcolor="#FFF2CC"; color="#7F6000"; node [color="#7F6000"];
+    k1 [label="29-ago-2026\nReanudación y\nreorganización"];
+    k2 [label="12-sep-2026\nEntorno reproducible\n(dependencias fijadas)"];
+    k3 [label="19-sep-2026\nSistema visual único\nde reportes (D-018)"];
+    k4 [label="11-oct-2026\nCierre visual de M2 y M3;\nescala de %ALCons (D-019);\nayuda; D-016 y D-017"];
+    k5 [label="27-nov-2026\nUmbral 3,16·Dc\n(D-020)"];
+    k6 [label="04-dic-2026\nCriterios NTC 4595:2025\ny BB93 (D-021)"];
+    k7 [label="07-dic-2026\nCorrección de Dc y ᾱ\naprobada (D-022)"];
+    k1 -> k2 -> k3 -> k4; k4 -> k5 [constraint=false]; k5 -> k6 -> k7;
+    { rank=same; k1; k2; k3; k4; }
+    { rank=same; k5; k6; k7; }
+    k1 -> k5 [style=invis, weight=20];
+  }
+
+  f [label="Pendiente:\ncorrecciones aprobadas,\nverificación matemática,\nprueba de usabilidad\ny entrega", style="rounded,dashed,filled", fillcolor="white", color="#404040"];
+
+  h3 -> p [constraint=false]; p -> k1;
+  { rank=same; p; k1; }
+  h0 -> p [style=invis, weight=20];
+  { rank=same; k7; f; }
+  k7 -> f [style=dashed];
+}

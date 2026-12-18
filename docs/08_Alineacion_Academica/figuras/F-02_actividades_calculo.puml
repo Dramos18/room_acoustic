@@ -1,0 +1,35 @@
+@startuml F-02_actividades_calculo
+' Propuesta F-02: actualización de la Figura 2 (lógica interna del sistema),
+' como diagrama de actividades del cálculo. Ubicación: 8.2.1.3.
+' Representa el modelo adoptado en el documento (ecuaciones 1 a 9), es decir,
+' con D-022 aplicada (Dc con la ecuación 7 y ᾱ = A/S).
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Arial
+
+start
+:Dimensiones, materiales y objetos del aula;
+:Volumen V y áreas de las seis superficies;
+:Descontar objetos adheridos de su superficie;
+repeat :Para cada banda (125 a 4000 Hz);
+  :A = Σ Sᵢ·αᵢ + Σ nⱼ·Aⱼ  (ecuación 1);
+  :ᾱ = A / S  (ecuación 2);
+  :TR Sabine (ecuación 3) y TR Eyring (ecuación 4);
+repeat while (¿quedan bandas?) is (sí)
+->no;
+:Tr MID = promedio de 500, 1000 y 2000 Hz (ecuación 5);
+:Comparar con NTC 4595:2025 y BB93 (6.1.4);
+if (¿se calcula la inteligibilidad?) then (sí)
+  :R = S·ᾱ / (1 − ᾱ) en 2000 Hz (ecuación 6);
+  :Dc = 0,14·√(Q·R), Q = 2 (ecuación 7);
+  if (r ≤ 3,16·Dc) then (sí)
+    :%ALCons = 200·r²·TR² / (V·Q)  (ecuación 8);
+  else (no)
+    :%ALCons = 9·TR  (ecuación 9);
+  endif
+  :Nivel de inteligibilidad (escala de 6.1.5);
+else (no)
+endif
+:Resultados, gráfica y reporte PDF;
+stop
+@enduml
