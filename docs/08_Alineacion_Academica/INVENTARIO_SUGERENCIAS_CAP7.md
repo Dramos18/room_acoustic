@@ -77,3 +77,31 @@ está aprobado y declara qué parte se atiende y cuál no (OE3: validación con
 mediciones no realizada; OE4: modelos fijos —Sabine y Eyring siempre— y un
 solo formato de salida, PDF). Este ajuste se registra aquí y no se ha
 aplicado a los archivos anteriores, que se conservan.
+
+## 6. Lote A v2 (2026-12-18, 17:30) — versión de aplicación
+
+- Archivo: `herramientas/operaciones/cap7_lote_a_v2_124.json`, generado por
+  `herramientas/edits_a2.py` (copia de `edits_a.py` con dos cambios) sobre
+  la revisión `AIABs5-LrtllAPkdMVc80…OZs` del Google Doc.
+- Cambio 1: párrafo de objetivos de 7.4 reescrito según el apartado 5:
+  cita el texto aprobado del OE1 al OE4 y declara que el componente de
+  validación con mediciones reales del OE3 no se atiende con esta
+  metodología, y que el software calcula siempre con Sabine y Eyring y
+  entrega resultados en PDF (OE4). Remite al capítulo 8 para el estado de
+  cada objetivo.
+- Cambio 2: el marcador en cursiva de la Figura 1 se reemplaza completo
+  (no por palabras), para que no queden fragmentos en cursiva en el texto
+  nuevo.
+- Resultado: 124 operaciones. Los primeros 22 bloques son idénticos a v1.
+  v1 (130) y la versión sin agrupar (326) se conservan sin cambios.
+
+## 7. Acceso a Google Docs (2026-12-18, 17:30)
+
+- La cuenta conectada **sí puede editar**: una prueba sin efecto en el
+  contenido (crear y borrar un rango con nombre en la misma llamada) se
+  aplicó; el cuerpo y las notas quedaron idénticos.
+- La API rechaza **solo el modo sugerencia** (`writeMode: SUGGEST`):
+  tres intentos, «Permission denied».
+- Por autorización de Emanuel (17:35), las sugerencias se aplican desde su
+  Chrome con el modo «Sugerir» de Google Docs. No se usa la API en modo
+  directo.
