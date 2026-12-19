@@ -249,3 +249,13 @@ Excel si se aprueba el objetivo 4, distribución).
 - Recibir de Emanuel los ajustes por capítulo, uno por uno.
 - Volver a comprobar el punto 2 de los hallazgos sobre el documento
   vigente antes de proponer correcciones.
+
+## 2026-12-18, 21:40 — Aplicación del lote A v2 en el Google Doc
+
+- Aplicado como sugerencias desde Chrome (modo «Sugerencias»): 78/78
+  intervenciones del plan de interfaz (= 124 operaciones). Verificado por
+  API: capítulo 7 aceptado = esperado; resto del documento idéntico.
+- Lote B: solo notas al pie (Frascati nueva; páginas en Hernández Sampieri
+  y Sommerville). Pendientes: imágenes (la inserción por URL falla),
+  estilo de 7.2 y filas de las Tablas 2 y 5.
+- Ninguna sugerencia aceptada; objetivos sin cambios.

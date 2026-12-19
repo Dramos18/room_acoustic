@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-18 (2) — Capítulo 7 aplicado como sugerencias (sin cambios de código)
+
+- Google Doc: lote A v2 del capítulo 7 aplicado en modo «Sugerencias»
+  desde Chrome (78 intervenciones = 124 operaciones) y tres cambios de
+  notas al pie del lote B. Verificación por API en
+  `INVENTARIO_SUGERENCIAS_CAP7.md` (apartado 8).
+- Pendientes: imágenes de las Figuras 1, 2 y 5, estilo del cuerpo de 7.2,
+  filas nuevas de las Tablas 2 y 5.
+
 ## 2026-12-18 — Revisión integral del capítulo 7 (sin cambios de código)
 
 - Nuevo `docs/08_Alineacion_Academica/CAPITULO_7_REVISION.md`: diagnóstico,

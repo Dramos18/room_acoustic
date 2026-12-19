@@ -1,0 +1,782 @@
+[
+ {
+  "n": 1,
+  "a": 73471,
+  "b": 73858,
+  "L": 387,
+  "old": "[Figura por elaborar en PlantUML, que reemplaza la figura actual de esta fase. Flujo de verificación: datos de un tipo de salón, cálculo con el software y cálculo independiente, comparación, decisión «¿la diferencia está dentro de la tolerancia?», y luego «aceptado» o «corregir y volver a probar».]\nFigura . Flujo de actividades de prueba del software\n\u0001\n\u0001\n\u0001\nFuente: elaboración propia\n",
+  "new": "",
+  "key": "[Figura por elaborar en PlantUML,",
+  "mode": "sufijo"
+ },
+ {
+  "n": 2,
+  "a": 73470,
+  "b": 73470,
+  "L": 0,
+  "old": "",
+  "new": " La Figura 5 resume el procedimiento de verificación que se aplica a cada tipo de salón.\nFigura 5. Procedimiento de verificación matemática de cada tipo de salón\n\nFuente: elaboración propia",
+  "key": "o IDEAL.",
+  "mode": "prefijo"
+ },
+ {
+  "n": 3,
+  "a": 73247,
+  "b": 73247,
+  "L": 0,
+  "old": "",
+  "new": "Por definir antes de aplicar la prueba",
+  "key": null,
+  "mode": "SIN-ANCLA"
+ },
+ {
+  "n": 4,
+  "a": 72677,
+  "b": 72677,
+  "L": 0,
+  "old": "",
+  "new": ", que se ejecutan sin fallas",
+  "key": "ia del TR",
+  "mode": "prefijo"
+ },
+ {
+  "n": 5,
+  "a": 72623,
+  "b": 72639,
+  "L": 16,
+  "old": "existe la prueba",
+  "new": "existen ocho pruebas automatizadas",
+  "key": "aración; ",
+  "mode": "prefijo"
+ },
+ {
+  "n": 6,
+  "a": 71748,
+  "b": 71758,
+  "L": 10,
+  "old": " previstas",
+  "new": ", su procedimiento",
+  "key": "be las pruebas",
+  "mode": "prefijo"
+ },
+ {
+  "n": 7,
+  "a": 71201,
+  "b": 71202,
+  "L": 1,
+  "old": "",
+  "new": "4",
+  "key": null,
+  "mode": "SIN-ANCLA"
+ },
+ {
+  "n": 8,
+  "a": 71102,
+  "b": 71118,
+  "L": 16,
+  "old": "figura siguiente",
+  "new": "Figura 4",
+  "key": "ene. La ",
+  "mode": "prefijo"
+ },
+ {
+  "n": 9,
+  "a": 70873,
+  "b": 70875,
+  "L": 2,
+  "old": " y",
+  "new": "; en la etapa de ajustes, los",
+  "key": "n, reportes en PDF",
+  "mode": "prefijo"
+ },
+ {
+  "n": 10,
+  "a": 70856,
+  "b": 70857,
+  "L": 1,
+  "old": ",",
+  "new": " y los",
+  "key": ", base de datos de los 23 tipos de salón",
+  "mode": "prefijo"
+ },
+ {
+  "n": 11,
+  "a": 70817,
+  "b": 70817,
+  "L": 0,
+  "old": "",
+  "new": " la",
+  "key": "d con el %ALCons,",
+  "mode": "prefijo"
+ },
+ {
+  "n": 12,
+  "a": 70786,
+  "b": 70786,
+  "L": 0,
+  "old": "",
+  "new": "la ",
+  "key": "n con Sabine y Eyring, ",
+  "mode": "prefijo"
+ },
+ {
+  "n": 13,
+  "a": 70729,
+  "b": 70729,
+  "L": 0,
+  "old": "",
+  "new": "en la primera etapa, el ",
+  "key": "n 7.4.2: ",
+  "mode": "prefijo"
+ },
+ {
+  "n": 14,
+  "a": 66706,
+  "b": 66706,
+  "L": 0,
+  "old": "",
+  "new": " Su propósito fue traducir el problema en un conjunto delimitado de requisitos y en un modelo de cálculo explícito, de modo que las fases siguientes partieran de una especificación clara.",
+  "key": "putador.",
+  "mode": "prefijo"
+ },
+ {
+  "n": 15,
+  "a": 66012,
+  "b": 66134,
+  "L": 122,
+  "old": "[Figura por elaborar en PlantUML. Cronograma (diagrama de Gantt) de las cinco fases con las fechas reales de cada etapa.]\n",
+  "new": "",
+  "key": "[Figura por elaborar en PlantUML. C",
+  "mode": "sufijo"
+ },
+ {
+  "n": 16,
+  "a": 65671,
+  "b": 65671,
+  "L": 0,
+  "old": "",
+  "new": "OE1, OE2 y ",
+  "key": null,
+  "mode": "SIN-ANCLA"
+ },
+ {
+  "n": 17,
+  "a": 65503,
+  "b": 65507,
+  "L": 4,
+  "old": "Hoja",
+  "new": "Comparación de resultados entre versiones; hoja",
+  "key": "Hoja de cálculo de referencia;",
+  "mode": "sufijo"
+ },
+ {
+  "n": 18,
+  "a": 65375,
+  "b": 65387,
+  "L": 12,
+  "old": "Verificación",
+  "new": "Pruebas de regresión; verificación",
+  "key": "Verificación matemática f",
+  "mode": "sufijo"
+ },
+ {
+  "n": 19,
+  "a": 64803,
+  "b": 64826,
+  "L": 23,
+  "old": "prototipos de pantallas",
+  "new": "ventanas diseñadas en Qt Designer",
+  "key": "prototip",
+  "mode": "sufijo"
+ },
+ {
+  "n": 20,
+  "a": 64772,
+  "b": 64787,
+  "L": 15,
+  "old": "UML en PlantUML",
+  "new": "de arquitectura y de navegación",
+  "key": "; diagramas ",
+  "mode": "prefijo"
+ },
+ {
+  "n": 21,
+  "a": 63409,
+  "b": 63413,
+  "L": 4,
+  "old": "para",
+  "new": "del",
+  "key": ". Tablero Kanban ",
+  "mode": "prefijo"
+ },
+ {
+  "n": 22,
+  "a": 63391,
+  "b": 63392,
+  "L": 1,
+  "old": "",
+  "new": "3",
+  "key": null,
+  "mode": "SIN-ANCLA"
+ },
+ {
+  "n": 23,
+  "a": 63371,
+  "b": 63380,
+  "L": 9,
+  "old": "esa etapa",
+  "new": "la etapa de ajustes. Las demás fechas se tomaron del historial del repositorio",
+  "key": "n se retomó en ",
+  "mode": "prefijo"
+ },
+ {
+  "n": 24,
+  "a": 63295,
+  "b": 63334,
+  "L": 39,
+  "old": ", de la pausa y de la etapa de ajustes,",
+  "new": "",
+  "key": "e la primera etapa",
+  "mode": "prefijo"
+ },
+ {
+  "n": 25,
+  "a": 63265,
+  "b": 63275,
+  "L": 10,
+  "old": "las fechas",
+  "new": "la fecha de inicio",
+  "key": "recisar ",
+  "mode": "prefijo"
+ },
+ {
+  "n": 26,
+  "a": 63232,
+  "b": 63243,
+  "L": 11,
+  "old": " y mejoras.",
+  "new": ", las decisiones técnicas que afectaban el comportamiento del software se documentaron con un identificador, su fundamento y su estado (8.2.3.2), de modo que cada cambio puede rastrearse hasta su justificación.",
+  "key": "n una etapa de ajustes",
+  "mode": "prefijo"
+ },
+ {
+  "n": 27,
+  "a": 63160,
+  "b": 63215,
+  "L": 55,
+  "old": "; después el proyecto tuvo una pausa y se retomó en una",
+  "new": ". El control de los cambios se apoyó en Git: cada modificación quedó registrada en el historial del repositorio y, en la",
+  "key": "ma continua",
+  "mode": "prefijo"
+ },
+ {
+  "n": 28,
+  "a": 63015,
+  "b": 63124,
+  "L": 109,
+  "old": ". La primera versión funcional del software se desarrolló en un periodo cercano a tres meses, durante el cual",
+  "new": "; durante la primera etapa",
+  "key": "a terminado",
+  "mode": "prefijo"
+ },
+ {
+  "n": 29,
+  "a": 62933,
+  "b": 62934,
+  "L": 1,
+  "old": "1",
+  "new": "3",
+  "key": "» (Figura ",
+  "mode": "prefijo"
+ },
+ {
+  "n": 30,
+  "a": 62816,
+  "b": 62818,
+  "L": 2,
+  "old": ". ",
+  "new": ", y transcurrió en dos etapas separadas por una pausa. En la primera se construyó la versión funcional del software: primero el cálculo del tiempo de reverberación, luego la inteligibilidad, la base de datos de los 23 tipos de salón y los reportes en PDF. Esa etapa duró un periodo cercano a tres meses, y su resultado quedó registrado en el repositorio entre el 20 y el 25 de abril de 2025. El proyecto se retomó el 29 de agosto de 2026 en una etapa de ajustes y mejoras, que corrigió defectos, reorganizó la interfaz y los reportes, e incorporó los criterios de referencia del tiempo de reverberación y la escala de valoración del %ALCons (8.2.3). La Figura 2 sitúa en el tiempo los hitos registrados de ambas etapas.\nFigura 2. Línea de tiempo del proyecto con los hitos registrados\n\nFuente: elaboración propia, con base en el historial del repositorio del proyecto\n",
+  "key": "r del proyecto",
+  "mode": "prefijo"
+ },
+ {
+  "n": 31,
+  "a": 62695,
+  "b": 62695,
+  "L": 0,
+  "old": "",
+  "new": " Sommerville denomina validación a esa evaluación; en este documento, sin embargo, el término se reserva para la comparación con mediciones en sitio (6.1.6), por lo que la evaluación de cada incremento se entiende como revisión y prueba.",
+  "key": null,
+  "mode": "SIN-ANCLA"
+ },
+ {
+  "n": 32,
+  "a": 62647,
+  "b": 62657,
+  "L": 10,
+  "old": "validación",
+  "new": "evaluación de cada versión, en lugar de tratarlas como etapas separadas",
+  "key": "o intercala la especificación, el desarrollo y la ",
+  "mode": "prefijo"
+ },
+ {
+  "n": 33,
+  "a": 62396,
+  "b": 62578,
+  "L": 182,
+  "old": "Primero se implementó el cálculo del tiempo de reverberación, luego la inteligibilidad, la base de datos de los 23 tipos de salón, los reportes en PDF y los criterios de referencia. ",
+  "new": "",
+  "key": "tinuar. ",
+  "mode": "prefijo"
+ },
+ {
+  "n": 34,
+  "a": 62231,
+  "b": 62231,
+  "L": 0,
+  "old": "",
+  "new": "\nEl carácter cíclico del método se manifestó durante el proyecto. En la etapa de ajustes, la revisión del código frente a las ecuaciones del marco teórico y a los datos de partida, que corresponde al paso de logros, identificó inconsistencias en el cálculo de la distancia crítica y en los nombres de algunos materiales; esos hallazgos devolvieron el trabajo a los pasos de definición y actuación, en los que se definieron las correcciones descritas en 8.2.4.2.",
+  "key": null,
+  "mode": "SIN-ANCLA"
+ },
+ {
+  "n": 35,
+  "a": 62200,
+  "b": 62200,
+  "L": 0,
+  "old": "",
+  "new": "OE1, OE2 y ",
+  "key": null,
+  "mode": "SIN-ANCLA"
+ },
+ {
+  "n": 36,
+  "a": 62055,
+  "b": 62058,
+  "L": 3,
+  "old": "una",
+  "new": "la",
+  "key": "bas del software y ",
+  "mode": "prefijo"
+ },
+ {
+  "n": 37,
+  "a": 62020,
+  "b": 62031,
+  "L": 11,
+  "old": "se ejecutan",
+  "new": "las",
+  "key": "s cálculos, ",
+  "mode": "prefijo"
+ },
+ {
+  "n": 38,
+  "a": 61993,
+  "b": 62005,
+  "L": 12,
+  "old": "Se verifican",
+  "new": "Comprende la verificación matemática de",
+  "key": "Se verifican l",
+  "mode": "sufijo"
+ },
+ {
+  "n": 39,
+  "a": 61885,
+  "b": 61885,
+  "L": 0,
+  "old": "",
+  "new": " y los criterios de referencia",
+  "key": "z, la base de datos de los 23 tipos de salón y los reportes en PDF",
+  "mode": "prefijo"
+ },
+ {
+  "n": 40,
+  "a": 61863,
+  "b": 61865,
+  "L": 2,
+  "old": " y",
+  "new": ",",
+  "key": "z, la base de datos de los 23 tipos de salón",
+  "mode": "prefijo"
+ },
+ {
+  "n": 41,
+  "a": 60841,
+  "b": 60861,
+  "L": 20,
+  "old": " (OE) del capítulo 4",
+  "new": "",
+  "key": "n los objetivos específicos",
+  "mode": "prefijo"
+ },
+ {
+  "n": 42,
+  "a": 59785,
+  "b": 60099,
+  "L": 314,
+  "old": "[Figura por elaborar en PlantUML. Marco metodológico integrado: diagrama de capas con el enfoque cuantitativo aplicado en la base, el ciclo IDEAL como método de solución del problema, las cinco fases del desarrollo con el tablero Kanban y la arquitectura MVC del producto. En cada capa se indican sus entregables.]",
+  "new": "Figura 1. Diseño metodológico del proyecto\n\nFuente: elaboración propia\nCada objetivo específico (OE) del capítulo 4 se atiende en fases determinadas, aunque no todos sus componentes forman parte del procedimiento ejecutado. El OE1, desarrollar algoritmos de cálculo acústico para determinar el tiempo de reverberación y la inteligibilidad de la palabra, se aborda en la fase de análisis, donde se seleccionan y formulan los modelos, y en la de implementación, donde se programan, y se comprueba en la fase de pruebas y verificación. El OE2, diseñar una interfaz de usuario intuitiva, amigable y accesible, se concreta en las fases de diseño e implementación; su facilidad de uso se evalúa con la prueba de usabilidad prevista en la fase de pruebas y verificación. El OE3 plantea validar el software mediante mediciones reales y generar un informe técnico sobre su usabilidad y precisión: el procedimiento comprende la verificación matemática y la prueba de usabilidad, pero no incluye mediciones en sitio, de modo que el componente de validación con mediciones reales no se atiende con esta metodología (6.1.6). El OE4 plantea permitir la personalización del análisis acústico ajustando parámetros, modelos de cálculo y formatos de salida: la fase de implementación atiende el ajuste de los parámetros del aula, mientras que el software calcula siempre con los modelos de Sabine y Eyring y entrega sus resultados en formato PDF. Las Tablas 3 y 4 detallan estas correspondencias, y el estado de cada objetivo se presenta en el capítulo 8.",
+  "key": "[Figura por elaborar en PlantUML. M",
+  "mode": "sufijo"
+ },
+ {
+  "n": 43,
+  "a": 59741,
+  "b": 59783,
+  "L": 42,
+  "old": "figura siguiente muestra cómo se articulan",
+  "new": "Figura 1 muestra esta articulación y los objetivos específicos a los que contribuye cada fase",
+  "key": "a el software. La ",
+  "mode": "prefijo"
+ },
+ {
+  "n": 44,
+  "a": 59665,
+  "b": 59736,
+  "L": 71,
+  "old": "qué orden se construye la solución; y MVC, cómo se organiza el software",
+  "new": "las que se generan productos concretos: requisitos, diseño, código, pruebas y documentación. El patrón Modelo-Vista-Controlador (6.1.7) no constituye un nivel metodológico adicional, sino la decisión de arquitectura que se adoptó en la fase de diseño para organizar el código",
+  "key": "ses, en ",
+  "mode": "prefijo"
+ },
+ {
+  "n": 45,
+  "a": 59536,
+  "b": 59660,
+  "L": 124,
+  "old": "Cada marco responde a una pregunta diferente: el enfoque, a qué se investiga; IDEAL, cómo se resuelve el problema; las fases",
+  "new": "Los niveles se relacionan por concreción progresiva. El enfoque cuantitativo y las variables de la Tabla 2 fijan los datos que el software debe recibir y los resultados que debe producir; los pasos de IDEAL establecen la lógica general de la solución, y cada paso se materializa en una o varias fases del desarrollo",
+  "key": "Cada mar",
+  "mode": "sufijo"
+ },
+ {
+  "n": 46,
+  "a": 59102,
+  "b": 59536,
+  "L": 434,
+  "old": "El enfoque de investigación (7.1) define qué se estudia y con qué tipo de datos.\nEl método IDEAL orienta la solución del problema desde su identificación hasta la evaluación de lo logrado.\nEl desarrollo incremental, organizado en cinco fases y seguido con un tablero Kanban, ordena la construcción del software.\nEl patrón Modelo-Vista-Controlador (MVC), descrito en el numeral 6.1.7, define cómo se estructura el código del producto.\n",
+  "new": "",
+  "key": "El enfoque d",
+  "mode": "sufijo"
+ },
+ {
+  "n": 47,
+  "a": 59088,
+  "b": 59101,
+  "L": 13,
+  "old": "complementan:",
+  "new": "apoyan entre sí. El primero es el de la investigación, descrito en los numerales 7.1 a 7.3, que define qué se estudia, con qué datos y mediante qué variables. El segundo es el de la solución del problema, guiado por el método IDEAL (7.4.1), que orienta el trabajo desde la identificación del problema hasta la evaluación de lo logrado. El tercero es el de la construcción del producto, a cargo de un proceso de desarrollo incremental (7.4.2) organizado en cinco fases (7.4.3), cuya ejecución se gestionó con un tablero Kanban y se controló con el repositorio de código.",
+  "key": "tos y se ",
+  "mode": "prefijo"
+ },
+ {
+  "n": 48,
+  "a": 58991,
+  "b": 59082,
+  "L": 91,
+  "old": "proyecto no siguió una sola metodología, sino cuatro marcos que actúan en niveles distintos",
+  "new": "diseño metodológico organiza el trabajo en tres niveles que responden a preguntas distintas",
+  "key": "proyecto n",
+  "mode": "sufijo"
+ },
+ {
+  "n": 49,
+  "a": 58959,
+  "b": 58987,
+  "L": 28,
+  "old": "MARCO METODOLÓGICO INTEGRADO",
+  "new": "DISEÑO METODOLÓGICO",
+  "key": null,
+  "mode": "SIN-ANCLA"
+ },
+ {
+  "n": 50,
+  "a": 58958,
+  "b": 58958,
+  "L": 0,
+  "old": "",
+  "new": "\nEsta tabla enlaza el marco teórico con el software: cada variable de entrada corresponde a un campo de los formularios o a un dato del levantamiento, cada variable derivada a un paso del modelo de cálculo y cada variable de salida a un elemento de la pantalla de resultados o del reporte en PDF. Esa correspondencia es la que se comprueba en la verificación matemática (7.4.3.4).",
+  "key": null,
+  "mode": "SIN-ANCLA"
+ },
+ {
+  "n": 51,
+  "a": 58929,
+  "b": 58930,
+  "L": 1,
+  "old": ")",
+  "new": ", adaptada de Carrión",
+  "key": "n (6.1.5",
+  "mode": "prefijo"
+ },
+ {
+  "n": 52,
+  "a": 58915,
+  "b": 58924,
+  "L": 9,
+  "old": "Carrión (",
+  "new": "",
+  "key": "Carrión (",
+  "mode": "sufijo"
+ },
+ {
+  "n": 53,
+  "a": 58800,
+  "b": 58804,
+  "L": 4,
+  "old": "6) a",
+  "new": "8) y",
+  "key": null,
+  "mode": "SIN-ANCLA"
+ },
+ {
+  "n": 54,
+  "a": 57055,
+  "b": 57060,
+  "L": 5,
+  "old": "ellas",
+  "new": "las anteriores",
+  "key": "lan a partir de ",
+  "mode": "prefijo"
+ },
+ {
+  "n": 55,
+  "a": 57015,
+  "b": 57015,
+  "L": 0,
+  "old": "",
+  "new": " y provienen del levantamiento o del usuario; los parámetros son valores fijos adoptados por el proyecto",
+  "key": "ben el aula",
+  "mode": "prefijo"
+ },
+ {
+  "n": 56,
+  "a": 56774,
+  "b": 56813,
+  "L": 39,
+  "old": "para la verificación de los resultados.",
+  "new": "elaborada de forma independiente del código (7.4.3.4).",
+  "key": "lo de referencia ",
+  "mode": "prefijo"
+ },
+ {
+  "n": 57,
+  "a": 56737,
+  "b": 56739,
+  "L": 2,
+  "old": " y",
+  "new": ". Para la verificación matemática se prevé, además,",
+  "key": "e tareas",
+  "mode": "prefijo"
+ },
+ {
+  "n": 58,
+  "a": 56692,
+  "b": 56693,
+  "L": 1,
+  "old": ",",
+  "new": " y",
+  "key": "n repositorio en GitHub",
+  "mode": "prefijo"
+ },
+ {
+  "n": 59,
+  "a": 56542,
+  "b": 56542,
+  "L": 0,
+  "old": "",
+  "new": ", para comprobar su funcionamiento",
+  "key": "s de software",
+  "mode": "prefijo"
+ },
+ {
+  "n": 60,
+  "a": 56516,
+  "b": 56516,
+  "L": 0,
+  "old": "",
+  "new": ", para implementar esa secuencia,",
+  "key": ", el desarrollo de software",
+  "mode": "prefijo"
+ },
+ {
+  "n": 61,
+  "a": 56490,
+  "b": 56490,
+  "L": 0,
+  "old": "",
+  "new": " para expresar el cálculo como una secuencia de ecuaciones;",
+  "key": "temática,",
+  "mode": "prefijo"
+ },
+ {
+  "n": 62,
+  "a": 56465,
+  "b": 56465,
+  "L": 0,
+  "old": "",
+  "new": "para estructurar el levantamiento de las aulas y la tabla de coeficientes; ",
+  "key": "darios, ",
+  "mode": "prefijo"
+ },
+ {
+  "n": 63,
+  "a": 56430,
+  "b": 56430,
+  "L": 0,
+  "old": "",
+  "new": " para seleccionar los modelos de cálculo y los criterios de referencia;",
+  "key": "umental,",
+  "mode": "prefijo"
+ },
+ {
+  "n": 64,
+  "a": 56377,
+  "b": 56406,
+  "L": 29,
+  "old": "Las técnicas empleadas fueron",
+  "new": "Los resultados del software dependen de la calidad de estas fuentes, porque las reproduce tal como fueron registradas; su procedencia se examina con los datos de partida, en 8.2.1.4.\nPara obtener y procesar esta información se emplearon cinco técnicas:",
+  "key": "Las técnicas e",
+  "mode": "sufijo"
+ },
+ {
+  "n": 65,
+  "a": 55571,
+  "b": 55571,
+  "L": 0,
+  "old": "",
+  "new": " 63",
+  "key": "lón. Las",
+  "mode": "prefijo"
+ },
+ {
+  "n": 66,
+  "a": 55444,
+  "b": 55484,
+  "L": 40,
+  "old": " sin conocimientos avanzados de acústica",
+  "new": ". El enfoque cuantitativo y el diseño no experimental determinan, a su vez, la forma de obtener los resultados: el software no mide, sino que estima los parámetros acústicos con modelos de predicción a partir de los datos registrados de cada aula",
+  "key": "n evaluar un aula",
+  "mode": "prefijo"
+ },
+ {
+  "n": 67,
+  "a": 55376,
+  "b": 55436,
+  "L": 60,
+  "old": "ingenieros y administradores de planta física puedan evaluar",
+  "new": "estudiantes y responsables de la gestión de espacios sin formación en acústica, y a técnicos que requieran una primera aproximación a las condiciones de",
+  "key": "e docentes, ",
+  "mode": "prefijo"
+ },
+ {
+  "n": 68,
+  "a": 55349,
+  "b": 55365,
+  "L": 16,
+  "old": "pensado para que",
+  "new": "dirigido, como se estableció en la delimitación del problema (2.2), a",
+  "key": "te de datos, ",
+  "mode": "prefijo"
+ },
+ {
+  "n": 69,
+  "a": 55164,
+  "b": 55164,
+  "L": 0,
+  "old": "",
+  "new": " aplicado y",
+  "key": " tecnológico d",
+  "mode": "sufijo"
+ },
+ {
+  "n": 70,
+  "a": 54596,
+  "b": 54596,
+  "L": 0,
+  "old": "",
+  "new": ", sin buscar relaciones causales entre variables",
+  "key": "n la escala de valoración del %ALCons",
+  "mode": "prefijo"
+ },
+ {
+  "n": 71,
+  "a": 54424,
+  "b": 54432,
+  "L": 8,
+  "old": "Describe",
+  "new": "Especifica",
+  "key": "Describe las c",
+  "mode": "sufijo"
+ },
+ {
+  "n": 72,
+  "a": 54409,
+  "b": 54422,
+  "L": 13,
+  "old": " y evaluativo",
+  "new": "",
+  "key": "criptivo",
+  "mode": "prefijo"
+ },
+ {
+  "n": 73,
+  "a": 54102,
+  "b": 54140,
+  "L": 38,
+  "old": "resuelve un problema concreto: estimar",
+  "new": "estima",
+  "key": "r una herramienta que ",
+  "mode": "prefijo"
+ },
+ {
+  "n": 74,
+  "a": 54031,
+  "b": 54034,
+  "L": 3,
+  "old": "Usa",
+  "new": "Se orienta a un objetivo práctico: usa",
+  "key": "Usa cono",
+  "mode": "sufijo"
+ },
+ {
+  "n": 75,
+  "a": 53681,
+  "b": 53681,
+  "L": 0,
+  "old": "",
+  "new": "; el Manual de Frascati, por su parte, distingue según su propósito la investigación básica, la aplicada y el desarrollo experimental",
+  "key": ". Este trabajo n",
+  "mode": "sufijo"
+ },
+ {
+  "n": 76,
+  "a": 53646,
+  "b": 53680,
+  "L": 34,
+  "old": "diseño y el razonamiento que sigue",
+  "new": "alcance y su diseño, y asocian el enfoque cuantitativo con un razonamiento deductivo",
+  "key": "dos, su ",
+  "mode": "prefijo"
+ },
+ {
+  "n": 77,
+  "a": 53571,
+  "b": 53641,
+  "L": 70,
+  "old": ": su propósito, el tipo de datos que usa, el alcance de sus resultados",
+  "new": ". Hernández Sampieri, Fernández Collado y Baptista Lucio la caracterizan por su enfoque",
+  "key": "ios criterios",
+  "mode": "prefijo"
+ },
+ {
+  "n": 78,
+  "a": 53476,
+  "b": 53476,
+  "L": 0,
+  "old": "",
+  "new": "\nEste capítulo describe cómo se desarrolló el trabajo. Primero caracteriza la investigación (7.1), establece la unidad de análisis y las fuentes de datos (7.2) y operacionaliza las variables que el software recibe, calcula y entrega (7.3). Después presenta el diseño metodológico (7.4), que articula el método de solución de problemas IDEAL con un proceso de desarrollo incremental organizado en cinco fases, y explica qué se hizo en cada fase, con qué técnicas y con qué finalidad. Los productos de cada fase se presentan en el capítulo 8.",
+  "key": null,
+  "mode": "SIN-ANCLA"
+ }
+]

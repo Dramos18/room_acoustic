@@ -5,12 +5,17 @@ cambios propuestos para el capítulo 7, el texto resultante y lo que queda
 pendiente. Fuente del encargo: solicitud de Emanuel del 2026-12-18 bajo el
 protocolo de trabajo académico.
 
-**Estado (2026-12-18): cambios NO aplicados todavía al Google Doc.** Se
-prepararon como 130 operaciones en modo sugerencia (API de Google Docs,
-`writeMode: SUGGEST`), pero la cuenta de Google conectada a la sesión solo
-tiene permiso de lectura sobre el documento («Permission denied»). La
-llamada falló completa; el documento no cambió. Para aplicarlos hace falta
-dar permiso de edición a esa cuenta o hacerlo desde el navegador.
+**Estado (2026-12-18, 21:40): lote A v2 aplicado como SUGERENCIAS en el
+Google Doc** (Chrome de Emanuel, modo «Sugerencias»; la API en modo
+sugerencia sigue rechazada). Las 78 intervenciones del plan de interfaz
+(equivalentes a las 124 operaciones de `cap7_lote_a_v2_124.json`) quedaron
+registradas y verificadas por API: el texto del capítulo 7, si se aceptan
+todas, coincide con el esperado; el texto anterior al capítulo 7 y el del
+capítulo 8 en adelante no cambió. Ninguna sugerencia fue aceptada. Del
+lote B se aplicaron solo las notas al pie; quedan pendientes las imágenes
+de las Figuras 1, 2 y 5, el cambio de estilo del cuerpo de 7.2 y las filas
+nuevas de las Tablas 2 y 5 (detalle en `INVENTARIO_SUGERENCIAS_CAP7.md`,
+apartado 8).
 
 ## 1. Fuentes revisadas
 

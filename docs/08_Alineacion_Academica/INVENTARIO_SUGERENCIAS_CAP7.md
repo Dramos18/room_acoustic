@@ -105,3 +105,48 @@ aplicado a los archivos anteriores, que se conservan.
 - Por autorización de Emanuel (17:35), las sugerencias se aplican desde su
   Chrome con el modo «Sugerir» de Google Docs. No se usa la API en modo
   directo.
+
+## 8. Aplicación en el Google Doc (2026-12-18, 18:00–21:40)
+
+Método: Chrome de Emanuel, modo «Sugerencias», búsqueda por anclas únicas
+con verificaciones automáticas (modo activo, foco y una sola coincidencia)
+antes de cada cambio; en celdas de tablas, selección con el ratón y
+comprobación visual. Verificación por API después de cada grupo con
+`verify.py` (simula las operaciones sobre la revisión base y compara el
+texto aceptado).
+
+Resultado verificado (lectura final por API):
+
+- Lote A v2: 78 de 78 intervenciones del plan de interfaz aplicadas como
+  sugerencias (equivalen a las 124 operaciones de la API). Capítulo 7 con
+  todas aceptadas = texto esperado. Texto antes del capítulo 7 (incluidos
+  los objetivos) y del capítulo 8 en adelante: idéntico a la revisión base.
+- Sugerencias nuevas registradas: 77 identificadores (75 de texto, más la
+  nota al pie nueva y cambios de formato). Sugerencias previas eliminadas:
+  0 (las dos de Daniel sobre objetivos siguen intactas).
+- Formato del texto nuevo (como sugerencias): sin cursiva en el texto que
+  sustituye al marcador de la Figura 1; leyenda y fuente de la Figura 1 en
+  negrita; párrafos nuevos en Arial 12, introducción justificada y sin
+  numeración de lista.
+- Lote B aplicado: nota al pie nueva del Manual de Frascati tras
+  «desarrollo experimental» (7.1); «, p. 6, 92, 152-154.» en la nota de
+  Hernández Sampieri (Op. cit.) y «, p. 32-33.» en la de Sommerville
+  (Op. cit.).
+- Errores propios corregidos durante la aplicación (sugerencias rechazadas
+  por mí, sin tocar las de otros): un reemplazo desplazado en la nota
+  pendiente de 7.4.2, una coma mal ubicada en la Tabla 3, un párrafo con
+  «0» y numeración creado por un atajo, y una «f» escrita por el atajo de
+  nota al pie (borrada).
+
+Pendiente (no aplicado):
+
+- Imágenes de las Figuras 1, 2 y 5: «Insertar imagen > Por URL» no acepta
+  las URL de GitHub (Docs no puede descargarlas; probablemente porque el
+  repositorio no es público). Los párrafos vacíos para cada imagen ya
+  están. Alternativas a decidir por Emanuel: subirlas desde el ordenador o
+  insertarlas él mismo.
+- Estilo del cuerpo de 7.2 (de «Título 2» a texto normal), filas nuevas R
+  y Dc en la Tabla 2 y fila de pruebas de regresión en la Tabla 5.
+- Leyendas nuevas (Figuras 1, 2 y 5) en estilo «Normal» con negrita; las
+  demás leyendas del documento usan el estilo «Título». Unificar en la
+  pasada de formato.
