@@ -197,3 +197,22 @@ No aplicado — discrepancia (requiere decisión):
   `Datos/salones.py`, no una banda. (3) El software calcula hoy Dc con
   0,21·√(V/TR₂₀₀₀) (`Modelo/alcons2.py`, `generar_reporte`), no con la
   ecuación (6); la corrección está aprobada (D-022) pero sin implementar.
+
+### 9.1 Fe de erratas (2026-12-19, 12:10)
+
+El punto (1) de la discrepancia anterior es **incorrecto**: revisado el
+documento visualmente, la ecuación (6) es R = S·ᾱ/(1 − ᾱ) y la (7) es
+Dc = 0,14·√(Q·R). La numeración de la propuesta original (R → 6, Dc → 7)
+era la correcta y coincide con el capítulo 8 (Tablas 18 y de correcciones:
+«Calcular Dc con la ecuación (7)»). Los puntos (2) y (3) siguen vigentes, y
+D-022 también cambia el origen de ᾱ (ᾱ = A/S en 2000 Hz). Las filas R y Dc
+no se han aplicado; se espera la confirmación de la numeración.
+
+Legibilidad de las figuras (cálculo con el tamaño de letra del .dot a
+200 ppp y el ancho insertado): Figura 1 ≈ 4,3–5,0 pt; Figura 2 ≈ 5,7 pt;
+Figura 5 (11,4 cm) ≈ 6,1–6,7 pt; con 15 cm, ≈ 8,0–8,8 pt. Las Figuras 1 y 2
+no alcanzan un tamaño legible impreso sin rediseñar su disposición.
+
+Nota al pie de Frascati: la NTC 1486:2022 (ejemplos de las secciones
+19–20) y las 149 notas existentes del documento escriben el título sin
+cursiva; se deja sin cursiva.
