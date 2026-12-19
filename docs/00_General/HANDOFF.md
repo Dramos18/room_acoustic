@@ -14,9 +14,9 @@
 - **Aplicado al Google Doc como sugerencias** (18-dic, desde el Chrome de
   Emanuel, modo «Sugerencias»): lote A v2 completo y verificado por API;
   falta que el equipo revise y acepte o rechace. Pendientes del lote B:
-  imágenes de las Figuras 1, 2 y 5 (la inserción por URL falla), estilo
-  del cuerpo de 7.2 y filas nuevas de las Tablas 2 y 5. Detalle en
-  `INVENTARIO_SUGERENCIAS_CAP7.md`, apartado 8.
+  solo las filas R y Dc de la Tabla 2 (discrepancia con las ecuaciones y
+  con el código, D-022); figuras, estilos y fila de regresión aplicados el
+  19-dic. Detalle en `INVENTARIO_SUGERENCIAS_CAP7.md`, apartados 8 y 9.
 - La numeración 7.1–7.4.3.5 y las Tablas 1–5 no cambian: el capítulo 8 las
   cita. Cambia el título de 7.4 («Diseño metodológico») y el orden de las
   figuras del capítulo (1 diseño, 2 línea de tiempo, 3 Kanban, 4 proceso

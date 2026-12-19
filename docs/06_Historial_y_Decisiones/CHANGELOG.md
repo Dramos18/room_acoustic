@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-19 — Lote B del capítulo 7 como sugerencias (sin cambios de código)
+
+- Google Doc: Figuras 1, 2 y 5, estilo del cuerpo de 7.2, leyendas y fila
+  de regresión de la Tabla 5, en modo «Sugerencias». Filas R y Dc de la
+  Tabla 2 pendientes de decisión (ver `INVENTARIO_SUGERENCIAS_CAP7.md`, 9).
+
 ## 2026-12-18 (2) — Capítulo 7 aplicado como sugerencias (sin cambios de código)
 
 - Google Doc: lote A v2 del capítulo 7 aplicado en modo «Sugerencias»

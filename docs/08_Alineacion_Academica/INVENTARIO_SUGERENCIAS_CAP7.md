@@ -150,3 +150,50 @@ Pendiente (no aplicado):
 - Leyendas nuevas (Figuras 1, 2 y 5) en estilo «Normal» con negrita; las
   demás leyendas del documento usan el estilo «Título». Unificar en la
   pasada de formato.
+
+## 9. Lote B en el Google Doc (2026-12-19, 10:20–11:00)
+
+Autorización de Emanuel del 19-dic. Todo en modo «Sugerencias», desde
+Chrome; ninguna sugerencia aceptada.
+
+Aplicado y verificado por API:
+
+- Figuras 1, 2 y 5 insertadas desde los PNG del repositorio
+  (`figuras/F-C7-01`, `F-C7-02`, `F-C7-05`, commit `8dd0491`) con el
+  selector de archivos de Docs (sin enlaces). Figuras 1 y 2 al ancho de la
+  caja de texto (17,6 cm); Figura 5 al 65 % (11,4 × 12,8 cm) y centrada.
+  Contenido revisado contra el capítulo: OE por fase iguales a las Tablas 3
+  y 4; umbrales de la Figura 5 iguales a la Tabla 5; hitos de la Figura 2
+  iguales al texto de 7.4.2.
+- Cuerpo de 7.2 (siete párrafos, incluida la lista de fuentes): de
+  «Título 2» a «Texto normal», con Arial 12, interlineado sencillo y
+  12 pt antes y después (la lista, 0 pt), como el resto del cuerpo.
+- Leyendas y fuentes de las Figuras 1, 2 y 5 con el estilo «Título»
+  (Arial 10, negrita), igual que las demás leyendas; «Mantener con el
+  siguiente» en las leyendas y en el párrafo de imagen de las Figuras 2 y 5
+  para que leyenda, figura y fuente no se separen de página.
+- Tabla 5: fila nueva «Pruebas de regresión», redactada según la evidencia
+  del repositorio (no según la propuesta original):
+  comparación con script de los 23 tipos de salón entre la versión anterior
+  y la nueva (TR de Sabine y de Eyring y reporte de inteligibilidad),
+  **no automatizada**; criterio: valores idénticos; estado: realizadas en
+  los cambios de septiembre a diciembre de 2026 registrados en
+  `CHANGELOG.md`; en la corrección del 13-sep-2026 solo se comparó el caso
+  de referencia. Evidencia: CHANGELOG (2026-09-13, 09-14, 09-18, 10-11,
+  12-04, 12-07); TESTING.md y CODEBASE_AUDIT.md (no hay suite automatizada
+  de regresión); SOFTWARE_VALIDATION.md (la regresión demuestra estabilidad,
+  no exactitud ni validación experimental).
+- Resultado de la verificación: texto anterior al capítulo 7 y del capítulo
+  8 en adelante idéntico; capítulo 7 = texto esperado del lote A más la
+  fila nueva y las tres imágenes; 0 sugerencias eliminadas (49 previas y
+  las del 18-dic intactas).
+
+No aplicado — discrepancia (requiere decisión):
+
+- Filas R y Dc de la Tabla 2. (1) La propuesta asignaba «Ecuación (6)» a R
+  y «Ecuación (7)» a Dc, pero en el documento la (6) es Dc = 0,14·√(Q·R) y
+  la (7) es R = S·ᾱ/(1 − ᾱ). (2) La definición propuesta de R («en
+  2000 Hz») no corresponde al código: R usa el ᾱ fijo de
+  `Datos/salones.py`, no una banda. (3) El software calcula hoy Dc con
+  0,21·√(V/TR₂₀₀₀) (`Modelo/alcons2.py`, `generar_reporte`), no con la
+  ecuación (6); la corrección está aprobada (D-022) pero sin implementar.

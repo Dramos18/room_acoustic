@@ -259,3 +259,11 @@ Excel si se aprueba el objetivo 4, distribución).
   y Sommerville). Pendientes: imágenes (la inserción por URL falla),
   estilo de 7.2 y filas de las Tablas 2 y 5.
 - Ninguna sugerencia aceptada; objetivos sin cambios.
+
+## 2026-12-19, 11:00 — Lote B en el Google Doc
+
+- Aplicado como sugerencias: Figuras 1, 2 y 5 (PNG del repositorio, por el
+  selector de archivos), estilo del cuerpo de 7.2, estilo de leyendas y
+  fila de pruebas de regresión en la Tabla 5 (redactada según la evidencia).
+- Detenido en las filas R y Dc de la Tabla 2 por discrepancias entre la
+  propuesta, el documento y el código (detalle en el inventario, apartado 9).
