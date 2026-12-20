@@ -216,3 +216,28 @@ no alcanzan un tamaño legible impreso sin rediseñar su disposición.
 Nota al pie de Frascati: la NTC 1486:2022 (ejemplos de las secciones
 19–20) y las 149 notas existentes del documento escriben el título sin
 cursiva; se deja sin cursiva.
+
+### 9.2 Ajustes autorizados el 2026-12-19 (19:47 y 19:58), aplicados como sugerencias
+
+Todo se aplicó desde el navegador en modo «Sugerencias». No se aceptó ni eliminó ninguna sugerencia.
+
+- **Tabla 2:** dos filas nuevas debajo de «Factor de directividad (Q)».
+  - «Constante de la sala (R) | Derivada | Capacidad de absorción del aula, calculada con el área total de las superficies (S) y el coeficiente medio de absorción (ᾱ). El software toma ᾱ del valor fijo registrado para cada tipo de salón en la base de datos (Datos/salones.py) | m² | Ecuación (6)».
+  - «Distancia crítica (Dc) | Derivada | Distancia a la que el nivel del sonido directo iguala al del campo reverberante; fija el cambio de tramo del %ALCons en 3,16·Dc | m | Ecuación (7), formulación aprobada en D-022 (ver nota)».
+- **Nota bajo la Tabla 2** (antes de la fuente, Arial 10, sin negrita): «Nota: la tabla presenta la formulación de referencia del documento. El software vigente toma un coeficiente medio de absorción fijo por tipo de salón y calcula Dc como 0,21·√(V/TR₂₀₀₀). La decisión D-022 aprueba calcular Dc con la ecuación (7) y ᾱ como A/S en la banda de 2000 Hz; estos cambios aún no están implementados (8.2.4.2).»
+  - Se contrastó con el código: `Modelo/alcons2.py` (`calcular_dc` = 0,21·√(V/TR2000); `calcular_distancia_critica` está comentada) y `Datos/salones.py` (`coeficiente_medio` fijo).
+  - También se contrastó con `DECISIONS.md` D-022 y con el capítulo 8 (ecuaciones (6) y (7), 8.2.4.2).
+  - D-022 no se implementó en el código.
+- **Figura 5:** pasa de 11,4 × 12,8 cm a 15 × 16,8 cm, con la proporción bloqueada y centrada. La letra impresa estimada queda entre 8,0 y 8,8 pt.
+- **Figuras 1 y 2:** se reemplazaron por versiones verticales, aprobadas por el usuario tras ver la vista previa.
+  - Archivos: `figuras/F-C7-01v_diseno_metodologico.{dot,png,svg}` y `figuras/F-C7-02v_linea_tiempo.{dot,png,svg}`, renderizados con Graphviz a 200 dpi.
+  - Figura 1: 16 × 17,8 cm, letra impresa de unos 8–9 pt (antes 4–5 pt).
+  - Figura 2: 16 × 14,9 cm, letra de unos 9,5 pt (antes 5,7 pt).
+  - Ambas están centradas, con la leyenda y la fuente en la misma página.
+  - El contenido es idéntico: los mismos niveles, pasos, fases, OE, hitos y fechas, en orden cronológico.
+  - Los originales `F-C7-01_*` y `F-C7-02_*` se conservan.
+  - Las imágenes se sustituyeron con «Reemplazar imagen» dentro de su propia sugerencia de inserción del lote B (mismo autor, pendiente). Por eso la sustitución, el tamaño y el centrado quedan dentro de esa sugerencia y no generan un identificador nuevo; los ID de objeto `kix.oku2spxvcofl` y `kix.sah0awrnuoi3` se mantienen.
+- **Verificación por API** (comparación con la lectura posterior al lote B):
+  - Identificadores de sugerencia: 129 → 131. Los dos nuevos son `suggest.tp60i3m7ykbv` (filas de R y Dc) y `suggest.wz126zry24op` (nota). No se eliminó ninguno.
+  - El texto antes del capítulo 7 y desde el capítulo 8 es idéntico, igual que las notas al pie.
+  - En el capítulo 7 solo cambian las dos filas y la nota.

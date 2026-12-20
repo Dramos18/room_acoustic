@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-19 (2) — Tabla 2 (R y Dc), nota D-022 y figuras verticales (sin cambios de código)
+
+- Capítulo 7 en Google Docs, como sugerencias:
+  - Filas de R (ecuación 6) y Dc (ecuación 7) en la Tabla 2.
+  - Nota que distingue la implementación vigente de D-022 (por implementar).
+  - Figura 5 a 15 cm.
+  - Figuras 1 y 2 reemplazadas por versiones verticales.
+- Nuevos archivos: `docs/08_Alineacion_Academica/figuras/F-C7-01v_*` y `F-C7-02v_*` (.dot, .png y .svg). Los originales se conservan.
+- Detalle y verificación en `INVENTARIO_SUGERENCIAS_CAP7.md` §9.2. D-022 sigue sin implementar.
+
 ## 2026-12-19 — Lote B del capítulo 7 como sugerencias (sin cambios de código)
 
 - Google Doc: Figuras 1, 2 y 5, estilo del cuerpo de 7.2, leyendas y fila

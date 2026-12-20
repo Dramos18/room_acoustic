@@ -1,0 +1,45 @@
+// Figura 2 del capítulo 7 (versión vertical para impresión, 2026-12-19).
+// Mismos hitos, fechas y textos que F-C7-02_linea_tiempo.dot, en tres
+// columnas que se leen de izquierda a derecha y de arriba abajo.
+// Exportar: dot -Tpng -Gdpi=200 F-C7-02v_linea_tiempo.dot -o F-C7-02v_linea_tiempo.png
+digraph linea_tiempo_v {
+  graph [rankdir=TB, newrank=true, fontname="Arial", fontsize=11.5, nodesep=0.45,
+         bgcolor="white", pad=0.1, ranksep=0.3, splines=ortho];
+  node  [fontname="Arial", fontsize=11, shape=box, style="rounded,filled",
+         fillcolor="white", penwidth=1.1, margin="0.06,0.05", width=1.75, height=0.66];
+  edge  [color="#404040", arrowsize=0.7, penwidth=1.2];
+
+  subgraph cluster_e1 {
+    label="Etapa 1. Primera versión\n(periodo cercano\na tres meses)";
+    style="filled"; fillcolor="#DEEAF6"; color="#1F3864"; node [color="#1F3864"];
+    h0 [group=c1, label="Inicio\n(fecha por precisar)", style="rounded,dashed,filled"];
+    h1 [group=c1, label="20-abr-2025\nPrimer registro en el\nrepositorio: tres\nmódulos, interfaz\ny reporte PDF"];
+    h2 [group=c1, label="25-abr-2025\nAjustes de ventana\ny del reporte PDF"];
+    h3 [group=c1, label="02-may-2025\nCreación del\ndocumento de grado"];
+    h0 -> h1 -> h2 -> h3;
+  }
+  p [group=c1, label="Pausa del\nproyecto", style="filled", fillcolor="#F2F2F2", color="#808080", fontcolor="#404040"];
+  h3 -> p [weight=10];
+
+  subgraph cluster_e2 {
+    label="Etapa 2. Ajustes y mejoras";
+    style="filled"; fillcolor="#FFF2CC"; color="#7F6000"; node [color="#7F6000"];
+    k1 [label="29-ago-2026\nReanudación y\nreorganización"];
+    k2 [label="12-sep-2026\nEntorno reproducible\n(dependencias\nfijadas)"];
+    k3 [label="19-sep-2026\nSistema visual único\nde reportes (D-018)"];
+    k4 [label="11-oct-2026\nCierre visual de M2\ny M3; escala de\n%ALCons (D-019);\nayuda; D-016 y D-017"];
+    k5 [label="27-nov-2026\nUmbral 3,16·Dc\n(D-020)"];
+    k6 [label="04-dic-2026\nCriterios NTC\n4595:2025 y BB93\n(D-021)"];
+    k7 [label="07-dic-2026\nCorrección de Dc y ᾱ\naprobada (D-022)"];
+    k1 -> k2 -> k3 -> k4;
+    k5 -> k6 -> k7;
+  }
+  f [label="Pendiente:\ncorrecciones\naprobadas,\nverificación\nmatemática, prueba\nde usabilidad\ny entrega", style="rounded,dashed,filled", fillcolor="white", color="#404040"];
+  k7 -> f [style=dashed];
+
+  { rank=same; h0; k1; k5; }
+  h0 -> k1 [style=invis]; k1 -> k5 [style=invis];
+  { rank=same; p; f; }
+  p:e -> k1:w [constraint=false];
+  k4:e -> k5:w [constraint=false];
+}
