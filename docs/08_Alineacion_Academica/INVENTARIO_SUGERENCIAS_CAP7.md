@@ -241,3 +241,63 @@ Todo se aplicó desde el navegador en modo «Sugerencias». No se aceptó ni eli
   - Identificadores de sugerencia: 129 → 131. Los dos nuevos son `suggest.tp60i3m7ykbv` (filas de R y Dc) y `suggest.wz126zry24op` (nota). No se eliminó ninguno.
   - El texto antes del capítulo 7 y desde el capítulo 8 es idéntico, igual que las notas al pie.
   - En el capítulo 7 solo cambian las dos filas y la nota.
+
+## 10. Ronda final de correcciones del capítulo 7 (2026-12-19, 20:51–22:00)
+
+Autorizada por el usuario tras la auditoría académica. Todo se aplicó en Google Docs en modo «Sugerencias», desde el navegador. No se aceptó ninguna sugerencia.
+
+### 10.1 Correcciones aplicadas
+
+| Hallazgo | Ubicación | Cambio |
+|---|---|---|
+| C2 | 7.4.2, párrafo del tablero | Se describe el tablero real: GitHub Projects con cuatro columnas («TO DO», «En Proceso», «En Revisión», «Hecho»). Las tarjetas corresponden a incidencias creadas el 13-may-2025, después de la primera versión. Se retiran «ver en todo momento» y «se usó de forma continua». |
+| C2 | 7.4, párrafo introductorio, y 7.2 | «cuya ejecución se gestionó con un tablero Kanban» pasa a «cuyas tareas se registraron en un tablero Kanban». «para la gestión de tareas» pasa a «para el registro de las tareas». |
+| C3 | 7.4.1, último párrafo | «…devolvieron el trabajo al paso de definición, en el que se aprobaron las correcciones descritas en 8.2.4.2; su implementación, que corresponde al paso de actuación, está pendiente.» |
+| C4 | Tabla 2, fila R, y nota | ᾱ: «usa el valor registrado para cada tipo de salón (Datos/salones.py) o el que ingresa el usuario en los módulos de tiempo de reverberación e inteligibilidad». Verificado: M3 usa `salones.py`; M1 usa `coeficienteMedio` (`ventTiempoReverberacion.py:409`); M2 usa el campo de `ventInteligibilidad.py`. |
+| C5 | Nota al pie de Frascati y bibliografía | Paginación: «p. 53-54, párr. 2.24, 2.29 y 2.32», verificada en el texto de FECYT. Entrada bibliográfica nueva entre OMNI CALCULATOR y ÖZGÜVEN, con ISBN 978-92-64-31068-1 y el DOI de la página oficial de la OCDE. El lugar (Madrid) se deduce del depósito legal M-21470-2018, porque el colofón no indica ciudad. |
+| I1 | Tabla 1 y párrafo siguiente | «Aplicada»; la descripción habla de «herramienta de evaluación acústica». Se retira «tecnológico». No se usa «desarrollo experimental». |
+| I2 | Tablas 3 y 4 | Asterisco en el OE4 (Implementación, paso A) y en el OE3 (Pruebas y verificación, paso L, Documentación y entrega). Cada tabla lleva una nota antes de su fuente: «* El objetivo se atiende parcialmente: …(ver 7.4).» |
+| I3 | 7.4.2 y Tabla 5 (pruebas unitarias) | Los criterios y las ocho pruebas están en la rama `feat/criterios-tr-ntc4595`; el PR #32 sigue abierto y su integración está pendiente. Las 8 pruebas pasan en esa rama (verificado el 19-dic). |
+| I4/R7 | 7.4.2 | Se retira «en pareja, sin una división estricta de roles, con revisiones periódicas»; el texto dice ahora «los dos autores, con el acompañamiento del director». Se retiran «primero… luego» y «un periodo cercano a tres meses»; se agrega «la fecha de inicio de esa etapa no consta en el historial del repositorio». Se elimina el párrafo «[Pendiente: …]». 7.4.3.3: «en el orden descrito» pasa a «en las dos etapas descritas». |
+| I5 | 7.4.3.2 | Se explica MVC+S con las capas reales Datos y Recursos, según `Datos/` y `Recursos/` y la Tabla 10 del capítulo 8. |
+| T5 | Tabla 2, fila %ALCons | «calculado con el TR de Sabine en 2000 Hz o, en el módulo de inteligibilidad, con el TR que ingresa el usuario». El módulo activo es `Modelo/calculoRT2.py` (`sabine_rt[2000]`); `calculoRT.py` es la versión anterior y hace lo mismo. |
+| R1 | Notas al pie | HERNÁNDEZ SAMPIERI, FERNÁNDEZ COLLADO y BAPTISTA LUCIO, Op. cit., p. 6, 92, 152-154 · BRANSFORD y STEIN, Op. cit. · SOMMERVILLE, Op. cit., p. 32-33 · OBERKAMPF y TRUCANO, Op. cit., p. 14 |
+| R2 | Notas al pie | Oberkampf p. 14 (definiciones AIAA, §2.1, verificada en el informe SAND2002-0529). Hunt p. 27 (principio DRY, 1.ª ed. 1999; dos fuentes coinciden). Bransford: **página sin verificar**; la nota queda sin página. |
+| R3 | Tabla 2 | La llamada «*» va en las ecuaciones (6) y (7); la nota empieza con «*». |
+| R5 | 7.4.1, 7.4.2, 7.4.3 | Títulos en mayúscula inicial: «Método IDEAL», «Desarrollo incremental y tablero Kanban», «Fases del desarrollo». |
+| R6 | 7.4.3 y 7.4.3.5 | Se elimina «Los resultados de cada fase se presentan en el capítulo 8» de 7.4.3 y se conserva en la introducción. 7.4.3.5 se reescribe con su propósito, en lugar de repetir la Tabla 4. |
+| Redacción | 7.1 | «su producto principal es una herramienta: un software» pasa a «es un software». |
+
+### 10.2 No aplicado, con su motivo
+
+- **T1 (`dg54o78q8pec`):** no se rechazó. Esa sugerencia incluye, además del cambio a Título 2, la inserción del texto de dos párrafos de 7.2 («Los resultados del software dependen…» y «Para obtener y procesar…») y la eliminación de «Las técnicas empleadas fueron». Rechazarla quitaría ese texto. Al aceptar hay que hacerlo en orden: primero `dg54o78q8pec` y después `eqpv0or2m3qp` (Texto normal), o volver a aplicar «Texto normal» a ese párrafo.
+- **R4 (tablas partidas):**
+  - «Fijar filas de encabezado» es una propiedad de tabla y no queda registrada como sugerencia; aplicarla sería un cambio directo.
+  - La paginación cambiará al aceptar las sugerencias, porque desaparece el texto tachado.
+  - Por eso «(Continuación)» y la repetición de encabezados de las Tablas 2, 4 y 5 se aplicarán sobre el documento ya aceptado.
+- **Figura 3:** se preparó una versión sin la marca de agua (`figuras/F-C7-03_kanban_limpia.png`). Los píxeles modificados están solo en la franja (1015,376)–(1294,422); el resto de la imagen es idéntico. El original se conserva en `figuras/F-C7-03_kanban_original.png`, extraído de `Academico/proyectoGradoSoftware.docx`. **Falta la aprobación del usuario antes de sustituirla.**
+- **Conteo de tarjetas:** el usuario indicó 30 tarjetas. El repositorio tiene 30 incidencias creadas el 13-may-2025, pero los contadores de la captura suman 27 (3 + 3 + 5 + 16). Por eso el texto no da una cifra.
+
+### 10.3 Limpieza de errores propios
+
+- Al escribir «* » al inicio de un párrafo, Docs lo convirtió en lista automática (dos veces). Se deshizo con Ctrl+Z, o con el botón de lista. Quedó una sugerencia mía de formato de lista sobre la fuente de la Tabla 4; se rechazó, porque la había creado yo en esta ronda. No es una sugerencia anterior.
+- Un asterisco quedó en una posición equivocada en la Tabla 3 y se borró.
+- Hubo un doble espacio en la nota de la Tabla 3 y se corrigió.
+- La primera inserción de la entrada bibliográfica heredó el enlace de OMNI. Se deshizo por completo y se volvió a insertar al comienzo de la entrada de ÖZGÜVEN.
+- La primera inserción del párrafo del tablero quedó dentro de la eliminación `ug88ueu5x3vn`. Se deshizo y se rehízo a mitad de la oración.
+
+### 10.4 Verificación por API (lectura final)
+
+- Identificadores de sugerencia: 131 → 155. Hay 24 nuevos y no se eliminó ninguno anterior. Docs fusiona a veces una inserción nueva con la sugerencia contigua del mismo autor (por ejemplo, `26ux2qsog9w5`), pero los identificadores anteriores siguen presentes.
+- El texto anterior al capítulo 7, incluidas sus notas, es idéntico. También lo es el texto del capítulo 8 hasta antes de la bibliografía.
+- La bibliografía solo cambia por la entrada de la OCDE.
+- Objetivos (capítulo 4): elementos idénticos, incluidas las tres sugerencias pendientes del 4-dic (`1no60p3eypu7`, `tibxa4r5q532`, `2r3conjimj7g`).
+
+### 10.5 Incidencias para la siguiente intervención (capítulo 8 y código; sin cambios ahora)
+
+- **T2:** en el capítulo 7 quedan, sin sugerencia de borrado, la segunda «Tabla 1» (requisitos), tres títulos «Figura .» con campo de numeración (lógica interna, carpetas y componentes) y tres notas de edición. Se resolverán cuando se acepte el capítulo 8.
+- **T3:** el capítulo 7 termina en la Figura 5 y el capítulo 8 empieza en la Figura 7. Las notas de edición del capítulo 8 usan la numeración antigua («Figura 2 trasladada», «Figuras 3 y 6»).
+- **T4:** la nota de edición del capítulo 7 dice «8.2.2, Arquitectura del sistema»; debería decir 8.2.2.1. El título vacío de 8.2.2 tiene una sugerencia de pasar a texto normal (`f5oj94736sa`); después de aceptarla hay que comprobar que no quede numerado.
+- **T6 (POR VALIDAR):** `Datos/salones.py` contiene diccionarios de ejemplo con valores anómalos (`coeficiente_medio` 10,0; `distancia` 12,0; dimensiones 12 × 121 × 22 m; `inteligibilidad: None`). Los valores de `coeficiente_medio` en los registros son 0,20 (1), 0,22 (4), 0,24 (6) y 0,25 (15). El capítulo 8 (Tabla 21) habla de un valor fijo «0,24»; no debe generalizarse.
+- **Figura 1:** el diagrama no marca con asterisco el OE3 ni el OE4; habría que alinearlo con las Tablas 3 y 4 si se desea.
+- **Bransford:** página de la edición en español (Labor) sin verificar; la primera cita, en el capítulo 6, no tiene ciudad ni editorial.

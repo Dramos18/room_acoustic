@@ -17,8 +17,11 @@
   el 19-dic: figuras, estilos, fila de regresión, filas R (ec. 6) y Dc
   (ec. 7) de la Tabla 2 con nota sobre D-022 (por implementar), Figura 5 a
   15 cm y Figuras 1 y 2 en versión vertical (`F-C7-01v_*`, `F-C7-02v_*`).
-  Siguen pendientes las tres notas al pie del lote B. Detalle en
-  `INVENTARIO_SUGERENCIAS_CAP7.md`, apartados 8, 9 y 9.2.
+  Ronda final del 19-dic (§10): correcciones de la auditoría aplicadas como
+  sugerencias (155 en total). Pendientes: aprobar la Figura 3 sin marca de
+  agua, el orden de aceptación de `dg54o78q8pec`, ajustar las tablas
+  partidas después de aceptar e incidencias T2, T3, T4 y T6 del capítulo 8.
+  Detalle en `INVENTARIO_SUGERENCIAS_CAP7.md`, apartados 8, 9, 9.2 y 10.
 - La numeración 7.1–7.4.3.5 y las Tablas 1–5 no cambian: el capítulo 8 las
   cita. Cambia el título de 7.4 («Diseño metodológico») y el orden de las
   figuras del capítulo (1 diseño, 2 línea de tiempo, 3 Kanban, 4 proceso

@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-19 (3) — Ronda final de correcciones del capítulo 7 (sin cambios de código)
+
+- Correcciones de la auditoría aplicadas en Google Docs como sugerencias: tablero Kanban según la evidencia, D-022 sin implementar en 7.4.1, origen de ᾱ por módulo, TR de Sabine en 2000 Hz para el %ALCons, PR #32 abierto, OE3 y OE4 parciales con asterisco, MVC+S, formato de Op. cit., páginas (Oberkampf p. 14, Hunt p. 27), Frascati p. 53-54 con entrada nueva en la bibliografía, títulos de tercer nivel en mayúscula inicial y repeticiones eliminadas.
+- Sugerencias: 131 → 155, sin eliminar ninguna anterior. Capítulos protegidos, notas al pie ajenas y objetivos sin cambios.
+- Figura 3: versión sin marca de agua preparada (`figuras/F-C7-03_kanban_limpia.png`); se conserva el original y la sustitución está pendiente de aprobación.
+- Pendientes: la sugerencia `dg54o78q8pec` no se rechazó (incluye texto); las tablas partidas se ajustarán después de aceptar; incidencias T2, T3, T4 y T6. Detalle en `INVENTARIO_SUGERENCIAS_CAP7.md` §10.
+
 ## 2026-12-19 (2) — Tabla 2 (R y Dc), nota D-022 y figuras verticales (sin cambios de código)
 
 - Capítulo 7 en Google Docs, como sugerencias:
