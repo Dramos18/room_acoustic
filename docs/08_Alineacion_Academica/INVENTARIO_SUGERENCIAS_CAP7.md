@@ -275,7 +275,7 @@ Autorizada por el usuario tras la auditoría académica. Todo se aplicó en Goog
   - «Fijar filas de encabezado» es una propiedad de tabla y no queda registrada como sugerencia; aplicarla sería un cambio directo.
   - La paginación cambiará al aceptar las sugerencias, porque desaparece el texto tachado.
   - Por eso «(Continuación)» y la repetición de encabezados de las Tablas 2, 4 y 5 se aplicarán sobre el documento ya aceptado.
-- **Figura 3:** se preparó una versión sin la marca de agua (`figuras/F-C7-03_kanban_limpia.png`). Los píxeles modificados están solo en la franja (1015,376)–(1294,422); el resto de la imagen es idéntico. El original se conserva en `figuras/F-C7-03_kanban_original.png`, extraído de `Academico/proyectoGradoSoftware.docx`. **Falta la aprobación del usuario antes de sustituirla.**
+- **Figura 3:** se preparó una versión sin la marca de agua (`figuras/F-C7-03_kanban_limpia.png`). Los píxeles modificados están solo en la franja (1015,376)–(1294,422); el resto de la imagen es idéntico. El original se conserva en `figuras/F-C7-03_kanban_original.png`, extraído de `Academico/proyectoGradoSoftware.docx`. Aprobada y sustituida el 2026-12-20 (ver §10.6).
 - **Conteo de tarjetas:** el usuario indicó 30 tarjetas. El repositorio tiene 30 incidencias creadas el 13-may-2025, pero los contadores de la captura suman 27 (3 + 3 + 5 + 16). Por eso el texto no da una cifra.
 
 ### 10.3 Limpieza de errores propios
@@ -301,3 +301,14 @@ Autorizada por el usuario tras la auditoría académica. Todo se aplicó en Goog
 - **T6 (POR VALIDAR):** `Datos/salones.py` contiene diccionarios de ejemplo con valores anómalos (`coeficiente_medio` 10,0; `distancia` 12,0; dimensiones 12 × 121 × 22 m; `inteligibilidad: None`). Los valores de `coeficiente_medio` en los registros son 0,20 (1), 0,22 (4), 0,24 (6) y 0,25 (15). El capítulo 8 (Tabla 21) habla de un valor fijo «0,24»; no debe generalizarse.
 - **Figura 1:** el diagrama no marca con asterisco el OE3 ni el OE4; habría que alinearlo con las Tablas 3 y 4 si se desea.
 - **Bransford:** página de la edición en español (Labor) sin verificar; la primera cita, en el capítulo 6, no tiene ciudad ni editorial.
+
+### 10.6 Sustitución de la Figura 3 (2026-12-20, autorizada por el usuario)
+
+- Hecha en modo «Sugerencias» con una sola sugerencia, `suggest.hwob189i52uu` («Eliminar imagen» / «Añadir imagen»). La imagen anterior (`i.0`) queda marcada para eliminar y la nueva (`kix.2c5gb0a3go8o`) para insertar, en el mismo párrafo.
+- No se usó «Reemplazar imagen», porque la imagen original es texto base y esa acción no garantiza que el cambio quede como sugerencia.
+- Tamaño: el original medía 498,6 × 174,55 pt (17,59 × 6,16 cm); la nueva mide 498,6 × 175 pt. La diferencia de 0,45 pt de alto se debe al redondeo de la proporción de los píxeles (1294 × 453 en ambas). Sin recorte. La alineación del párrafo no cambió (izquierda, como el original).
+- Contenido: la comparación píxel a píxel con el original muestra cambios solo dentro de la franja (1015,376)–(1294,422), donde estaba la marca «Activar Windows / Ve a Configuración para activar Windows». Las columnas, contadores y tarjetas son idénticos.
+- El título «Figura 3. Tablero Kanban del desarrollo del software» y la fuente no cambiaron. El texto aceptado del documento es idéntico antes y después de la sustitución.
+- Sugerencias: 155 → 156, sin eliminar ninguna anterior. Los capítulos protegidos y la bibliografía no cambiaron respecto de §10.4.
+- En el repositorio se conservan el original y la versión limpia.
+- No se hicieron ajustes de paginación (Tablas 2, 4 y 5) ni cambios en el capítulo 8.

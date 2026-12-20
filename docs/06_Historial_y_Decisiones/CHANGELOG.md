@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-20 — Figura 3 sin marca de agua sustituida como sugerencia
+
+- En Google Docs, la imagen original queda marcada para eliminar y la versión limpia (`figuras/F-C7-03_kanban_limpia.png`) se inserta con el mismo ancho (17,59 cm), en una sola sugerencia (`suggest.hwob189i52uu`). Sugerencias: 156. Detalle en `INVENTARIO_SUGERENCIAS_CAP7.md` §10.6.
+
 ## 2026-12-19 (3) — Ronda final de correcciones del capítulo 7 (sin cambios de código)
 
 - Correcciones de la auditoría aplicadas en Google Docs como sugerencias: tablero Kanban según la evidencia, D-022 sin implementar en 7.4.1, origen de ᾱ por módulo, TR de Sabine en 2000 Hz para el %ALCons, PR #32 abierto, OE3 y OE4 parciales con asterisco, MVC+S, formato de Op. cit., páginas (Oberkampf p. 14, Hunt p. 27), Frascati p. 53-54 con entrada nueva en la bibliografía, títulos de tercer nivel en mayúscula inicial y repeticiones eliminadas.

@@ -18,8 +18,8 @@
   (ec. 7) de la Tabla 2 con nota sobre D-022 (por implementar), Figura 5 a
   15 cm y Figuras 1 y 2 en versión vertical (`F-C7-01v_*`, `F-C7-02v_*`).
   Ronda final del 19-dic (§10): correcciones de la auditoría aplicadas como
-  sugerencias (155 en total). Pendientes: aprobar la Figura 3 sin marca de
-  agua, el orden de aceptación de `dg54o78q8pec`, ajustar las tablas
+  sugerencias; el 20-dic se sustituyó la Figura 3 sin marca de agua (156
+  sugerencias en total). Pendientes: el orden de aceptación de `dg54o78q8pec`, ajustar las tablas
   partidas después de aceptar e incidencias T2, T3, T4 y T6 del capítulo 8.
   Detalle en `INVENTARIO_SUGERENCIAS_CAP7.md`, apartados 8, 9, 9.2 y 10.
 - La numeración 7.1–7.4.3.5 y las Tablas 1–5 no cambian: el capítulo 8 las
