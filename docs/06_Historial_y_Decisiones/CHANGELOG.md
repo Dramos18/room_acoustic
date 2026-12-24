@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-24 — Auditoría de sugerencias y traspaso del documento (sin cambios de código)
+
+- Nueva carpeta `docs/08_Alineacion_Academica/auditoria/` con el informe y el Excel de la auditoría de sugerencias, actualizados con los cambios del 22 y 23 de diciembre: reestructuración del capítulo 8 y formato NTC 1486:2022 de leyendas, fuentes y espaciado, todo en modo sugerencia.
+- `HANDOFF_DANIEL.md` resume reglas, estado y pendientes para retomar el trabajo desde otra cuenta.
+
 ## 2026-12-20 — Figura 3 sin marca de agua sustituida como sugerencia
 
 - En Google Docs, la imagen original queda marcada para eliminar y la versión limpia (`figuras/F-C7-03_kanban_limpia.png`) se inserta con el mismo ancho (17,59 cm), en una sola sugerencia (`suggest.hwob189i52uu`). Sugerencias: 156. Detalle en `INVENTARIO_SUGERENCIAS_CAP7.md` §10.6.
