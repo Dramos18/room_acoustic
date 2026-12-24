@@ -1,5 +1,23 @@
 # Changelog
 
+## 2026-12-24 (2) — Capítulo 8: correcciones, hoja de referencia y prueba de usabilidad (sin cambios de código)
+
+- Google Doc (sesión de Daniel): espacio en «de la NTC», sin cursiva; «Elección
+  del usuario»; Tabla 21 con ᾱ fijo entre 0,20 y 0,25 por tipo; Anexo A remite a
+  8.2.2.4; aula 501 del tipo 18 en la Tabla 23 y en el Anexo B; Python 3.13 en
+  bibliografía y nota 9; nota 8 (Wikipedia) reemplazada por Bistafa y Bradley y
+  nota 69 a Op. cit.; «nrono.» corregido y URL en la entrada de Bistafa; cita del
+  repositorio unificada (nota 112); entradas de LinkedIn y Wikipedia retiradas de
+  la bibliografía. Las erratas se editaron directamente (el documento estaba en
+  modo edición); las notas y la bibliografía quedaron como sugerencias.
+- Nueva `docs/05_Calidad_y_Validacion/verificacion/Hoja_referencia_23_tipos.xlsx`
+  (y su generador): cálculo independiente con el modelo corregido; coincide con
+  Python (≤ 0,005) y con el software actual en los 17 tipos sin error de
+  materiales.
+- Nueva `docs/05_Calidad_y_Validacion/usabilidad/`: protocolo de la prueba (5
+  participantes, 3 tareas, SUS) y registro en Excel con el cálculo del SUS.
+- `HANDOFF.md`: cambios de código pendientes para cerrar el capítulo 8 (8 puntos).
+
 ## 2026-12-24 — Auditoría de sugerencias y traspaso del documento (sin cambios de código)
 
 - Nueva carpeta `docs/08_Alineacion_Academica/auditoria/` con el informe y el Excel de la auditoría de sugerencias, actualizados con los cambios del 22 y 23 de diciembre: reestructuración del capítulo 8 y formato NTC 1486:2022 de leyendas, fuentes y espaciado, todo en modo sugerencia.

@@ -6,6 +6,77 @@
 > `docs/08_Alineacion_Academica/BITACORA_SESION_ACADEMICA.md`. Esa sesión
 > no modifica código; sus propuestas se deciden desde Claude Code.
 
+## CAMBIOS DE CÓDIGO PENDIENTES PARA CERRAR EL CAPÍTULO 8 — marcados 2026-12-24 (sesión de Daniel)
+
+Nada de esto está implementado todavía. Orden recomendado para la próxima
+sesión de Claude Code (Daniel lo autoriza). Hacer commits pequeños, uno por
+punto, y correr `python -m unittest discover -s tests -v` después de cada uno.
+
+1. **Nombres de materiales (tipos 8, 9, 14, 15 y 16).** En `Datos/salones.py`
+   el techo dice `Hormigón Normal`; en `Datos/coefs_absorcion.xlsx` es
+   `Hormigón normal`. Corregir el nombre en los datos. Resultado esperado en
+   2000 Hz (Sabine): tipo 8 1,49→1,42 s; 9 1,78→1,67 s; 14 1,08→1,04 s;
+   15 1,42→1,35 s; 16 1,58→1,50 s.
+2. **Material del tipo 17.** `Escritorios de madera y metal` no existe en la
+   tabla de coeficientes. **Decisión del equipo:** adoptar un material con
+   datos publicados (y citarlo) o agregar la fila con su fuente. Sin esto, el
+   tipo 17 queda sin resultado (la hoja de referencia lo deja en blanco).
+3. **Aviso de material inexistente.** Hoy `calcular_absorcion()` ignora en
+   silencio un material que no está en la tabla (absorción 0). Validar y
+   avisar al usuario (junto al campo, sin ventana emergente, RNF-02), y
+   agregar la prueba de datos «todo material de `salones.py` existe en la
+   tabla» (PLAN_DE_PRUEBAS §3).
+4. **Tipo 18, clave `aula`.** `salonTipo18` usa `'aula': '501'` en lugar de
+   `'aulas'`; por eso el reporte PDF (`Datos/utils/reportePDF.py:192`) y la
+   base de datos no muestran sus aulas. Cambiar la clave a `aulas` (revisar
+   referencias antes; regla de trazabilidad del CLAUDE.md).
+5. **D-022 (distancia crítica y ᾱ).** En `Modelo/calculoRT2.py::generar_reporte`
+   y `Modelo/alcons2.py`: Dc = 0,14·√(Q·R) (ecuación 7) con
+   R = S·ᾱ/(1−ᾱ) y ᾱ = A(2000)/S calculado con los materiales del salón; dejar
+   de usar `calcular_dc()` (0,21·√(V/T), que ya es la distancia límite) y el
+   `coeficiente_medio` fijo de `salones.py` para R. **Decisión de interfaz:**
+   el campo «coeficiente medio» del formulario de TR
+   (`Vista/ventTiempoReverberacion.py:409`) queda redundante en M1 (quitarlo o
+   mostrarlo como dato calculado); en M2 se mantiene porque ese módulo no
+   tiene materiales. Con r = 1,5 m ningún %ALCons cambia de tramo (umbral
+   3,16·Dc entre 2,08 y 3,77 m).
+6. **Pruebas unitarias** según `docs/05_Calidad_y_Validacion/PLAN_DE_PRUEBAS.md`
+   y **prueba contra la hoja de referencia**: leer los valores de
+   `docs/05_Calidad_y_Validacion/verificacion/Hoja_referencia_23_tipos.xlsx`
+   (hoja `Resultados`, `load_workbook(data_only=True)`) y comparar con el
+   software, tipo por tipo, con tolerancia 0,01 s en TR y 0,1 en %ALCons.
+7. **Script de resultados** `herramientas/exportar_resultados.py` (nuevo):
+   evaluar los 23 tipos con el software y escribir (a) CSV de la Tabla 23
+   (V, Tr MID Sabine y Eyring, NTC 4595:2025, BB93, %ALCons, nivel),
+   (b) CSV del Anexo C (TR por banda), (c) PNG de la Figura 14 (barras del
+   Tr MID de Sabine y Eyring por tipo con líneas de 0,6 s y 0,8 s, 300 ppp,
+   Arial) y (d) llenar la hoja `Comparacion` de la hoja de referencia.
+8. **Integrar ramas.** `docs/cap7-metodologia` ya contiene
+   `feat/criterios-tr-ntc4595` (PR #32). Cuando los puntos 1–7 pasen las
+   pruebas, abrir un PR de `docs/cap7-metodologia` a `master` (Python 3.13 y
+   `requirements.txt` quedan en `master` con eso).
+
+### Hoja de referencia (nueva, 2026-12-24)
+
+- `docs/05_Calidad_y_Validacion/verificacion/Hoja_referencia_23_tipos.xlsx`:
+  cálculo independiente (fórmulas de Excel, 5060 fórmulas, sin errores) del
+  TR por banda, Tr MID, criterios, ᾱ, R, Dc y %ALCons de los 23 tipos, con el
+  modelo corregido. Se reconstruye con `construir_hoja_referencia.py`.
+- Contraste ya hecho: coincide con un cálculo independiente en Python
+  (diferencia máxima 0,005, redondeo) y, en los 17 tipos sin el error de
+  materiales, con el software actual (TR por banda, diferencia máxima
+  0,005 s).
+- Resultado esperado tras las correcciones (POR CONFIRMAR con el software):
+  ningún tipo queda dentro de la NTC 4595:2025 (0,6 s); solo los tipos 5 y
+  12 quedan dentro de la BB93 (0,8 s); %ALCons a 1,5 m entre 1,05 % y
+  3,34 % (Excelente o Buena) en los 22 tipos calculables; tipo 17 pendiente.
+
+### Prueba de usabilidad
+
+- Protocolo y formatos en `docs/05_Calidad_y_Validacion/usabilidad/`
+  (ver CHANGELOG 2026-12-24). La aplica el equipo con 5 personas después
+  de los puntos 1–5.
+
 ## Revisión del capítulo 7 desde la sesión de Emanuel — 2026-12-18
 
 - Diagnóstico y texto propuesto en
