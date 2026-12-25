@@ -104,6 +104,22 @@ punto, y correr `python -m unittest discover -s tests -v` después de cada uno.
   regenerar la hoja de referencia. Las pruebas de datos deben verificar que
   todo material usado tenga fuente y unidad.
 
+### Estudio fotográfico (nuevo, 2026-12-24) — CORRECCIONES DE DATOS MARCADAS
+
+Ver `docs/05_Calidad_y_Validacion/verificacion/ESTUDIO_FOTOGRAFICO_2020.md`.
+Para Claude Code, cuando Daniel lo apruebe (no antes):
+1. Sillas: agregar a `coefs_absorcion.xlsx` «Pupitre de concha plástica»
+   (m² por silla: 0,04 0,02 0,02 0,03 0,04 0,02; fuente SP 2017, informe
+   6P10120, ensayo ISO 354) y usarlo en los 23 tipos en lugar de «Butaca
+   bien tapizada» (incluye el tipo 17; reemplaza la decisión del punto 2).
+2. Ventanas: quitar la ventana frontal de 6,2475 m² en los tipos 2, 4–8,
+   10–13 y 15–23; quitar también la trasera del tipo 15; cambiar a
+   «Ventana abierta» la ventana frontal de los tipos 1, 3, 9 y 14.
+3. Piso: decidir si se renombra a baldosa cerámica (con fuente) o se deja
+   «Hormigón rasado o monolítico» declarando la equivalencia.
+4. Regenerar la hoja de referencia y repetir el escenario; resultado
+   esperado: Tr MID 1,96–3,07 s, %ALCons 4,09–17,06 %, ningún tipo cumple.
+
 ### Prueba de usabilidad
 
 - Protocolo y formatos en `docs/05_Calidad_y_Validacion/usabilidad/`

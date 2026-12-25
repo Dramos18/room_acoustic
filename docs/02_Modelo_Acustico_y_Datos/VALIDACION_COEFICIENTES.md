@@ -97,6 +97,13 @@ a las sillas, no en las paredes, el piso o el techo.
    (regla del CLAUDE.md) y añadir dos columnas: «Fuente» (cita corta) y
    «Unidad» (α por m² o m² por objeto). Ver HANDOFF.
 
+## 4 bis. Silla real identificada (2026-12-24)
+
+Las fotos del Anexo 5 del estudio de 2020 muestran pupitres de concha
+plástica con estructura metálica y paleta en todos los pisos. Se adopta para
+el escenario según fotos el ensayo ISO 354 de silla rígida sin cojín (F3).
+Ver `docs/05_Calidad_y_Validacion/verificacion/ESTUDIO_FOTOGRAFICO_2020.md`.
+
 ## 5. Fuentes por conseguir para cerrar
 
 - Ficha técnica o ensayo ISO 354 del fabricante de las sillas del Bloque H,

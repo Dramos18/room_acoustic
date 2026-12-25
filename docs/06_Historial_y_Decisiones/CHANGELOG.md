@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-24 (6) — Estudio fotográfico del Bloque H (sin cambios de código)
+
+- Nuevo `ESTUDIO_FOTOGRAFICO_2020.md`, `escenario_fotos_2020.py` y su CSV:
+  sillas reales (pupitres de plástico), errores de ventanas en `salones.py`,
+  piso de baldosa, puertas con rejilla; escenario de los 23 tipos.
+
 ## 2026-12-24 (5) — Validación de coeficientes contra fuentes (sin cambios de código)
 
 - Nuevo `docs/02_Modelo_Acustico_y_Datos/VALIDACION_COEFICIENTES.md`: 10
