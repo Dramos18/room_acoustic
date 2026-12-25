@@ -523,3 +523,95 @@ ISO 3382-2 lo confirmaría; se declara como limitación.
   https://www.ptb.de/cms/fileadmin/internet/fachabteilungen/abteilung_1/1.6_schall/1.63/abstab_wf.zip;
   el sitio está bloqueado desde el entorno de trabajo. Pendiente que el
   equipo la descargue y la adjunte para contrastarla.
+
+## 9. Contraste con la base del PTB y evaluación final por norma — 2026-12-24
+
+### 9.1 ¿Tiene lógica la base del PTB?
+
+Sí, como fuente de contraste. Es una compilación del instituto nacional de
+metrología de Alemania (archivo `abstab_wf.xls`, 2574 registros en la hoja
+selection_table) y cada registro declara su referencia primaria (Harris,
+Beranek, Kuttruff, Bobran, Fasold, Lawrence, normas DIN, ensayos de
+laboratorio). No se toma como verdad por sí sola, pero permite:
+1. **Rastrear la fuente primaria** de valores que teníamos como «fuente
+   única»: las alfombras de lana (C. M. Harris), las cortinas de 338 y
+   475 g/m² (C. M. Harris), la placa de yeso (C. M. Harris), el concreto
+   (Bobran), la puerta de madera (Bobran), las sillas y el público
+   (J. Meyer, RAMSETE, Meyer–Kunstmann–Kuttruff). Coinciden exactamente,
+   así que esos valores quedan **verificados**.
+2. **Confirmar la corrección** de la alfombra de goma (Karlen: 0,10 en
+   2000 Hz).
+3. **Corregir** valores que se apartaban de las fuentes primarias:
+   - Yeso sobre metal desplegado: Harris y Beranek dan 0,14 a 125 Hz
+     (absorción de membrana); la tabla actual daba 0,04.
+   - Vidrio: cinco fuentes primarias de vidrio sencillo (Harris, Meyer,
+     Lawrence, Fasold y DataKustik 4 mm) dan más absorción en graves que el
+     valor elegido antes (0,10 a 125 Hz, cuyo origen en el PTB es la base
+     RAMSETE). Se adopta la mediana de 6 fuentes: 0,275 0,125 0,090 0,055
+     0,035 0,025. **Esto reemplaza la elección anterior del vidrio**; el
+     efecto en el Tr MID es pequeño (−0,05 a −0,45 s según el tipo).
+   - Ladrillo sin pintar, revoque rugoso, parquet sobre asfalto,
+     cielorraso de 13 mm, lanas de vidrio de 48 kg/m³ y espumas tipo B:
+     mediana actualizada con los registros del PTB.
+4. **Agregar** «Puerta metálica» (RAMSETE, fuente única).
+
+La base v3 queda con 53 materiales y 1199 fórmulas sin errores.
+
+### 9.2 Homologación de la NTC 4595 a aulas universitarias (criterio adoptado)
+
+La NTC 4595 trata de instalaciones escolares; no menciona universidades.
+Por analogía de uso (aulas para enseñanza oral con el mismo tipo de
+actividad), el trabajo la aplica a las aulas del Bloque H. La BB93 también
+es una norma escolar (secundaria). Esta homologación debe declararse en la
+tesis como criterio del equipo.
+
+### 9.3 Qué es lo correcto elegir
+
+1. **Modelo oficial:** el de coeficientes tabulados con fuentes citadas
+   (base v3). Es el método publicado y trazable. El escenario con el
+   coeficiente medido por Hodgson (1994) se reporta solo como análisis de
+   sensibilidad, no como resultado oficial, porque usarlo sería ajustar los
+   datos sin medir las aulas.
+2. **Condición de cada norma:** la NTC 4595 con media ocupación (50 % de los
+   puestos con «Persona sentada (estudiante) con su silla»); la BB93 con el
+   aula amueblada y vacía. Cada una con su propio límite: NTC 0,6 s (todos
+   los tipos tienen menos de 283 m³); BB93 0,8 s.
+3. **Criterio de cumplimiento:** el mismo que ya usa el software: deben
+   cumplir el Tr MID de Sabine y el de Eyring.
+
+### 9.4 Resultados oficiales propuestos (23 tipos)
+
+| Tipo | V (m³) | Tr MID vacía, Sabine / Eyring (s) | BB93 (≤ 0,8 s) | Tr MID media ocupación, Sabine / Eyring (s) | NTC 4595 (≤ 0,6 s) | %ALCons vacía | %ALCons media ocupación |
+|---|---|---|---|---|---|---|---|
+| 1 | 214,14 | 2,13 / 2,05 | No cumple | 1,18 / 1,10 | No cumple | 4,49 (Buena) | 1,19 (Excelente) |
+| 2 | 141,80 | 2,88 / 2,81 | No cumple | 1,33 / 1,27 | No cumple | 12,03 (Pobre) | 2,17 (Buena) |
+| 3 | 205,30 | 2,59 / 2,51 | No cumple | 1,25 / 1,18 | No cumple | 6,79 (Regular) | 1,35 (Excelente) |
+| 4 | 201,05 | 2,79 / 2,73 | No cumple | 1,28 / 1,22 | No cumple | 8,69 (Regular) | 1,48 (Buena) |
+| 5 | 90,44 | 2,26 / 2,20 | No cumple | 0,93 / 0,87 | No cumple | 12,24 (Pobre) | 1,66 (Buena) |
+| 6 | 92,34 | 2,34 / 2,29 | No cumple | 1,08 / 1,02 | No cumple | 13,39 (Pobre) | 2,29 (Buena) |
+| 7 | 120,10 | 2,61 / 2,55 | No cumple | 1,30 / 1,24 | No cumple | 13,00 (Pobre) | 2,62 (Buena) |
+| 8 | 163,58 | 3,97 / 3,90 | No cumple | 1,88 / 1,81 | No cumple | 18,03 (Pobre) | 3,60 (Buena) |
+| 9 | 205,30 | 3,15 / 3,08 | No cumple | 1,85 / 1,77 | No cumple | 9,53 (Regular) | 2,93 (Buena) |
+| 10 | 219,09 | 3,24 / 3,18 | No cumple | 1,92 / 1,85 | No cumple | 10,85 (Regular) | 3,24 (Buena) |
+| 11 | 171,31 | 2,74 / 2,68 | No cumple | 1,30 / 1,24 | No cumple | 9,92 (Regular) | 1,80 (Buena) |
+| 12 | 89,09 | 2,12 / 2,07 | No cumple | 0,80 / 0,75 | No cumple | 10,94 (Regular) | 1,25 (Excelente) |
+| 13 | 127,27 | 2,65 / 2,58 | No cumple | 1,09 / 1,02 | No cumple | 11,55 (Pobre) | 1,60 (Buena) |
+| 14 | 154,37 | 2,74 / 2,68 | No cumple | 1,23 / 1,16 | No cumple | 10,00 (Regular) | 1,70 (Buena) |
+| 15 | 128,11 | 3,86 / 3,80 | No cumple | 1,79 / 1,73 | No cumple | 19,59 (Pobre) | 4,00 (Buena) |
+| 16 | 151,11 | 3,80 / 3,73 | No cumple | 1,93 / 1,87 | No cumple | 19,13 (Pobre) | 4,32 (Buena) |
+| 17 | 180,62 | 3,05 / 2,98 | No cumple | 1,84 / 1,78 | No cumple | 11,61 (Pobre) | 3,63 (Buena) |
+| 18 | 100,14 | 2,61 / 2,55 | No cumple | 1,30 / 1,24 | No cumple | 14,88 (Pobre) | 3,08 (Buena) |
+| 19 | 117,23 | 2,61 / 2,55 | No cumple | 1,29 / 1,23 | No cumple | 12,91 (Pobre) | 2,58 (Buena) |
+| 20 | 152,83 | 2,73 / 2,67 | No cumple | 1,34 / 1,28 | No cumple | 11,53 (Pobre) | 2,22 (Buena) |
+| 21 | 126,11 | 2,66 / 2,60 | No cumple | 1,35 / 1,29 | No cumple | 12,86 (Pobre) | 2,68 (Buena) |
+| 22 | 127,01 | 2,66 / 2,60 | No cumple | 1,35 / 1,29 | No cumple | 13,12 (Pobre) | 2,72 (Buena) |
+| 23 | 91,44 | 2,53 / 2,47 | No cumple | 1,44 / 1,39 | No cumple | 16,53 (Pobre) | 4,46 (Buena) |
+
+Resumen:
+- Aula vacía (BB93): Tr MID 2,12–3,97 s; ningún tipo cumple 0,8 s.
+- Media ocupación (NTC 4595): Tr MID 0,80–1,93 s (promedio 1,39 s); ningún
+  tipo cumple 0,6 s; el más cercano es el tipo 12 (0,80 / 0,75 s).
+- %ALCons a 1,5 m: vacía 4,49–19,59 % (1 Buena, 7 Regular, 15 Pobre);
+  media ocupación 1,19–4,46 % (3 Excelente, 20 Buena).
+- Sensibilidad (coeficiente medido de Hodgson, 0,09): vacía 1,23–1,65 s,
+  media ocupación 0,62–1,18 s; el veredicto no cambia.

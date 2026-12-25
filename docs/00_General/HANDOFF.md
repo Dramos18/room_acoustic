@@ -107,9 +107,11 @@ punto, y correr `python -m unittest discover -s tests -v` después de cada uno.
 ### PENDIENTE DE SOFTWARE: materiales con fuente (marcado 2026-12-24, NO implementado)
 
 Fuente de verdad: `docs/02_Modelo_Acustico_y_Datos/Base_materiales_propuesta.xlsx`
-(v3, 52 materiales, hoja Propuesta) y `VALIDACION_COEFICIENTES.md`, sección 8
-(fuentes, acciones por material, criterio de ocupación y resultados). Decisiones del 2026-12-24: ventanas abiertas según el Anexo 3,
-sin rejilla en puertas, mesa del docente sin cambio, vidrio V08. Reemplaza lo marcado
+(v3, 53 materiales, contrastada con la base del PTB, hoja Propuesta) y
+`VALIDACION_COEFICIENTES.md`, secciones 8 y 9 (fuentes, acciones por
+material, criterio por norma y resultados oficiales propuestos). Decisiones del 2026-12-24: ventanas abiertas según el Anexo 3,
+sin rejilla en puertas, mesa del docente sin cambio. El vidrio pasó a la
+mediana de 6 fuentes tras el contraste con el PTB (sección 9.1). Reemplaza lo marcado
 antes en «Validación de coeficientes» y «Estudio fotográfico».
 Para Claude Code, cuando Daniel lo apruebe:
 1. `Datos/coefs_absorcion.xlsx`: agregar columnas «Fuente» y «Unidad»
@@ -135,12 +137,13 @@ Para Claude Code, cuando Daniel lo apruebe:
 6. α ya viene limitado a 1,00 en la hoja Propuesta (decisión 2026-12-24);
    el cálculo debe respetarlo también si el usuario escribe un valor > 1.
    Nombres sin marca (placa de yeso, espumas tipo A/B, lanas de vidrio).
-7. **DECISIÓN DEL EQUIPO (no implementar sin aprobación):** evaluar la NTC
-   4595 con media ocupación (numeral 8.4.8) y la BB93 con el aula vacía.
+7. **RECOMENDADO, pendiente de aprobación de Daniel:** evaluar la NTC
+   4595 con media ocupación (numeral 8.4.8) y la BB93 con el aula vacía
+   (resultados en `VALIDACION_COEFICIENTES.md` 9.4).
    Requiere en la interfaz un dato de ocupación (por defecto 50 % de los
    puestos) y el material «Persona sentada (estudiante) con su silla».
-8. Pendiente manual del equipo: descargar `abstab_wf.zip` (base del PTB) y
-   adjuntarlo para contrastar.
+8. Base del PTB: contrastada (sección 9.1). No se guarda el .xls en el repo
+   (licencia no declarada); se citan los números de registro.
 
 ### Prueba de usabilidad
 

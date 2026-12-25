@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-24 (11) — Contraste con la base del PTB y resultados por norma (sin cambios de código)
+
+- Base v3 contrastada con el PTB: 53 materiales, 13 fuentes, 1199 fórmulas;
+  vidrio, yeso sobre metal desplegado, ladrillo sin pintar, revoque rugoso,
+  parquet sobre asfalto y otros actualizados; puerta metálica agregada.
+- `VALIDACION_COEFICIENTES.md` sección 9: validez del PTB, homologación de
+  la NTC a universidades, criterio por norma y resultados oficiales
+  propuestos de los 23 tipos.
+
 ## 2026-12-24 (10) — Límite α ≤ 1 y nombres sin marca en la base v3 (sin cambios de código)
 
 - Hoja Propuesta: MIN(1; …); placa de yeso, espumas (tipo A/B) y lanas de

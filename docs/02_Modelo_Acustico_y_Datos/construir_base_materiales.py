@@ -25,6 +25,7 @@ FUENTES = [
  ('FGC', 'FIBERGLASS COLOMBIA S.A. Ficha EDC-019, Serie 700, lana de vidrio 48 kg/m³, coeficientes de absorción (ASTM C423), rev. 2005.', 'Ficha técnica de fabricante colombiano', 'https://www.scribd.com/document/469389475/EDC-SERIE-700'),
  ('FADU', 'Tabla actual del software (Datos/coefs_absorcion.xlsx), derivada de la compilación «Tablas de Absorción» del curso de Acondicionamiento Acústico, FADU, Universidad de la República (Uruguay). Sin fuente primaria declarada.', 'Compilación académica secundaria', ''),
  ('MAN', 'Definición: una abertura absorbe toda la energía incidente, α = 1 (1 sabin por m²). Carrión 1998, apartado 2.2.3; Everest, The Master Handbook of Acoustics.', 'Definición física', 'https://www.globalspec.com/reference/68978/203279/evaluation-of-sound-absorption'),
+ ('PTB', 'PHYSIKALISCH-TECHNISCHE BUNDESANSTALT (PTB, instituto nacional de metrología de Alemania). The Room Acoustics Absorption Coefficient Database, archivo abstab_wf.xls (más de 2500 registros, cada uno con su referencia primaria). En «Nombre en la fuente» se indica el número de registro y la referencia primaria declarada.', 'Base de datos de instituto de metrología (compila fuentes primarias)', 'https://www.ptb.de/cms/ptb/fachabteilungen/abt1/fb-16/ag-163/absorption-coefficient-database.html'),
  ('NTC', 'ICONTEC. NTC 4595:2025 Planeamiento y diseño para instalaciones y ambientes escolares, numeral 8.4.8 y Tabla 21 (TR a 500, 1000 y 2000 Hz con media ocupación). No incluye tabla de coeficientes.', 'Norma colombiana', 'https://www.mineducacion.gov.co/1780/articles-355996_recurso_14.pdf'),
 ]
 S, N = 'Sí', 'No'
@@ -171,6 +172,73 @@ MAT = [
  ('Persona sentada (estudiante) con su silla', '(nuevo)', 'Ocupantes (por unidad)', 'Estudiante adulto sentado en silla dura; reemplaza al pupitre vacío cuando el puesto está ocupado', 'm² por unidad', 'Agregar (para el cálculo con ocupación de la NTC 4595)', [
    ('V08','Audience on wooden chairs, 1 per m² (α × 1 m²)',[0.16,0.24,0.56,0.69,0.81,0.78],S,'Promedio 500–2000 Hz: 0,69 m²; ASA da 0,55 m² y Hodgson ~0,74 m² (comprobación)')]),
 ]
+
+# ---------- Contraste con la base del PTB (2026-12-24) ----------
+P = lambda no, ref, desc: f'PTB n.º {no} — {desc} [{ref}]'
+PTB_ADD = {
+ 'Revoque liso pintado': [('PTB', P(328,'J. Meyer, Kirchenakustik','Putz auf Mauerwerk, glatte Oberfläche'), [0.02,0.02,0.03,0.04,0.05,0.05], S, ''),
+                          ('PTB', P(346,'Kristensen / SBI','Painted plaster surface'), [0.02,0.02,0.02,0.02,0.02,0.02], N, 'Mismo dato que DK; no se cuenta dos veces'),
+                          ('PTB', P(48,'Karlen','Brickwall with a smooth troweled finish'), [0.02,0.02,0.03,0.04,0.05,0.05], S, '')],
+ 'Revoque rugoso pintado': [('PTB', P(49,'Karlen','Brickwall, stuccoed with a rough finish'), [0.03,0.03,0.03,0.04,0.05,0.07], N, 'Mismo dato que V08')],
+ 'Revoque rugoso': [('PTB', P(329,'J. Meyer, Kirchenakustik','Putz auf Mauerwerk, poröse Oberfläche'), [0.05,0.05,0.07,0.09,0.10,0.12], S, ''),
+                    ('PTB', P(49,'Karlen','Brickwall, stuccoed with a rough finish'), [0.03,0.03,0.03,0.04,0.05,0.07], S, '')],
+ 'Yeso sobre metal desplegado': [('PTB', P(320,'Beranek','Walls, 30 mm plaster on metal lath'), [0.14,0.10,0.06,0.05,0.04,0.03], S, ''),
+                                 ('PTB', P(281,'Harris, Handbook of Acoustical Measurements','Plaster, gypsum or lime, rough finish on lath'), [0.14,0.10,0.06,0.05,0.04,0.03], S, ''),
+                                 ('PTB', P(350,'Davis, Sound System Engineering','Plaster, gypsum or lime, rough finish on lath'), [0.02,0.03,0.04,0.05,0.04,0.03], S, 'Discrepa de Harris en graves')],
+ 'Ladrillo visto pintado': [('PTB', P(6,'Harris','Brick, unglazed, painted'), [0.01,0.01,0.02,0.02,0.02,0.03], S, '')],
+ 'Ladrillo visto sin pintar': [('PTB', P(5,'Harris','Brick, unglazed'), [0.03,0.03,0.03,0.04,0.05,0.07], S, ''),
+                               ('PTB', P(34,'Bobran, Handbuch der Bauphysik','Smooth brickwork with flush pointing'), [0.02,0.03,0.03,0.04,0.05,0.07], S, '')],
+ 'Hormigón pintado': [('PTB', P(31,'Bobran','Smooth concrete, painted or glazed'), [0.01,0.01,0.01,0.02,0.02,0.02], N, 'Fuente primaria del dato DK')],
+ 'Hormigón sin pintar': [('PTB', P(30,'Bobran','Smooth unpainted concrete'), [0.01,0.01,0.02,0.02,0.02,0.05], N, 'Fuente primaria del dato V08/DK')],
+ 'Hormigón normal': [('PTB', P(30,'Bobran','Smooth unpainted concrete'), [0.01,0.01,0.02,0.02,0.02,0.05], N, 'Fuente primaria del dato V08/DK')],
+ 'Hormigón rústico': [('PTB', P(29,'Bobran','Rough concrete'), [0.02,0.03,0.03,0.03,0.04,0.07], N, 'Fuente primaria del dato V08/DK')],
+ 'Hormigón rasado o monolítico': [('PTB', P(54,'Beranek','Floors, concrete floor'), [0.01,0.01,0.02,0.02,0.02,0.02], N, 'Referencia; Carrión da un valor algo mayor')],
+ 'Cielorraso de placas de yeso 13 mm + espacio aire': [('PTB', P(341,'Fasold y Winkler','Plasterboard on frame, 13 mm boards, 100 mm empty cavity'), [0.08,0.11,0.05,0.03,0.02,0.03], S, '')],
+ 'Placa de yeso 12 mm sobre perfiles, cámara 10 cm': [('PTB', P(275,'C. M. Harris, Noise Control in Buildings','Gypsum board 12,7 mm nailed to studs'), [0.29,0.10,0.05,0.04,0.07,0.09], N, 'Fuente primaria del dato DK/FADU')],
+ 'Cielo raso de placas de fibra mineral': [('PTB', P(2523,'C. M. Harris','Fissured ceiling tile'), [0.49,0.53,0.53,0.75,0.92,0.99], N, 'Fuente primaria del dato V08')],
+ 'Baldosa cerámica': [('PTB', P(14,'J. Meyer','Glatter Steinfußboden, Fliesen'), [0.01,0.01,0.02,0.02,0.03,0.03], S, ''),
+                      ('PTB', P(65,'Karlen','Floors, tiles on concrete'), [0.02,0.02,0.02,0.02,0.03,0.03], S, '')],
+ 'Mármol o azulejo': [('PTB', P(10,'Harris','Marble or glazed tile'), [0.01,0.01,0.01,0.01,0.02,0.02], S, '')],
+ 'Parquet': [('PTB', P(414,'Beranek','Floors, wood parquet on concrete'), [0.04,0.04,0.07,0.06,0.06,0.07], S, '')],
+ 'Parquet sobre asfalto': [('PTB', P(353,'Harris','Floors, wood parquet in asphalt on concrete'), [0.04,0.04,0.07,0.06,0.06,0.07], S, ''),
+                           ('PTB', P(394,'Ingerslev','Parquet fixed in asphalt, on concrete'), [0.04,0.04,0.07,0.06,0.06,0.07], S, '')],
+ 'Alfombra de goma 0,5 cm': [('PTB', P(167,'Karlen','Floors, 5 mm rubber carpet on concrete'), [0.04,0.04,0.08,0.12,0.10,0.10], N, 'Confirma 0,10 en 2000 Hz')],
+ 'Alfombra de lana 1,2 kg/m²': [('PTB', P(119,'C. M. Harris','Carpet: woven wool loop 1,2 kg/m², no pad'), [0.10,0.16,0.11,0.30,0.50,0.47], N, 'Fuente primaria (coincide exactamente)')],
+ 'Alfombra de lana 2,3 kg/m²': [('PTB', P(121,'C. M. Harris','Carpet: woven wool loop 2,3 kg/m², no pad'), [0.17,0.18,0.21,0.50,0.63,0.83], N, 'Fuente primaria (coincide exactamente)')],
+ 'Cortina 338 g/m²': [('PTB', P(130,'C. M. Harris','Drapes: light velour 338 g/m², hung straight'), [0.03,0.04,0.11,0.17,0.24,0.35], N, 'Fuente primaria (coincide exactamente)')],
+ 'Cortina 475 g/m² fruncida al 50%': [('PTB', P(131,'C. M. Harris','Drapes: medium velour 475 g/m², draped to half area'), [0.07,0.31,0.49,0.75,0.70,0.60], N, 'Fuente primaria (coincide exactamente)')],
+ 'Espuma acústica de poliuretano tipo B 50 mm': [('PTB', P(767,'Davis, Sound System Engineering','Foam, Sonex, 2-in thick'), [0.08,0.25,0.61,0.92,0.95,0.92], S, '')],
+ 'Espuma acústica de poliuretano tipo B 75 mm': [('PTB', P(768,'Davis, Sound System Engineering','Foam, Sonex, 3-in thick'), [0.14,0.43,0.98,1.03,1.00,1.00], S, '')],
+ 'Lana de vidrio 48 kg/m³ 25 mm': [('PTB', P(221,'Harris','Fiberglass boards, 25,4 mm, 24–48 kg/m³'), [0.08,0.25,0.65,0.85,0.80,0.75], S, '')],
+ 'Lana de vidrio 48 kg/m³ 50 mm': [('PTB', P(222,'Harris','Fiberglass boards, 51 mm, 24–48 kg/m³'), [0.17,0.55,0.80,0.90,0.85,0.80], S, '')],
+ 'Puerta de madera maciza': [('PTB', P(396,'Bobran','Solid wooden door'), [0.14,0.10,0.06,0.08,0.10,0.10], N, 'Fuente primaria del dato V08')],
+ 'Pupitre de concha plástica': [('PTB', P(497,'RAMSETE','Unoccupied plastic chairs (α × 0,5 m²)'), [0.03,0.05,0.05,0.10,0.15,0.10], N, 'Fuente primaria del dato V08'),
+                                ('PTB', P(465,'J. Meyer','Holzstühle ohne Polster (α × 0,5 m²)'), [0.025,0.04,0.05,0.06,0.06,0.06], N, 'Fuente primaria del dato V08')],
+ 'Persona sentada (estudiante) con su silla': [('PTB', P(476,'Kuttruff; Meyer, Kunstmann y Kuttruff','Seated audience on wooden chairs, ca. 1 pers/m²'), [0.16,0.24,0.56,0.69,0.81,0.78], N, 'Fuente primaria del dato V08'),
+                                               ('PTB', 'PTB hoja abs_areas — Einzelperson, sitzend, männlich im Anzug [DNA-Tabelle 1968] (sin silla; 125 Hz no dado)', [0.23,0.23,0.56,0.78,0.88,0.89], N, 'Referencia: persona sola; 125 Hz copiado de 250 Hz solo para mostrar')],
+}
+VIDRIO_PTB = [
+ ('PTB', P(193,'Harris','Glass, ordinary window glass'), [0.35,0.25,0.18,0.12,0.07,0.04], S, ''),
+ ('PTB', P(197,'J. Meyer','Einfachverglasung (vidrio sencillo)'), [0.25,0.15,0.10,0.05,0.03,0.03], S, ''),
+ ('PTB', P(201,'Lawrence, Architectural Acoustics','Windows'), [0.32,0.10,0.08,0.06,0.04,0.02], S, ''),
+ ('PTB', P(207,'Fasold y Winkler','Single pane of glass, 3 mm'), [0.08,0.04,0.03,0.03,0.02,0.02], S, ''),
+]
+for k, m in enumerate(MAT):
+    if m[0] in PTB_ADD:
+        m[6].extend(PTB_ADD[m[0]])
+    if m[0] == 'Vidrio':
+        vals = [(f, n, v, S, '' if f != 'FADU' else 'Espectro sin respaldo') if f in ('V08', 'DK') else (f, n, v, e, nt) for (f, n, v, e, nt) in m[6]]
+        vals = [x for x in vals if not (x[0] == 'DK' and '6mm' in x[1])] + [('DK','4mm glass',[0.30,0.20,0.10,0.07,0.05,0.02],S,'')]
+        MAT[k] = (m[0], m[1], m[2], m[3], m[4], 'Actualizar (mediana de 6 fuentes de vidrio sencillo; reemplaza la elección anterior)', vals + VIDRIO_PTB)
+    if m[0] == 'Yeso sobre metal desplegado':
+        MAT[k] = m[:5] + ('Actualizar (mediana; Harris y Beranek dan más absorción en graves)', m[6])
+    if m[0] in ('Espuma acústica de poliuretano tipo B 50 mm', 'Espuma acústica de poliuretano tipo B 75 mm'):
+        MAT[k] = m[:5] + ('Actualizar (mediana con PTB); sin marca', m[6])
+    if m[0] in ('Revoque rugoso', 'Ladrillo visto sin pintar', 'Baldosa cerámica', 'Parquet sobre asfalto'):
+        MAT[k] = MAT[k][:5] + ('Actualizar (mediana con PTB)' if m[1] != '(nuevo)' else 'Agregar', MAT[k][6])
+MAT.append(('Puerta metálica', '(nuevo)', 'Aberturas', 'Puerta de lámina metálica', 'α por m²', 'Agregar', [
+   ('PTB', P(583,'RAMSETE','Iron door'), [0.01,0.01,0.02,0.02,0.03,0.03], S, 'Fuente única')]))
+
 wb = Workbook()
 ws = wb.active; ws.title = 'Leeme'
 txt = [('Base de materiales propuesta v3 — Room Acoustic (base completa para el software)', B), ('Fecha: 2026-12-24. Estado: propuesta final para aprobación; el software NO usa todavía estos valores.', AR),
@@ -221,7 +289,7 @@ wp = wb.create_sheet('Propuesta')
 hp = ['Material propuesto', 'Nombre actual en el software', 'Descripción', 'Unidad', '125 Hz', '250 Hz', '500 Hz', '1000 Hz', '2000 Hz', '4000 Hz', 'Fuentes que entran', 'Criterio', 'Categoría', 'Acción recomendada']
 for j, h in enumerate(hp, 1):
     c = wp.cell(row=1, column=j, value=h); c.font = HF; c.fill = H; c.border = BD; c.alignment = Alignment(wrap_text=True)
-FIJOS = {'Vidrio', 'Ventana abierta', 'Madera compensada sin cámara'}
+FIJOS = {'Ventana abierta', 'Madera compensada sin cámara'}
 for i, (mat, sw, cat, desc, unit, accion, vals) in enumerate(MAT, 2):
     a, b = rows[mat]
     for j, v in enumerate([mat, sw, desc, unit], 1):
