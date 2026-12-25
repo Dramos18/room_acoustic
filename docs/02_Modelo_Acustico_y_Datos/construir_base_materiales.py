@@ -85,7 +85,7 @@ MAT = [
    ('FADU','Cielorraso de placas de yeso 13 mm + espacio aire',[0.12,0.10,0.05,0.05,0.05,0.05],S,'')]),
  ('Cielorraso de placas de yeso 25 mm + espacio aire', 'Cielorraso de placas de yeso 25 mm + espacio aire', 'Techos', 'Cielorraso de placas de yeso gruesas con cámara de aire', 'α por m²', 'Mantener (fuente única)', [
    ('FADU','Cielorraso de placas de yeso 25 mm + espacio aire',[0.10,0.08,0.05,0.05,0.04,0.04],S,'')]),
- ('Placa de yeso (Durlock) 12 mm a 10 cm', 'Placa de yeso (Durlock) 12 mm a 10 cm', 'Muros/techo', 'Placa de yeso de 12 mm sobre perfiles, cámara de aire (en Colombia: drywall tipo Gyplac o Knauf)', 'α por m²', 'Mantener (verificado); renombrar sin marca (propuesta)', [
+ ('Placa de yeso 12 mm sobre perfiles, cámara 10 cm', 'Placa de yeso (Durlock) 12 mm a 10 cm', 'Muros/techo', 'Placa de yeso de 12 mm sobre perfiles, cámara de aire (en Colombia: drywall tipo Gyplac o Knauf)', 'α por m²', 'Mantener valores (verificado); renombrar sin marca', [
    ('DK','Plasterboard on 50mm battens',[0.29,0.10,0.05,0.04,0.07,0.09],S,'Coincide exactamente'),
    ('FADU','Placa de yeso (Durlock) 12 mm a 10 cm',[0.29,0.10,0.05,0.04,0.07,0.09],N,'Duplicado de DK')]),
  ('Cielo raso de placas de fibra mineral', '(nuevo)', 'Techos', 'Cielo raso suspendido de placas acústicas de fibra mineral (habitual en aulas renovadas)', 'α por m²', 'Agregar', [
@@ -146,14 +146,14 @@ MAT = [
  ('Lana de vidrio (fieltro 14 kg/m³) 50 mm', 'Lana de vidrio (fieltro 14 kg/m³) 50 mm', 'Absorbentes', 'Fieltro liviano de lana de vidrio', 'α por m²', 'Mantener (fuente única)', [('FADU','Lana de vidrio (fieltro 14 kg/m³) 50 mm',[0.25,0.45,0.70,0.80,0.85,0.85],S,'')]),
  ('Lana de vidrio (panel 35 kg/m³) 25 mm', 'Lana de vidrio (panel 35 kg/m³) 25 mm', 'Absorbentes', 'Panel rígido de lana de vidrio', 'α por m²', 'Mantener (fuente única)', [('FADU','Lana de vidrio (panel 35 kg/m³) 25 mm',[0.20,0.40,0.80,0.90,1.00,1.00],S,'')]),
  ('Lana de vidrio (panel 35 kg/m³) 50 mm', 'Lana de vidrio (panel 35 kg/m³) 50 mm', 'Absorbentes', 'Panel rígido de lana de vidrio', 'α por m²', 'Mantener (fuente única)', [('FADU','Lana de vidrio (panel 35 kg/m³) 50 mm',[0.30,0.75,1.00,1.00,1.00,1.00],S,'')]),
- ('Lana de vidrio 48 kg/m³ 25 mm (fabricante colombiano)', '(nuevo)', 'Absorbentes', 'Panel de lana de vidrio 48 kg/m³, 25 mm, sin recubrimiento (Fiberglass Colombia, Serie 700)', 'α por m²', 'Agregar', [('FGC','1" unfaced, 48 kg/m³',[0.06,0.25,0.62,0.91,0.99,0.98],S,'Montaje A (sobre superficie rígida)')]),
- ('Lana de vidrio 48 kg/m³ 50 mm (fabricante colombiano)', '(nuevo)', 'Absorbentes', 'Panel de lana de vidrio 48 kg/m³, 50 mm, sin recubrimiento (Fiberglass Colombia, Serie 700)', 'α por m²', 'Agregar', [('FGC','2" unfaced, 48 kg/m³',[0.18,0.71,1.12,1.12,1.03,1.02],S,'Valores > 1 por efecto de borde en el ensayo')]),
- ('Espuma de poliuretano (Fonac) 35 mm', 'Espuma de poliuretano (Fonac) 35 mm', 'Absorbentes', 'Espuma acústica comercial', 'α por m²', 'Mantener (fuente única)', [('FADU','Fonac 35 mm',[0.11,0.14,0.36,0.82,0.90,0.97],S,'')]),
- ('Espuma de poliuretano (Fonac) 50 mm', 'Espuma de poliuretano (Fonac) 50 mm', 'Absorbentes', 'Espuma acústica comercial', 'α por m²', 'Mantener (fuente única)', [('FADU','Fonac 50 mm',[0.15,0.25,0.50,0.94,0.92,0.99],S,'')]),
- ('Espuma de poliuretano (Fonac) 75 mm', 'Espuma de poliuretano (Fonac) 75 mm', 'Absorbentes', 'Espuma acústica comercial', 'α por m²', 'Mantener (fuente única)', [('FADU','Fonac 75 mm',[0.17,0.44,0.99,1.03,1.00,0.99],S,'Valor > 1 en 1000 Hz')]),
- ('Espuma de poliuretano (Sonex) 35 mm', 'Espuma de poliuretano (Sonex) 35 mm', 'Absorbentes', 'Espuma acústica comercial', 'α por m²', 'Mantener (fuente única)', [('FADU','Sonex 35 mm',[0.06,0.20,0.45,0.71,0.95,0.89],S,'')]),
- ('Espuma de poliuretano (Sonex) 50 mm', 'Espuma de poliuretano (Sonex) 50 mm', 'Absorbentes', 'Espuma acústica comercial', 'α por m²', 'Mantener (fuente única)', [('FADU','Sonex 50 mm',[0.07,0.32,0.72,0.88,0.97,1.01],S,'Valor > 1 en 4000 Hz')]),
- ('Espuma de poliuretano (Sonex) 75 mm', 'Espuma de poliuretano (Sonex) 75 mm', 'Absorbentes', 'Espuma acústica comercial', 'α por m²', 'Mantener (fuente única)', [('FADU','Sonex 75 mm',[0.13,0.53,0.90,1.07,1.07,1.07],S,'Valores > 1')]),
+ ('Lana de vidrio 48 kg/m³ 25 mm', '(nuevo)', 'Absorbentes', 'Panel de lana de vidrio 48 kg/m³, 25 mm, sin recubrimiento (datos de fabricante colombiano, ver fuente FGC)', 'α por m²', 'Agregar', [('FGC','1" unfaced, 48 kg/m³',[0.06,0.25,0.62,0.91,0.99,0.98],S,'Montaje A (sobre superficie rígida)')]),
+ ('Lana de vidrio 48 kg/m³ 50 mm', '(nuevo)', 'Absorbentes', 'Panel de lana de vidrio 48 kg/m³, 50 mm, sin recubrimiento (datos de fabricante colombiano, ver fuente FGC)', 'α por m²', 'Agregar', [('FGC','2" unfaced, 48 kg/m³',[0.18,0.71,1.12,1.12,1.03,1.02],S,'Valores > 1 por efecto de borde en el ensayo')]),
+ ('Espuma acústica de poliuretano tipo A 35 mm', 'Espuma de poliuretano (Fonac) 35 mm', 'Absorbentes', 'Espuma acústica de poliuretano; tipo A = datos del producto Fonac (se identifica solo en la fuente)', 'α por m²', 'Mantener valores (fuente única); renombrar sin marca', [('FADU','Fonac 35 mm',[0.11,0.14,0.36,0.82,0.90,0.97],S,'')]),
+ ('Espuma acústica de poliuretano tipo A 50 mm', 'Espuma de poliuretano (Fonac) 50 mm', 'Absorbentes', 'Espuma acústica de poliuretano; tipo A = datos del producto Fonac (se identifica solo en la fuente)', 'α por m²', 'Mantener valores (fuente única); renombrar sin marca', [('FADU','Fonac 50 mm',[0.15,0.25,0.50,0.94,0.92,0.99],S,'')]),
+ ('Espuma acústica de poliuretano tipo A 75 mm', 'Espuma de poliuretano (Fonac) 75 mm', 'Absorbentes', 'Espuma acústica de poliuretano; tipo A = datos del producto Fonac (se identifica solo en la fuente)', 'α por m²', 'Mantener valores (fuente única); renombrar sin marca', [('FADU','Fonac 75 mm',[0.17,0.44,0.99,1.03,1.00,0.99],S,'Valor > 1 en 1000 Hz')]),
+ ('Espuma acústica de poliuretano tipo B 35 mm', 'Espuma de poliuretano (Sonex) 35 mm', 'Absorbentes', 'Espuma acústica de poliuretano; tipo B = datos del producto Sonex (se identifica solo en la fuente)', 'α por m²', 'Mantener valores (fuente única); renombrar sin marca', [('FADU','Sonex 35 mm',[0.06,0.20,0.45,0.71,0.95,0.89],S,'')]),
+ ('Espuma acústica de poliuretano tipo B 50 mm', 'Espuma de poliuretano (Sonex) 50 mm', 'Absorbentes', 'Espuma acústica de poliuretano; tipo B = datos del producto Sonex (se identifica solo en la fuente)', 'α por m²', 'Mantener valores (fuente única); renombrar sin marca', [('FADU','Sonex 50 mm',[0.07,0.32,0.72,0.88,0.97,1.01],S,'Valor > 1 en 4000 Hz')]),
+ ('Espuma acústica de poliuretano tipo B 75 mm', 'Espuma de poliuretano (Sonex) 75 mm', 'Absorbentes', 'Espuma acústica de poliuretano; tipo B = datos del producto Sonex (se identifica solo en la fuente)', 'α por m²', 'Mantener valores (fuente única); renombrar sin marca', [('FADU','Sonex 75 mm',[0.13,0.53,0.90,1.07,1.07,1.07],S,'Valores > 1')]),
  ('Cortina 338 g/m²', 'Cortina 338 g/m²', 'Textiles', 'Cortina liviana colgada lisa', 'α por m²', 'Mantener (fuente única; coherente con OLS)', [
    ('FADU','Cortina 338 g/m²',[0.03,0.04,0.11,0.17,0.24,0.35],S,''),
    ('OLS','Draperies hung straight, cotton 10 oz/yd²',[0.04,0.05,0.11,0.18,0.30,0.44],N,'Tela distinta; solo referencia')]),
@@ -183,7 +183,7 @@ txt = [('Base de materiales propuesta v3 — Room Acoustic (base completa para e
  ('3. Los duplicados exactos de otra fuente se marcan «No» para no contarlos dos veces.', AR),
  ('4. Vidrio, ventana abierta y mesa del docente se fijan por decisión del equipo (2026-12-24).', AR),
  ('5. Unidad: «α por m²» se multiplica por el área; «m² por unidad» se multiplica por la cantidad de objetos o personas.', AR),
- ('6. Valores mayores que 1 (efecto de borde en ensayos) se conservan como dato; se recomienda limitarlos a 1,00 en el cálculo (criterio de ISO 11654).', AR),
+ ('6. Valores mayores que 1 (efecto de borde en ensayos): se conservan tal cual en Valores_por_fuente y la hoja Propuesta los limita a 1,00 (decisión del equipo, 2026-12-24).', AR),
  ('7. NTC 4595:2025 (numeral 8.4.8) exige el TR a media ocupación: usar «Persona sentada (estudiante) con su silla» para los puestos ocupados.', AR),
  ('8. Celdas amarillas en Valores_por_fuente: columna «Entra en la mediana»; se puede cambiar y la propuesta se recalcula.', AR), ('', AR),
  ('Pendiente: contrastar con la base del PTB (más de 2000 registros), cuya descarga está bloqueada desde el entorno de trabajo.', AR)]
@@ -229,10 +229,10 @@ for i, (mat, sw, cat, desc, unit, accion, vals) in enumerate(MAT, 2):
     for k in range(6):
         col = get_column_letter(5+k)
         if mat in FIJOS:
-            f = f"=Valores_por_fuente!{col}{a}"
+            f = f"=MIN(1,Valores_por_fuente!{col}{a})"
         else:
             aux = get_column_letter(13+k)
-            f = f'=MEDIAN(Valores_por_fuente!{aux}{a}:{aux}{b})'
+            f = f'=MIN(1,MEDIAN(Valores_por_fuente!{aux}{a}:{aux}{b}))'
         c = wp.cell(row=i, column=5+k, value=f); c.font = AR; c.border = BD; c.number_format = '0.000'
     c = wp.cell(row=i, column=11, value=f'=COUNTIF(Valores_por_fuente!$K${a}:$K${b},"Sí")'); c.font = AR; c.border = BD
     c = wp.cell(row=i, column=12, value='Valor fijado por decisión del equipo (2026-12-24)' if mat in FIJOS else 'Mediana por banda de las fuentes marcadas «Sí»'); c.font = AR; c.border = BD

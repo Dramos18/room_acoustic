@@ -497,3 +497,29 @@ y mobiliario. Esto sugiere que las aulas reales absorben algo más que la
 suma de coeficientes tabulados (rendijas, luminarias, equipos, objetos) y
 que el modelo podría sobrestimar el TR del aula vacía. Solo una medición
 ISO 3382-2 lo confirmaría; se declara como limitación.
+
+### 8.7 Decisiones y aclaraciones (2026-12-24, 21:30)
+
+- **Límite a 1,00:** aplicado en la hoja Propuesta (fórmula MIN(1; …)); los
+  valores originales de las fuentes se conservan en Valores_por_fuente.
+- **Nombres sin marca:** «Placa de yeso 12 mm sobre perfiles, cámara 10 cm»;
+  espumas «Espuma acústica de poliuretano tipo A/B» (A = datos del producto
+  Fonac, B = datos del producto Sonex; la marca queda solo en la fuente para
+  trazabilidad); lanas de vidrio de 48 kg/m³ sin nombre de fabricante.
+- **Por qué cada norma se evalúa en su propia condición:** cada norma fija
+  su límite para una condición del aula. La NTC 4595:2025 (8.4.8, Tabla 21)
+  lo fija con media ocupación; la BB93:2015 lo fija con el aula terminada,
+  amueblada y vacía. Evaluar las dos con la misma condición haría más
+  exigente una norma de lo que es o más permisiva. Lo correcto es que el
+  software calcule el aula vacía y el aula ocupada, y que compare cada norma
+  con la condición que ella define.
+- **Prueba de robustez frente a la posible sobrestimación:** si en lugar de
+  los coeficientes tabulados se usa el coeficiente medio medido por Hodgson
+  (1994) en aulas reales sin tratamiento (0,09), el Tr MID queda en 1,23–1,65 s
+  vacía (ningún tipo cumple BB93) y 0,62–1,18 s con media ocupación (ningún
+  tipo cumple NTC). La conclusión no cambia: los valores exactos tienen
+  incertidumbre, el veredicto no.
+- **PTB:** la base se descarga como `abstab_wf.zip` desde
+  https://www.ptb.de/cms/fileadmin/internet/fachabteilungen/abteilung_1/1.6_schall/1.63/abstab_wf.zip;
+  el sitio está bloqueado desde el entorno de trabajo. Pendiente que el
+  equipo la descargue y la adjunte para contrastarla.

@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-24 (10) — Límite α ≤ 1 y nombres sin marca en la base v3 (sin cambios de código)
+
+- Hoja Propuesta: MIN(1; …); placa de yeso, espumas (tipo A/B) y lanas de
+  vidrio sin marca. Explicación del criterio de ocupación y prueba de
+  robustez en `VALIDACION_COEFICIENTES.md` 8.7.
+
 ## 2026-12-24 (9) — Base de materiales v3 completa y criterio de ocupación (sin cambios de código)
 
 - `Base_materiales_propuesta.xlsx` v3: 52 materiales (39 revisados + 13

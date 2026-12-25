@@ -132,12 +132,15 @@ Para Claude Code, cuando Daniel lo apruebe:
    (conservar las columnas actuales y agregar «Unidad», «Fuente» y
    «Categoría»); los materiales con «m² por unidad» solo deben poder usarse
    como objetos adicionales (cantidad), no como superficies.
-6. Limitar α a 1,00 en el cálculo (los datos conservan el valor original).
+6. α ya viene limitado a 1,00 en la hoja Propuesta (decisión 2026-12-24);
+   el cálculo debe respetarlo también si el usuario escribe un valor > 1.
+   Nombres sin marca (placa de yeso, espumas tipo A/B, lanas de vidrio).
 7. **DECISIÓN DEL EQUIPO (no implementar sin aprobación):** evaluar la NTC
    4595 con media ocupación (numeral 8.4.8) y la BB93 con el aula vacía.
    Requiere en la interfaz un dato de ocupación (por defecto 50 % de los
    puestos) y el material «Persona sentada (estudiante) con su silla».
-8. Pendiente manual del equipo: descargar la base del PTB y contrastar.
+8. Pendiente manual del equipo: descargar `abstab_wf.zip` (base del PTB) y
+   adjuntarlo para contrastar.
 
 ### Prueba de usabilidad
 
