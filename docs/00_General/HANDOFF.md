@@ -104,21 +104,30 @@ punto, y correr `python -m unittest discover -s tests -v` después de cada uno.
   regenerar la hoja de referencia. Las pruebas de datos deben verificar que
   todo material usado tenga fuente y unidad.
 
-### Estudio fotográfico (nuevo, 2026-12-24) — CORRECCIONES DE DATOS MARCADAS
+### PENDIENTE DE SOFTWARE: materiales con fuente (marcado 2026-12-24, NO implementado)
 
-Ver `docs/05_Calidad_y_Validacion/verificacion/ESTUDIO_FOTOGRAFICO_2020.md`.
-Para Claude Code, cuando Daniel lo apruebe (no antes):
-1. Sillas: agregar a `coefs_absorcion.xlsx` «Pupitre de concha plástica»
-   (m² por silla: 0,04 0,02 0,02 0,03 0,04 0,02; fuente SP 2017, informe
-   6P10120, ensayo ISO 354) y usarlo en los 23 tipos en lugar de «Butaca
-   bien tapizada» (incluye el tipo 17; reemplaza la decisión del punto 2).
-2. Ventanas: quitar la ventana frontal de 6,2475 m² en los tipos 2, 4–8,
-   10–13 y 15–23; quitar también la trasera del tipo 15; cambiar a
-   «Ventana abierta» la ventana frontal de los tipos 1, 3, 9 y 14.
-3. Piso: decidir si se renombra a baldosa cerámica (con fuente) o se deja
-   «Hormigón rasado o monolítico» declarando la equivalencia.
-4. Regenerar la hoja de referencia y repetir el escenario; resultado
-   esperado: Tr MID 1,96–3,07 s, %ALCons 4,09–17,06 %, ningún tipo cumple.
+Fuente de verdad: `docs/02_Modelo_Acustico_y_Datos/VALIDACION_COEFICIENTES.md`,
+sección 6 (tabla de materiales, fuentes y resultados). Reemplaza lo marcado
+antes en «Validación de coeficientes» y «Estudio fotográfico».
+Para Claude Code, cuando Daniel lo apruebe:
+1. `Datos/coefs_absorcion.xlsx`: agregar columnas «Fuente» y «Unidad»
+   (α por m² / m² por objeto) sin borrar filas existentes, y agregar los
+   materiales reales con su fuente: revoque liso pintado, revoque rugoso
+   pintado, baldosa cerámica, losa de concreto a la vista, losa de concreto
+   liso, cielorraso de placas de yeso con cámara, vidrio de ventana,
+   superficie dura (tablero), pupitre de concha plástica (m² por objeto).
+   «Ventana abierta» ya existe.
+2. `Datos/salones.py`: reasignar los materiales a los nombres nuevos
+   (buscar referencias antes; regla de trazabilidad), quitar la ventana
+   frontal de 6,2475 m² en los tipos 2, 4–8, 10–13 y 15–23 y la trasera del
+   tipo 15, y poner «Ventana abierta» en la frontal de los tipos 1, 3, 9 y 14.
+3. Decidir con el equipo la variante de mobiliario (recomendada: A como
+   principal y B como sensibilidad; B requiere una opción de cálculo
+   «mobiliario = 5 % del piso»).
+4. Pruebas: todo material usado debe tener fuente y unidad; resultados
+   contra `modelo_materiales_propuesto.csv` (tolerancia 0,01 s).
+5. Pendiente manual del equipo: descargar la base del PTB y contrastar cada
+   fila; verificar en sitio qué ventanas permanecen abiertas.
 
 ### Prueba de usabilidad
 

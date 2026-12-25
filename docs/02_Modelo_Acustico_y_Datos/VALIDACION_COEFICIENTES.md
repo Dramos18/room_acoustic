@@ -112,3 +112,115 @@ Ver `docs/05_Calidad_y_Validacion/verificacion/ESTUDIO_FOTOGRAFICO_2020.md`.
   absorción de mobiliario escolar y alumnos.
 - Fuente primaria de «Revoque de cal y arena» (la compilación FADU no la
   declara).
+
+## 6. Tabla de materiales propuesta (fuente de verdad del proyecto) — 2026-12-24
+
+Criterio: cada material se describe por lo que se ve en las aulas (fotos
+del Anexo 5 del estudio de 2020) y su coeficiente se toma de una fuente
+publicada y citable, comparada con al menos otra cuando existe. El estudio
+de 2020 se usa como evidencia de lo que hay en las aulas (fotos, conteos,
+medidas), no como fuente de coeficientes ni de resultados.
+
+Jerarquía de fuentes usada: (1) ensayo de laboratorio ISO 354 del objeto o
+uno equivalente; (2) libro de texto universitario (Carrión 1998); (3)
+compilación técnica de literatura (base de pyroomacoustics; su origen
+bibliográfico queda POR VALIDAR); (4) guía técnica (ASA). La base del PTB
+(Physikalisch-Technische Bundesanstalt, más de 2000 registros) es la fuente
+de mayor peso disponible, pero su descarga está bloqueada desde este
+entorno: **pendiente descargarla manualmente** y contrastar cada fila.
+
+| Nombre en el software | Descripción real (fotos) | α actual (125–4000 Hz) | α propuesto (125–4000 Hz) | Fuente del valor propuesto |
+|---|---|---|---|---|
+| revoque de cal y arena | Revoque liso pintado sobre mampostería | 0,04 0,05 0,06 0,08 0,04 0,06 | 0,02 0,02 0,02 0,03 0,04 0,04 | Carrión 1998, Tabla 2.1, «Ladrillo revestido con yeso» |
+| revoque rugoso | Revoque rugoso pintado | 0,03 0,03 0,06 0,08 0,04 0,06 | 0,03 0,03 0,03 0,04 0,05 0,07 | pyroomacoustics, «Brick wall, stuccoed with a rough finish» |
+| hormigón rasado o monolítico | Baldosa cerámica con juntas de cemento | 0,02 0,02 0,02 0,03 0,04 0,04 | 0,01 0,01 0,01 0,02 0,02 0,02 | pyroomacoustics, «Ceramic tiles with a smooth surface» |
+| hormigón rústico | Losa de concreto a la vista, marcas de formaleta | 0,02 0,03 0,03 0,03 0,04 0,07 | 0,02 0,03 0,03 0,03 0,04 0,07 | pyroomacoustics, «Rough concrete» |
+| hormigón normal | Losa de concreto liso sin pintar | 0,01 0,01 0,02 0,02 0,02 0,04 | 0,01 0,01 0,02 0,02 0,02 0,05 | pyroomacoustics, «Smooth unpainted concrete» |
+| cielorraso de placas de yeso 13 mm + espacio aire | Cielorraso de placas de yeso con cámara de aire | 0,12 0,10 0,05 0,05 0,05 0,05 | 0,20 0,15 0,10 0,08 0,04 0,02 | pyroomacoustics, «Plasterboard ceiling on battens with air space» |
+| vidrio | Vidrio de ventana en marco de aluminio | 0,03 0,02 0,02 0,01 0,07 0,04 | 0,10 0,05 0,04 0,03 0,03 0,03 | pyroomacoustics, «Glass window» |
+| parquet de madera sobre contrapiso | Tablero de melamina o acrílico (superficie dura) | 0,02 0,03 0,04 0,05 0,05 0,05 | 0,02 0,02 0,03 0,03 0,04 0,05 | pyroomacoustics, «Walls, hard surfaces average» |
+| madera compensada sin cámara | Mesa del docente (sin dato por objeto; se conserva el valor actual) | 0,05 0,06 0,06 0,10 0,10 0,10 | 0,05 0,06 0,06 0,10 0,10 0,10 | Valor actual del software (FADU), POR VALIDAR |
+| Butaca bien tapizada (sillas) | Pupitre de concha plástica, estructura metálica, paleta | 0,15 0,25 0,40 0,45 0,45 0,40 m²/silla | A: 0,04 0,02 0,02 0,03 0,04 0,02 m²/silla · B: mobiliario total = 5 % del área de piso | A: SP 2017, informe 6P10120 (ISO 354, silla rígida) · B: ASA, Classroom Acoustics for Architects, Anexo E |
+| (no existe) | Ventana abierta (tipos 1, 3, 9 y 14) | — (hoy «Vidrio») | 1,00 en todas las bandas | Definición de sabin; Carrión 1998, apartado 2.2.3 |
+
+Dos variantes para el mobiliario, porque no hay ensayo del pupitre exacto:
+- **A (ensayo de objeto):** la silla rígida ensayada es la más parecida
+  físicamente al pupitre, pero no tiene paleta; probablemente subestima un
+  poco la absorción.
+- **B (regla de diseño):** la guía ASA estima el mobiliario de un aula en
+  un 5 % del área de piso; es genérica (pensada para aulas con mesas).
+La realidad debería estar entre las dos. Recomendación: **reportar A como
+modelo principal y B como límite de sensibilidad**, y declarar la
+incertidumbre.
+
+### 6.1 Resultados con la tabla propuesta (23 tipos)
+
+Incluye además: ventana frontal de 6,2475 m² retirada donde no existe,
+tipo 15 sin ventanas, ventanas abiertas con α = 1 en los tipos 1, 3, 9 y 14,
+y D-022. Script: `modelo_materiales_propuesto.py`; datos:
+`modelo_materiales_propuesto.csv` (incluye el TR por banda).
+
+| Tipo | V (m³) | Tr MID estudio 2020 (s) | Tr MID software actual corregido (s) | Tr MID propuesto A (s) | Tr MID propuesto B (s) | NTC 4595 (A / B) | BB93 (A / B) | %ALCons actual | %ALCons A | %ALCons B | Nivel A | Nivel B |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | 214,14 | 1,81 | 1,22 | 2,36 | 2,12 | No cumple / No cumple | No cumple / No cumple | 1,50 | 4,45 | 3,90 | Buena | Buena |
+| 2 | 141,80 | 1,97 | 1,11 | 3,46 | 2,68 | No cumple / No cumple | No cumple / No cumple | 1,73 | 12,16 | 8,68 | Pobre | Regular |
+| 3 | 205,30 | 1,95 | 1,12 | 2,98 | 2,60 | No cumple / No cumple | No cumple / No cumple | 1,34 | 6,78 | 5,85 | Regular | Regular |
+| 4 | 201,05 | 1,55 | 1,04 | 2,89 | 2,41 | No cumple / No cumple | No cumple / No cumple | 1,17 | 11,01 | 7,95 | Regular | Regular |
+| 5 | 90,44 | 1,29 | 0,76 | 2,45 | 2,20 | No cumple / No cumple | No cumple / No cumple | 1,38 | 15,72 | 13,84 | Pobre | Pobre |
+| 6 | 92,34 | 1,32 | 0,87 | 2,52 | 2,19 | No cumple / No cumple | No cumple / No cumple | 1,75 | 16,88 | 13,67 | Pobre | Pobre |
+| 7 | 120,10 | 1,66 | 1,06 | 2,73 | 2,28 | No cumple / No cumple | No cumple / No cumple | 1,98 | 16,12 | 11,72 | Pobre | Pobre |
+| 8 | 163,58 | 2,15 | 1,42 | 4,99 | 3,88 | No cumple / No cumple | No cumple / No cumple | 2,78 | 20,94 | 15,32 | Pobre | Pobre |
+| 9 | 205,30 | 2,26 | 1,65 | 3,62 | 2,93 | No cumple / No cumple | No cumple / No cumple | 3,07 | 10,50 | 7,67 | Regular | Regular |
+| 10 | 219,09 | 1,62 | 1,53 | 3,21 | 2,52 | No cumple / No cumple | No cumple / No cumple | 2,39 | 12,93 | 7,93 | Pobre | Regular |
+| 11 | 171,31 | 1,43 | 1,07 | 2,83 | 2,33 | No cumple / No cumple | No cumple / No cumple | 1,44 | 12,43 | 8,76 | Pobre | Regular |
+| 12 | 89,09 | 1,28 | 0,66 | 2,35 | 2,17 | No cumple / No cumple | No cumple / No cumple | 1,05 | 14,44 | 13,73 | Pobre | Pobre |
+| 13 | 127,27 | 1,47 | 0,87 | 2,94 | 2,72 | No cumple / No cumple | No cumple / No cumple | 1,31 | 14,75 | 14,07 | Pobre | Pobre |
+| 14 | 154,37 | 2,12 | 1,05 | 3,43 | 3,01 | No cumple / No cumple | No cumple / No cumple | 1,58 | 11,91 | 10,61 | Pobre | Regular |
+| 15 | 128,11 | 1,92 | 1,36 | 4,69 | 3,66 | No cumple / No cumple | No cumple / No cumple | 3,20 | 22,26 | 16,58 | Pobre | Pobre |
+| 16 | 151,11 | 2,11 | 1,52 | 4,82 | 3,73 | No cumple / No cumple | No cumple / No cumple | 3,34 | 21,97 | 15,66 | Pobre | Pobre |
+| 17 | 180,62 | 1,49 | 1,49 | 3,00 | 2,35 | No cumple / No cumple | No cumple / No cumple | 2,74 | 13,71 | 8,33 | Pobre | Regular |
+| 18 | 100,14 | 1,34 | 1,06 | 2,72 | 2,30 | No cumple / No cumple | No cumple / No cumple | 2,45 | 18,10 | 13,64 | Pobre | Pobre |
+| 19 | 117,23 | 1,39 | 1,03 | 2,74 | 2,33 | No cumple / No cumple | No cumple / No cumple | 1,97 | 15,91 | 12,10 | Pobre | Pobre |
+| 20 | 152,83 | 1,55 | 1,12 | 2,89 | 2,40 | No cumple / No cumple | No cumple / No cumple | 1,73 | 14,42 | 10,33 | Pobre | Regular |
+| 21 | 126,11 | 1,35 | 1,09 | 2,77 | 2,29 | No cumple / No cumple | No cumple / No cumple | 2,01 | 15,91 | 11,32 | Pobre | Regular |
+| 22 | 127,01 | 1,48 | 1,13 | 2,79 | 2,30 | No cumple / No cumple | No cumple / No cumple | 2,10 | 16,24 | 11,39 | Pobre | Regular |
+| 23 | 91,44 | 1,35 | 1,17 | 2,64 | 2,18 | No cumple / No cumple | No cumple / No cumple | 3,12 | 25,61 | 13,91 | Mala | Pobre |
+
+Resumen:
+- Variante A: Tr MID 2,35–4,99 s (promedio 3,12 s); %ALCons 4,45–25,61 %
+  (1 Buena, 3 Regular, 18 Pobre, 1 Mala).
+- Variante B: Tr MID 2,12–3,88 s (promedio 2,59 s); %ALCons 3,90–16,58 %
+  (1 Buena, 11 Regular, 11 Pobre).
+- En ninguna variante un tipo cumple la NTC 4595:2025 ni la BB93.
+
+### 6.2 Dato de entrada más sensible después de las sillas: ventanas abiertas
+
+Solo el estudio de 2020 dice cuáles ventanas están abiertas. Si se tratan
+como cerradas, el Tr MID sube mucho (variante A): tipo 1 de 2,36 a 4,06 s;
+tipo 3 de 2,98 a 3,93 s; tipo 9 de 3,62 a 5,38 s; tipo 14 de 3,43 a 4,44 s.
+Debe verificarse en sitio qué ventanas permanecen abiertas en uso normal.
+
+### 6.3 Qué tan creíbles son estos valores
+
+- Son predicciones con Sabine y Eyring, que suponen campo difuso. En aulas
+  muy duras, con la absorción concentrada en piso o techo, el modelo es
+  menos exacto; la diferencia solo se puede medir (ISO 3382-2).
+- No se incluyen absorción del aire (despreciable en estos volúmenes), las
+  rejillas de las puertas (sin medida), los equipos de cómputo ni personas
+  (cálculo de aula amueblada y desocupada).
+- Aun con la variante más favorable (B), los TR son 3 a 6 veces el límite
+  de la NTC. La conclusión cualitativa (aulas reverberantes que no cumplen)
+  es robusta frente a la incertidumbre de los datos.
+
+### 6.4 Diferencias con el trabajo original (para el capítulo 8)
+
+| Aspecto | Estudio de 2020 | Este trabajo | Motivo |
+|---|---|---|---|
+| Distancia crítica | 0,14·√(Q/R) aplicada (0,02–0,03 m) | 0,14·√(Q·R) (0,4–1,2 m según modelo) | Error de aplicación en el estudio; su propia fórmula escrita es la correcta |
+| Coeficiente medio | 0,20–0,25 estimado | ᾱ = A(2000)/S calculado | Coherencia con la absorción del propio cálculo |
+| Coeficientes de materiales | Tabla de un blog personal, incompleta | Fuentes citadas (sección 6) | Trazabilidad |
+| Sillas | No declarado | Pupitre plástico con dato por objeto (A) y regla ASA (B) | Fotos del propio estudio |
+| Piso | Hormigón rasado | Baldosa cerámica | Fotos; efecto acústico pequeño |
+| Ventanas | Anexo 3 | Anexo 3, corrigiendo errores de transcripción del software | Ver ESTUDIO_FOTOGRAFICO_2020.md |
+| Resultado TR | Tr MID 1,28–2,26 s | 2,35–4,99 s (A) / 2,12–3,88 s (B) | Coeficientes y mobiliario |
+| Resultado %ALCons | 13–24 % (por el error de Dc) | 4,45–25,61 % (A) / 3,90–16,58 % (B) | Dc corregido y TR distinto |

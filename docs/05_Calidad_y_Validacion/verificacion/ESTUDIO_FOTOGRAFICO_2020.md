@@ -80,8 +80,10 @@ Resumen: con lo que muestran las fotos, el Tr MID queda entre 1,96 y
 1. **El modelo actual del software está del lado optimista.** La butaca
    tapizada no existe en el Bloque H; con pupitres de plástico el TR casi
    se duplica y la inteligibilidad baja de Excelente/Buena a Regular/Pobre.
-2. **Los datos medidos del estudio (Anexo 3) son la fuente de verdad de la
-   geometría**, y `salones.py` se aparta de ellos en las ventanas (copia de
+2. **El Anexo 3 del estudio es la única fuente de geometría disponible**
+   (medidas tomadas por personas, con errores propios ya detectados, por
+   ejemplo en el tipo 2); se usa a falta de otra, y conviene verificar en
+   sitio lo que más pesa (ventanas abiertas). `salones.py` se aparta de él en las ventanas (copia de
    6,2475 m² en 19 tipos, ventanas abiertas como vidrio, tipo 15 sin
    ventanas). Hay que corregirlo.
 3. El escenario según fotos da un TR mayor que el del estudio de 2020. El
@@ -95,3 +97,9 @@ Resumen: con lo que muestran las fotos, el Tr MID queda entre 1,96 y
    paleta) y el área libre de las rejillas de las puertas. Solo una
    medición en sitio (ISO 3382-2) o un ensayo del pupitre (ISO 354) la
    cierra; para el trabajo de grado basta declararla como limitación.
+
+> Nota (2026-12-24, más tarde): el «escenario según fotos» de este documento
+> conserva los coeficientes de paredes, piso y techo del software. El modelo
+> que se propone adoptar está en
+> `docs/02_Modelo_Acustico_y_Datos/VALIDACION_COEFICIENTES.md`, sección 6,
+> con todos los coeficientes citados.

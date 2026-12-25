@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-24 (7) — Tabla de materiales con fuentes y modelo propuesto (sin cambios de código)
+
+- `VALIDACION_COEFICIENTES.md` sección 6: materiales descritos según fotos,
+  coeficientes citados (Carrión 1998, compilación pyroomacoustics, ensayo
+  ISO 354, guía ASA), dos variantes de mobiliario, resultados de los 23
+  tipos y tabla de diferencias con el estudio de 2020.
+- Nuevo `modelo_materiales_propuesto.py` y su CSV.
+- HANDOFF: pendiente de software consolidado (no implementado).
+
 ## 2026-12-24 (6) — Estudio fotográfico del Bloque H (sin cambios de código)
 
 - Nuevo `ESTUDIO_FOTOGRAFICO_2020.md`, `escenario_fotos_2020.py` y su CSV:
