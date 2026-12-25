@@ -82,6 +82,14 @@ punto, y correr `python -m unittest discover -s tests -v` después de cada uno.
   12 quedan dentro de la BB93 (0,8 s); %ALCons a 1,5 m entre 1,05 % y
   3,34 % (Excelente o Buena) en los 23 tipos (tipo 17 con la decisión del punto 2).
 
+### Contraste con el estudio de 2020 (nuevo, 2026-12-24)
+
+- `docs/05_Calidad_y_Validacion/verificacion/CONTRASTE_ESTUDIO_2020.md`:
+  el estudio aplica Dc = 0,14·√(Q/R) (error) en los 23 tipos; con sus
+  propios datos bien calculados su %ALCons sería 3,44–9,46 % y no
+  13–24 %. Su TR no es reproducible con lo publicado. Nuestro dato más
+  sensible: el tipo de silla (46–73 % de la absorción a 2000 Hz).
+
 ### Prueba de usabilidad
 
 - Protocolo y formatos en `docs/05_Calidad_y_Validacion/usabilidad/`

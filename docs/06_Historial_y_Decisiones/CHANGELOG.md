@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-24 (4) — Contraste con el estudio de 2020 (sin cambios de código)
+
+- Nuevo `docs/05_Calidad_y_Validacion/verificacion/CONTRASTE_ESTUDIO_2020.md`
+  con la tabla de los 23 tipos: error de Dc en el estudio, ᾱ incoherente con
+  su TR, diferencias de datos de entrada y sensibilidad a las sillas.
+
 ## 2026-12-24 (3) — Decisiones: material del tipo 17, coeficiente medio y criterio de usabilidad (sin cambios de código)
 
 - Tipo 17 (aula 411): el estudio base solo da 20 sillas, sin material; se
