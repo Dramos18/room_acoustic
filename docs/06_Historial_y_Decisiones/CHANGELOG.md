@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-24 (9) — Base de materiales v3 completa y criterio de ocupación (sin cambios de código)
+
+- `Base_materiales_propuesta.xlsx` v3: 52 materiales (39 revisados + 13
+  nuevos), 12 fuentes catalogadas (incluye NTC 4595:2025 y Fiberglass
+  Colombia), estado y acción por material.
+- Hallazgo: la NTC 4595:2025 (8.4.8) exige el TR con media ocupación.
+  `modelo_materiales_propuesto.py` agrega la variante M.
+- `VALIDACION_COEFICIENTES.md` sección 8 (supera 6 y 7).
+
 ## 2026-12-24 (8) — Base de materiales propuesta v2 (sin cambios de código)
 
 - Nuevo `Base_materiales_propuesta.xlsx` y `construir_base_materiales.py`:

@@ -107,8 +107,8 @@ punto, y correr `python -m unittest discover -s tests -v` después de cada uno.
 ### PENDIENTE DE SOFTWARE: materiales con fuente (marcado 2026-12-24, NO implementado)
 
 Fuente de verdad: `docs/02_Modelo_Acustico_y_Datos/Base_materiales_propuesta.xlsx`
-(hoja Propuesta) y `VALIDACION_COEFICIENTES.md`, sección 7 (fuentes, método
-y resultados). Decisiones del 2026-12-24: ventanas abiertas según el Anexo 3,
+(v3, 52 materiales, hoja Propuesta) y `VALIDACION_COEFICIENTES.md`, sección 8
+(fuentes, acciones por material, criterio de ocupación y resultados). Decisiones del 2026-12-24: ventanas abiertas según el Anexo 3,
 sin rejilla en puertas, mesa del docente sin cambio, vidrio V08. Reemplaza lo marcado
 antes en «Validación de coeficientes» y «Estudio fotográfico».
 Para Claude Code, cuando Daniel lo apruebe:
@@ -128,8 +128,16 @@ Para Claude Code, cuando Daniel lo apruebe:
    sensibilidad para el capítulo 8 (no se implementan en la interfaz).
 4. Pruebas: todo material usado debe tener fuente y unidad; resultados
    contra `modelo_materiales_propuesto.csv` (tolerancia 0,01 s).
-5. Pendiente manual del equipo: descargar la base del PTB y contrastar cada
-   fila; verificar en sitio qué ventanas permanecen abiertas.
+5. Reemplazar `Datos/coefs_absorcion.xlsx` por la hoja Propuesta de la v3
+   (conservar las columnas actuales y agregar «Unidad», «Fuente» y
+   «Categoría»); los materiales con «m² por unidad» solo deben poder usarse
+   como objetos adicionales (cantidad), no como superficies.
+6. Limitar α a 1,00 en el cálculo (los datos conservan el valor original).
+7. **DECISIÓN DEL EQUIPO (no implementar sin aprobación):** evaluar la NTC
+   4595 con media ocupación (numeral 8.4.8) y la BB93 con el aula vacía.
+   Requiere en la interfaz un dato de ocupación (por defecto 50 % de los
+   puestos) y el material «Persona sentada (estudiante) con su silla».
+8. Pendiente manual del equipo: descargar la base del PTB y contrastar.
 
 ### Prueba de usabilidad
 

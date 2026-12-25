@@ -225,7 +225,7 @@ Debe verificarse en sitio qué ventanas permanecen abiertas en uso normal.
 | Resultado TR | Tr MID 1,28–2,26 s | 2,35–4,99 s (A) / 2,12–3,88 s (B) | Coeficientes y mobiliario |
 | Resultado %ALCons | 13–24 % (por el error de Dc) | 4,45–25,61 % (A) / 3,90–16,58 % (B) | Dc corregido y TR distinto |
 
-## 7. Base de materiales propuesta, versión 2 (mediana de fuentes citadas) — 2026-12-24
+## 7. Base de materiales propuesta, versión 2 (mediana de fuentes citadas) — 2026-12-24 — SUPERADA por la sección 8
 
 Reemplaza la tabla de la sección 6 (que usaba una sola fuente por
 material). Archivo: `Base_materiales_propuesta.xlsx` (hojas Propuesta,
@@ -327,3 +327,173 @@ Resumen:
   combina silla plástica, silla de madera y una silla ensayada.
 - **Tablero:** solo 2 fuentes, ambas genéricas (superficie dura).
 - **PTB:** falta el contraste con la base más grande disponible.
+
+## 8. Base de materiales v3 (completa, para el software) y criterio de ocupación — 2026-12-24
+
+Supera las secciones 6 y 7. Archivo: `Base_materiales_propuesta.xlsx` (52
+materiales, 922 fórmulas, 0 errores), construido con
+`construir_base_materiales.py`.
+
+### 8.1 Qué cambia frente a la tabla actual (39 materiales)
+
+- Los 39 materiales actuales se revisaron uno por uno (no solo los 10 que
+  usan los 23 tipos): los demás sirven al módulo 1 (aula personalizada).
+- **Verificados con otra fuente** (mismo valor publicado): Revoque de cal y
+  arena (DK), Ladrillo visto pintado (V08), Hormigón pintado (DK), Hormigón
+  rústico (V08, DK), Hormigón rasado (Carrión), Placa de yeso 12 mm (DK).
+- **Corregidos o actualizados por mediana:** Alfombra de goma (el 0,03 en
+  2000 Hz parece error de transcripción; V08 da 0,10), Hormigón sin pintar,
+  Cielorraso 13 mm, Mármol o azulejo, Parquet sobre listones, Madera en
+  paneles, Butaca bien tapizada (ahora con unidad m² por butaca), Vidrio
+  (decisión del equipo).
+- **Duplicado:** «Hormigón normal» = «Hormigón sin pintar». Se propone
+  fusionarlos; mientras tanto tienen el mismo valor.
+- **Fuente única** (se conservan, marcados): alfombras de lana, cortinas,
+  espumas Fonac y Sonex, lanas de vidrio de 14 y 35 kg/m³, parquets,
+  revoque rugoso, yeso sobre metal desplegado, ladrillo sin pintar,
+  cielorraso 25 mm, madera aglomerada.
+- **Nuevos (13):** revoque liso pintado, revoque rugoso pintado, baldosa
+  cerámica, bloque de concreto sin acabado, cielo raso de fibra mineral,
+  vidrio de 4 mm, puerta de madera maciza, persiana vertical, superficie
+  dura (tablero), lana de vidrio 48 kg/m³ de 25 y 50 mm (fabricante
+  colombiano), pupitre de concha plástica y persona sentada.
+- **Marcas:** Durlock, Fonac y Sonex son productos argentinos y
+  estadounidenses; se conservan porque sus datos son de producto, y se
+  propone renombrar la placa de yeso sin marca.
+- **Valores mayores que 1:** se conservan como dato; se recomienda limitar a
+  1,00 en el cálculo (criterio de ISO 11654).
+
+### 8.2 Fuentes colombianas
+
+- **NTC 4595:2025** (ICONTEC, publicada por el MEN): no trae tabla de
+  coeficientes. Su numeral 8.4.8 (Tabla 21) fija el TR a 500, 1000 y 2000 Hz
+  **con media ocupación**: 0,6 s hasta 283 m³ y 0,7 s de 283 a 566 m³.
+- **Fiberglass Colombia** (ficha EDC-019, Serie 700): coeficientes medidos
+  (ASTM C423) de su lana de vidrio; se agregaron como materiales.
+- No se encontró una base colombiana oficial de coeficientes; las tesis
+  colombianas revisadas (Universidad de San Buenaventura) usan la tabla de
+  Carrión. Por eso se usan libros de texto y compilaciones internacionales,
+  que es la práctica normal: los coeficientes de superficies duras no
+  dependen del país.
+
+### 8.3 Hallazgo de criterio: la NTC 4595 se evalúa con media ocupación
+
+Hasta ahora el software y la tesis comparaban el TR del aula **vacía** con
+la NTC. La norma pide el TR **con media ocupación**. La BB93, en cambio, se
+evalúa con el aula amueblada y desocupada. Propuesta (requiere aprobación
+del equipo, porque cambia el criterio de evaluación, no las fórmulas):
+- NTC 4595: comparar la variante M (la mitad de los puestos con «Persona
+  sentada (estudiante) con su silla»).
+- BB93: comparar la variante P (aula vacía).
+- %ALCons: reportar ambas (vacía y media ocupación) e indicar cuál se usa.
+
+Valor por persona: V08 (público en sillas de madera, 1 persona por m²):
+0,16 0,24 0,56 0,69 0,81 0,78 m². Comprobación con otras dos fuentes: el
+promedio 500–2000 Hz (0,69 m²) queda entre el valor de ASA (0,55 m² por
+estudiante adulto) y el medido por Hodgson (1994) en aulas reales (de 0,4 a
+1,1 m² según la banda).
+
+### 8.4 Tabla completa de la base v3
+
+| # | Material propuesto | Nombre actual | Categoría | Unidad | 125 | 250 | 500 | 1000 | 2000 | 4000 | Fuentes | Acción |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | Revoque liso pintado | (nuevo) | Muros | α por m² | 0,020 | 0,020 | 0,020 | 0,030 | 0,040 | 0,045 | 6 | Agregar |
+| 2 | Revoque rugoso pintado | (nuevo) | Muros | α por m² | 0,030 | 0,030 | 0,035 | 0,045 | 0,040 | 0,055 | 4 | Agregar |
+| 3 | Revoque de cal y arena | Revoque de cal y arena | Muros | α por m² | 0,040 | 0,050 | 0,060 | 0,080 | 0,040 | 0,060 | 1 | Mantener (fuente identificada) |
+| 4 | Revoque rugoso | Revoque rugoso | Muros | α por m² | 0,030 | 0,030 | 0,060 | 0,080 | 0,040 | 0,060 | 1 | Mantener (fuente única) |
+| 5 | Yeso sobre metal desplegado | Yeso sobre metal desplegado | Muros | α por m² | 0,040 | 0,040 | 0,040 | 0,060 | 0,060 | 0,030 | 1 | Mantener (fuente única) |
+| 6 | Ladrillo visto pintado | Ladrillo visto pintado | Muros | α por m² | 0,010 | 0,010 | 0,020 | 0,020 | 0,020 | 0,020 | 1 | Mantener (verificado) |
+| 7 | Ladrillo visto sin pintar | Ladrillo visto sin pintar | Muros | α por m² | 0,020 | 0,020 | 0,030 | 0,040 | 0,050 | 0,050 | 1 | Mantener (fuente única) |
+| 8 | Bloque de concreto sin acabado | (nuevo) | Muros | α por m² | 0,050 | 0,050 | 0,050 | 0,080 | 0,140 | 0,200 | 1 | Agregar |
+| 9 | Hormigón pintado | Hormigón pintado | Muros/techo | α por m² | 0,010 | 0,010 | 0,010 | 0,020 | 0,020 | 0,020 | 1 | Mantener (verificado) |
+| 10 | Hormigón sin pintar | Hormigón sin pintar | Muros/techo | α por m² | 0,010 | 0,010 | 0,020 | 0,020 | 0,020 | 0,045 | 4 | Actualizar (mediana) |
+| 11 | Hormigón normal | Hormigón normal | Muros/techo | α por m² | 0,010 | 0,010 | 0,020 | 0,020 | 0,020 | 0,045 | 4 | Fusionar con «Hormigón sin pintar» (decisión pendiente) |
+| 12 | Hormigón rústico | Hormigón rústico | Muros/techo | α por m² | 0,020 | 0,030 | 0,030 | 0,030 | 0,040 | 0,070 | 3 | Mantener (verificado) |
+| 13 | Hormigón rasado o monolítico | Hormigón rasado o monolítico | Pisos | α por m² | 0,020 | 0,020 | 0,020 | 0,030 | 0,040 | 0,040 | 1 | Mantener (verificado) |
+| 14 | Cielorraso de placas de yeso 13 mm + espacio aire | Cielorraso de placas de yeso 13 mm + espacio aire | Techos | α por m² | 0,200 | 0,120 | 0,080 | 0,060 | 0,050 | 0,050 | 3 | Actualizar (mediana) |
+| 15 | Cielorraso de placas de yeso 25 mm + espacio aire | Cielorraso de placas de yeso 25 mm + espacio aire | Techos | α por m² | 0,100 | 0,080 | 0,050 | 0,050 | 0,040 | 0,040 | 1 | Mantener (fuente única) |
+| 16 | Placa de yeso (Durlock) 12 mm a 10 cm | Placa de yeso (Durlock) 12 mm a 10 cm | Muros/techo | α por m² | 0,290 | 0,100 | 0,050 | 0,040 | 0,070 | 0,090 | 1 | Mantener (verificado); renombrar sin marca (propuesta) |
+| 17 | Cielo raso de placas de fibra mineral | (nuevo) | Techos | α por m² | 0,490 | 0,530 | 0,530 | 0,750 | 0,920 | 0,990 | 1 | Agregar |
+| 18 | Baldosa cerámica | (nuevo) | Pisos | α por m² | 0,010 | 0,010 | 0,010 | 0,020 | 0,020 | 0,020 | 3 | Agregar |
+| 19 | Mármol o azulejo | Mármol o azulejo | Pisos/muros | α por m² | 0,010 | 0,010 | 0,010 | 0,020 | 0,020 | 0,020 | 3 | Actualizar (mediana) |
+| 20 | Parquet | Parquet | Pisos | α por m² | 0,040 | 0,040 | 0,070 | 0,060 | 0,070 | 0,070 | 1 | Mantener (verificado en orden de magnitud) |
+| 21 | Parquet de madera sobre contrapiso | Parquet de madera sobre contrapiso | Pisos | α por m² | 0,020 | 0,030 | 0,040 | 0,050 | 0,050 | 0,050 | 1 | Mantener (fuente única) |
+| 22 | Parquet sobre asfalto | Parquet sobre asfalto | Pisos | α por m² | 0,050 | 0,030 | 0,060 | 0,090 | 0,100 | 0,220 | 1 | Mantener (fuente única) |
+| 23 | Parquet sobre listones | Parquet sobre listones | Pisos | α por m² | 0,180 | 0,120 | 0,100 | 0,090 | 0,080 | 0,070 | 3 | Actualizar (mediana) |
+| 24 | Alfombra de goma 0,5 cm | Alfombra de goma 0,5 cm | Pisos | α por m² | 0,040 | 0,040 | 0,080 | 0,120 | 0,100 | 0,100 | 1 | Corregir 2000 Hz |
+| 25 | Alfombra de lana 1,2 kg/m² | Alfombra de lana 1,2 kg/m² | Pisos | α por m² | 0,100 | 0,160 | 0,110 | 0,300 | 0,500 | 0,470 | 1 | Mantener (fuente única) |
+| 26 | Alfombra de lana 2,3 kg/m² | Alfombra de lana 2,3 kg/m² | Pisos | α por m² | 0,170 | 0,180 | 0,210 | 0,500 | 0,630 | 0,830 | 1 | Mantener (fuente única) |
+| 27 | Vidrio | Vidrio | Aberturas | α por m² | 0,100 | 0,050 | 0,040 | 0,030 | 0,030 | 0,030 | 1 | Actualizar (decisión del equipo) |
+| 28 | Vidrio de 4 mm | (nuevo) | Aberturas | α por m² | 0,300 | 0,200 | 0,100 | 0,070 | 0,050 | 0,020 | 1 | Agregar (opción para el módulo 1) |
+| 29 | Ventana abierta | Ventana abierta | Aberturas | α por m² | 1,000 | 1,000 | 1,000 | 1,000 | 1,000 | 1,000 | 1 | Mantener (definición) |
+| 30 | Puerta de madera maciza | (nuevo) | Aberturas | α por m² | 0,140 | 0,100 | 0,060 | 0,080 | 0,100 | 0,100 | 1 | Agregar |
+| 31 | Persiana vertical semiabierta | (nuevo) | Aberturas | α por m² | 0,030 | 0,090 | 0,240 | 0,460 | 0,790 | 0,760 | 1 | Agregar |
+| 32 | Superficie dura (tablero) | (nuevo) | Objetos adheridos | α por m² | 0,015 | 0,015 | 0,020 | 0,025 | 0,030 | 0,035 | 2 | Agregar |
+| 33 | Madera en paneles (a 5 cm de la pared) | Madera en paneles (a 5 cm de la pared) | Revestimientos | α por m² | 0,285 | 0,240 | 0,210 | 0,160 | 0,125 | 0,085 | 2 | Actualizar (mediana) |
+| 34 | Madera aglomerada en panel | Madera aglomerada en panel | Revestimientos | α por m² | 0,470 | 0,520 | 0,500 | 0,550 | 0,580 | 0,600 | 1 | Mantener (fuente única); aclarar descripción |
+| 35 | Madera compensada sin cámara | Madera compensada sin cámara | Mobiliario | Se conserva | 0,050 | 0,060 | 0,060 | 0,100 | 0,100 | 0,100 | 1 | Mantener (decisión del equipo) |
+| 36 | Lana de vidrio (fieltro 14 kg/m³) 25 mm | Lana de vidrio (fieltro 14 kg/m³) 25 mm | Absorbentes | α por m² | 0,150 | 0,250 | 0,400 | 0,500 | 0,650 | 0,700 | 1 | Mantener (fuente única) |
+| 37 | Lana de vidrio (fieltro 14 kg/m³) 50 mm | Lana de vidrio (fieltro 14 kg/m³) 50 mm | Absorbentes | α por m² | 0,250 | 0,450 | 0,700 | 0,800 | 0,850 | 0,850 | 1 | Mantener (fuente única) |
+| 38 | Lana de vidrio (panel 35 kg/m³) 25 mm | Lana de vidrio (panel 35 kg/m³) 25 mm | Absorbentes | α por m² | 0,200 | 0,400 | 0,800 | 0,900 | 1,000 | 1,000 | 1 | Mantener (fuente única) |
+| 39 | Lana de vidrio (panel 35 kg/m³) 50 mm | Lana de vidrio (panel 35 kg/m³) 50 mm | Absorbentes | α por m² | 0,300 | 0,750 | 1,000 | 1,000 | 1,000 | 1,000 | 1 | Mantener (fuente única) |
+| 40 | Lana de vidrio 48 kg/m³ 25 mm (fabricante colombiano) | (nuevo) | Absorbentes | α por m² | 0,060 | 0,250 | 0,620 | 0,910 | 0,990 | 0,980 | 1 | Agregar |
+| 41 | Lana de vidrio 48 kg/m³ 50 mm (fabricante colombiano) | (nuevo) | Absorbentes | α por m² | 0,180 | 0,710 | 1,120 | 1,120 | 1,030 | 1,020 | 1 | Agregar |
+| 42 | Espuma de poliuretano (Fonac) 35 mm | Espuma de poliuretano (Fonac) 35 mm | Absorbentes | α por m² | 0,110 | 0,140 | 0,360 | 0,820 | 0,900 | 0,970 | 1 | Mantener (fuente única) |
+| 43 | Espuma de poliuretano (Fonac) 50 mm | Espuma de poliuretano (Fonac) 50 mm | Absorbentes | α por m² | 0,150 | 0,250 | 0,500 | 0,940 | 0,920 | 0,990 | 1 | Mantener (fuente única) |
+| 44 | Espuma de poliuretano (Fonac) 75 mm | Espuma de poliuretano (Fonac) 75 mm | Absorbentes | α por m² | 0,170 | 0,440 | 0,990 | 1,030 | 1,000 | 0,990 | 1 | Mantener (fuente única) |
+| 45 | Espuma de poliuretano (Sonex) 35 mm | Espuma de poliuretano (Sonex) 35 mm | Absorbentes | α por m² | 0,060 | 0,200 | 0,450 | 0,710 | 0,950 | 0,890 | 1 | Mantener (fuente única) |
+| 46 | Espuma de poliuretano (Sonex) 50 mm | Espuma de poliuretano (Sonex) 50 mm | Absorbentes | α por m² | 0,070 | 0,320 | 0,720 | 0,880 | 0,970 | 1,010 | 1 | Mantener (fuente única) |
+| 47 | Espuma de poliuretano (Sonex) 75 mm | Espuma de poliuretano (Sonex) 75 mm | Absorbentes | α por m² | 0,130 | 0,530 | 0,900 | 1,070 | 1,070 | 1,070 | 1 | Mantener (fuente única) |
+| 48 | Cortina 338 g/m² | Cortina 338 g/m² | Textiles | α por m² | 0,030 | 0,040 | 0,110 | 0,170 | 0,240 | 0,350 | 1 | Mantener (fuente única; coherente con OLS) |
+| 49 | Cortina 475 g/m² fruncida al 50% | Cortina 475 g/m² fruncida al 50% | Textiles | α por m² | 0,070 | 0,310 | 0,490 | 0,750 | 0,700 | 0,600 | 1 | Mantener (fuente única) |
+| 50 | Pupitre de concha plástica | (nuevo) | Mobiliario (por unidad) | m² por unidad | 0,030 | 0,040 | 0,050 | 0,060 | 0,060 | 0,060 | 3 | Agregar |
+| 51 | Butaca bien tapizada | Butaca bien tapizada | Mobiliario (por unidad) | m² por unidad | 0,245 | 0,330 | 0,400 | 0,440 | 0,420 | 0,400 | 3 | Actualizar (mediana) y declarar unidad |
+| 52 | Persona sentada (estudiante) con su silla | (nuevo) | Ocupantes (por unidad) | m² por unidad | 0,160 | 0,240 | 0,560 | 0,690 | 0,810 | 0,780 | 1 | Agregar (para el cálculo con ocupación de la NTC 4595) |
+
+### 8.5 Resultados de los 23 tipos con la base v3
+
+P = aula amueblada vacía (pupitre por mediana); I = límite inferior (silla
+ensayada); S = límite superior (mobiliario 5 % del piso); M = media
+ocupación (NTC 4595). Detalle por banda en `modelo_materiales_propuesto.csv`.
+
+| Tipo | V (m³) | Límite NTC (s) | Tr MID estudio 2020 | Tr MID software actual | Tr MID P (vacío) | Tr MID I | Tr MID S | Tr MID M (media ocupación) | NTC 4595 (con M) | BB93 (con P) | %ALCons P | %ALCons M | Nivel P | Nivel M |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | 214,14 | 0,6 | 1,81 | 1,22 | 2,18 | 2,34 | 2,11 | 1,20 | No cumple | No cumple | 4,53 | 1,19 | Buena | Excelente |
+| 2 | 141,80 | 0,6 | 1,97 | 1,11 | 3,04 | 3,42 | 2,67 | 1,36 | No cumple | No cumple | 12,25 | 2,18 | Pobre | Buena |
+| 3 | 205,30 | 0,6 | 1,95 | 1,12 | 2,66 | 2,95 | 2,59 | 1,27 | No cumple | No cumple | 6,85 | 1,36 | Regular | Excelente |
+| 4 | 201,05 | 0,6 | 1,55 | 1,04 | 2,78 | 3,10 | 2,54 | 1,28 | No cumple | No cumple | 8,23 | 1,45 | Regular | Buena |
+| 5 | 90,44 | 0,6 | 1,29 | 0,76 | 2,28 | 2,62 | 2,32 | 0,93 | No cumple | No cumple | 11,74 | 1,64 | Pobre | Buena |
+| 6 | 92,34 | 0,6 | 1,32 | 0,87 | 2,40 | 2,69 | 2,31 | 1,09 | No cumple | No cumple | 12,88 | 2,25 | Pobre | Buena |
+| 7 | 120,10 | 0,6 | 1,66 | 1,06 | 2,65 | 2,92 | 2,41 | 1,31 | No cumple | No cumple | 12,41 | 2,57 | Pobre | Buena |
+| 8 | 163,58 | 0,6 | 2,15 | 1,42 | 4,41 | 5,02 | 3,89 | 1,97 | No cumple | No cumple | 18,29 | 3,63 | Pobre | Buena |
+| 9 | 205,30 | 0,6 | 2,26 | 1,65 | 3,37 | 3,63 | 2,93 | 1,92 | No cumple | No cumple | 9,63 | 2,95 | Regular | Buena |
+| 10 | 219,09 | 0,6 | 1,62 | 1,53 | 3,23 | 3,44 | 2,65 | 1,92 | No cumple | No cumple | 10,22 | 3,14 | Regular | Buena |
+| 11 | 171,31 | 0,6 | 1,43 | 1,07 | 2,74 | 3,03 | 2,46 | 1,30 | No cumple | No cumple | 9,40 | 1,76 | Regular | Buena |
+| 12 | 89,09 | 0,6 | 1,28 | 0,66 | 2,14 | 2,51 | 2,29 | 0,81 | No cumple | No cumple | 10,52 | 1,23 | Regular | Excelente |
+| 13 | 127,27 | 0,6 | 1,47 | 0,87 | 2,71 | 3,13 | 2,86 | 1,10 | No cumple | No cumple | 11,16 | 1,58 | Regular | Buena |
+| 14 | 154,37 | 0,6 | 2,12 | 1,05 | 3,00 | 3,44 | 3,02 | 1,28 | No cumple | No cumple | 10,17 | 1,72 | Regular | Buena |
+| 15 | 128,11 | 0,6 | 1,92 | 1,36 | 4,16 | 4,72 | 3,67 | 1,86 | No cumple | No cumple | 19,65 | 4,00 | Pobre | Buena |
+| 16 | 151,11 | 0,6 | 2,11 | 1,52 | 4,35 | 4,84 | 3,75 | 2,07 | No cumple | No cumple | 19,60 | 4,37 | Pobre | Buena |
+| 17 | 180,62 | 0,6 | 1,49 | 1,49 | 3,04 | 3,22 | 2,48 | 1,84 | No cumple | No cumple | 10,94 | 3,51 | Regular | Buena |
+| 18 | 100,14 | 0,6 | 1,34 | 1,06 | 2,65 | 2,91 | 2,43 | 1,31 | No cumple | No cumple | 14,24 | 3,02 | Pobre | Buena |
+| 19 | 117,23 | 0,6 | 1,39 | 1,03 | 2,65 | 2,93 | 2,46 | 1,30 | No cumple | No cumple | 12,35 | 2,53 | Pobre | Buena |
+| 20 | 152,83 | 0,6 | 1,55 | 1,12 | 2,80 | 3,08 | 2,53 | 1,36 | No cumple | No cumple | 11,05 | 2,18 | Regular | Buena |
+| 21 | 126,11 | 0,6 | 1,35 | 1,09 | 2,70 | 2,96 | 2,42 | 1,36 | No cumple | No cumple | 12,26 | 2,62 | Pobre | Buena |
+| 22 | 127,01 | 0,6 | 1,48 | 1,13 | 2,72 | 2,98 | 2,42 | 1,37 | No cumple | No cumple | 12,56 | 2,66 | Pobre | Buena |
+| 23 | 91,44 | 0,6 | 1,35 | 1,17 | 2,62 | 2,83 | 2,30 | 1,48 | No cumple | No cumple | 15,91 | 4,38 | Pobre | Buena |
+
+Resumen:
+- Vacía (P): Tr MID 2,14–4,41 s; %ALCons 4,53–19,65 %; ningún tipo cumple
+  la BB93.
+- Media ocupación (M): Tr MID 0,81–2,07 s (promedio 1,42 s); %ALCons
+  1,19–4,38 % (3 Excelente, 20 Buena); **ningún tipo cumple la NTC 4595**
+  (límite 0,6 s), aunque el más cercano queda en 0,81 s.
+
+### 8.6 Advertencia de calibración
+
+Hodgson (1994) midió en aulas reales sin tratamiento un coeficiente medio
+global de 0,09, mientras que el modelo P da 0,04–0,06 para superficies duras
+y mobiliario. Esto sugiere que las aulas reales absorben algo más que la
+suma de coeficientes tabulados (rendijas, luminarias, equipos, objetos) y
+que el modelo podría sobrestimar el TR del aula vacía. Solo una medición
+ISO 3382-2 lo confirmaría; se declara como limitación.
