@@ -90,6 +90,20 @@ punto, y correr `python -m unittest discover -s tests -v` después de cada uno.
   13–24 %. Su TR no es reproducible con lo publicado. Nuestro dato más
   sensible: el tipo de silla (46–73 % de la absorción a 2000 Hz).
 
+### Validación de coeficientes (nuevo, 2026-12-24) — DECISIÓN PENDIENTE
+
+- `docs/02_Modelo_Acustico_y_Datos/VALIDACION_COEFICIENTES.md`. Paredes, piso
+  y techo respaldados por fuentes; vidrio con forma dudosa (impacto bajo);
+  **sillas: punto crítico**. Con sillas comunes (ensayo ISO 354) el Tr MID
+  pasa de 0,66–1,65 s a 1,24–3,34 s y ningún tipo cumple BB93.
+- Acción del equipo: identificar la silla real del Bloque H (foto, material,
+  cojín). Sin eso no se cierran resultados del capítulo 8.
+- Para Claude Code, cuando el equipo decida (no antes): añadir a
+  `Datos/coefs_absorcion.xlsx` las columnas «Fuente» y «Unidad», cambiar
+  «Vidrio» por el valor citado, agregar la silla real con su fuente y
+  regenerar la hoja de referencia. Las pruebas de datos deben verificar que
+  todo material usado tenga fuente y unidad.
+
 ### Prueba de usabilidad
 
 - Protocolo y formatos en `docs/05_Calidad_y_Validacion/usabilidad/`

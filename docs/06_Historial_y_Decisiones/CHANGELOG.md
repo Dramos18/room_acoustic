@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-24 (5) — Validación de coeficientes contra fuentes (sin cambios de código)
+
+- Nuevo `docs/02_Modelo_Acustico_y_Datos/VALIDACION_COEFICIENTES.md`: 10
+  materiales comparados con Carrión (1998), base de pyroomacoustics y un
+  ensayo ISO 354 de sillas; sensibilidad de los 23 tipos al tipo de silla.
+- `CONTRASTE_ESTUDIO_2020.md`: aclarado que las dimensiones del estudio sí
+  se midieron en sitio; el TR fue calculado.
+
 ## 2026-12-24 (4) — Contraste con el estudio de 2020 (sin cambios de código)
 
 - Nuevo `docs/05_Calidad_y_Validacion/verificacion/CONTRASTE_ESTUDIO_2020.md`

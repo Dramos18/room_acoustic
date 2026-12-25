@@ -48,9 +48,12 @@ tabla de coeficientes) y p. 39 (fórmulas de Peutz).
    menos, nuestro TR sube y se acerca al del estudio. Es el dato de entrada
    que más pesa y el primero a confirmar.
 5. **Quién tiene la razón sobre el aula real:** ninguno de los dos cálculos
-   la demuestra. El estudio llama «medición» a lo que es un cálculo
-   (sección 9.1); sin medición in situ (ISO 3382-2) no hay valor real con
-   qué comparar. Lo que sí se puede afirmar: en la fórmula, el software es
+   la demuestra. Las dimensiones, áreas y número de sillas del estudio sí se
+   midieron en sitio (datos reales, que el software reutiliza); el TR, en
+   cambio, se calculó con Sabine y Eyring (sección 9.1), no se midió. Sin
+   medición acústica in situ (ISO 3382-2) no hay TR real con qué comparar.
+   La diferencia de TR se explica sobre todo por la absorción asignada a
+   las sillas (ver `docs/02_Modelo_Acustico_y_Datos/VALIDACION_COEFICIENTES.md`). Lo que sí se puede afirmar: en la fórmula, el software es
    correcto y el estudio no; en los datos de entrada, el software es
    trazable y el estudio no lo es.
 
