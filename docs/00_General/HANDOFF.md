@@ -104,6 +104,10 @@ punto, y correr `python -m unittest discover -s tests -v` después de cada uno.
   regenerar la hoja de referencia. Las pruebas de datos deben verificar que
   todo material usado tenga fuente y unidad.
 
+### PENDIENTE DE SOFTWARE: portar el prototipo de interfaz (marcado 2026-12-24, NO implementado)
+
+Referencia: `docs/04_Interfaz_y_Recursos/prototipo/index.html` (botón «Mapa Qt» → «Ver tabla completa» → «Copiar como texto» da la tabla control → objectName → archivo → QSS). Controles NUEVOS: `spinOcupacion`, `labelDatosCalculados`, `botonLimpiar`, `spinOcupacionBD`, `distanciaBD`, `botonEditarEnM1`, `tabCondicion`, `frameVeredicto`, `barraNivelAlcons`, `frameGlosario`, `labelAviso`, `DialogoConfirmacion`, `lineBuscarMaterial`, `tablaMateriales`. Cambios: `coeficienteMedio` del Módulo 1 a solo lectura; escala de `inteligibilidadHabla.ui` según D-019; recurso nuevo `base-de-datos.png`. Hacer después de los puntos de materiales de abajo.
+
 ### PENDIENTE DE SOFTWARE: materiales con fuente (marcado 2026-12-24, NO implementado)
 
 Fuente de verdad: `docs/02_Modelo_Acustico_y_Datos/Base_materiales_propuesta.xlsx`

@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-24 (13) — Prototipo HTML navegable de la interfaz mejorada (sin cambios de código)
+
+- Nuevo `docs/04_Interfaz_y_Recursos/prototipo/`: `index.html` (generado), `template.html`, `engine.js`, `data.json`, `icons.json`, `build.py` (`python3 build.py` regenera `index.html`; rutas en `/tmp/ra/proto/`, ajustar si se ejecuta desde el repo).
+- Pantallas: Inicio, selección de módulos, Módulo 1 (con ocupación NTC y coeficiente medio calculado), Módulo 2, Módulo 3 (23 tipos corregidos y base v3), resultados RT (vacía/media ocupación, veredicto NTC y BB93, %ALCons), resultados IH, Ayuda (8 secciones, tabla de 53 materiales) y reporte PDF de 4 páginas.
+- `engine.js` verificado contra `modelo_materiales_propuesto.csv` (23 tipos, 50 %): diferencia máxima 0,005 (redondeo).
+- Modo «Mapa Qt»: cada control indica clase PySide6, objectName (existente o NUEVO), archivo `.ui` y helper QSS. Es la guía para portar la interfaz.
+- POR VALIDAR: revisión visual del usuario; nada de esto toca el software todavía.
+
 ## 2026-12-24 (12) — D-023 aprobada y base del PTB guardada como anexo (sin cambios de código)
 
 - DECISIONS.md: D-023 (base de materiales v3 y condición de evaluación por
