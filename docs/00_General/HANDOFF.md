@@ -106,8 +106,10 @@ punto, y correr `python -m unittest discover -s tests -v` después de cada uno.
 
 ### PENDIENTE DE SOFTWARE: materiales con fuente (marcado 2026-12-24, NO implementado)
 
-Fuente de verdad: `docs/02_Modelo_Acustico_y_Datos/VALIDACION_COEFICIENTES.md`,
-sección 6 (tabla de materiales, fuentes y resultados). Reemplaza lo marcado
+Fuente de verdad: `docs/02_Modelo_Acustico_y_Datos/Base_materiales_propuesta.xlsx`
+(hoja Propuesta) y `VALIDACION_COEFICIENTES.md`, sección 7 (fuentes, método
+y resultados). Decisiones del 2026-12-24: ventanas abiertas según el Anexo 3,
+sin rejilla en puertas, mesa del docente sin cambio, vidrio V08. Reemplaza lo marcado
 antes en «Validación de coeficientes» y «Estudio fotográfico».
 Para Claude Code, cuando Daniel lo apruebe:
 1. `Datos/coefs_absorcion.xlsx`: agregar columnas «Fuente» y «Unidad»
@@ -121,9 +123,9 @@ Para Claude Code, cuando Daniel lo apruebe:
    (buscar referencias antes; regla de trazabilidad), quitar la ventana
    frontal de 6,2475 m² en los tipos 2, 4–8, 10–13 y 15–23 y la trasera del
    tipo 15, y poner «Ventana abierta» en la frontal de los tipos 1, 3, 9 y 14.
-3. Decidir con el equipo la variante de mobiliario (recomendada: A como
-   principal y B como sensibilidad; B requiere una opción de cálculo
-   «mobiliario = 5 % del piso»).
+3. Mobiliario: usar «Pupitre de concha plástica» (m² por unidad) con los
+   valores de la hoja Propuesta; las variantes I y S son solo de
+   sensibilidad para el capítulo 8 (no se implementan en la interfaz).
 4. Pruebas: todo material usado debe tener fuente y unidad; resultados
    contra `modelo_materiales_propuesto.csv` (tolerancia 0,01 s).
 5. Pendiente manual del equipo: descargar la base del PTB y contrastar cada

@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-24 (8) — Base de materiales propuesta v2 (sin cambios de código)
+
+- Nuevo `Base_materiales_propuesta.xlsx` y `construir_base_materiales.py`:
+  9 fuentes catalogadas, valores por fuente y propuesta por mediana.
+- `modelo_materiales_propuesto.py` lee la base propuesta; variantes P/I/S.
+- `VALIDACION_COEFICIENTES.md` sección 7 (supera la sección 6).
+
 ## 2026-12-24 (7) — Tabla de materiales con fuentes y modelo propuesto (sin cambios de código)
 
 - `VALIDACION_COEFICIENTES.md` sección 6: materiales descritos según fotos,

@@ -113,7 +113,7 @@ Ver `docs/05_Calidad_y_Validacion/verificacion/ESTUDIO_FOTOGRAFICO_2020.md`.
 - Fuente primaria de «Revoque de cal y arena» (la compilación FADU no la
   declara).
 
-## 6. Tabla de materiales propuesta (fuente de verdad del proyecto) — 2026-12-24
+## 6. Tabla de materiales propuesta, versión 1 (una fuente por material) — 2026-12-24 — SUPERADA por la sección 7
 
 Criterio: cada material se describe por lo que se ve en las aulas (fotos
 del Anexo 5 del estudio de 2020) y su coeficiente se toma de una fuente
@@ -224,3 +224,106 @@ Debe verificarse en sitio qué ventanas permanecen abiertas en uso normal.
 | Ventanas | Anexo 3 | Anexo 3, corrigiendo errores de transcripción del software | Ver ESTUDIO_FOTOGRAFICO_2020.md |
 | Resultado TR | Tr MID 1,28–2,26 s | 2,35–4,99 s (A) / 2,12–3,88 s (B) | Coeficientes y mobiliario |
 | Resultado %ALCons | 13–24 % (por el error de Dc) | 4,45–25,61 % (A) / 3,90–16,58 % (B) | Dc corregido y TR distinto |
+
+## 7. Base de materiales propuesta, versión 2 (mediana de fuentes citadas) — 2026-12-24
+
+Reemplaza la tabla de la sección 6 (que usaba una sola fuente por
+material). Archivo: `Base_materiales_propuesta.xlsx` (hojas Propuesta,
+Valores_por_fuente, Fuentes, Léeme), construido con
+`construir_base_materiales.py`; 305 fórmulas, 0 errores.
+
+Fuentes usadas (detalle y enlaces en la hoja Fuentes):
+- V08: Vorländer, Auralization (Springer, 2008), anexo de absorción. Se
+  confirmó en el código de pyroomacoustics v0.11.1 que su base de
+  materiales procede de ese anexo.
+- C98: Carrión, Diseño acústico de espacios arquitectónicos (UPC, 1998).
+- DK: tabla de absorción de DataKustik / akustik.ua.
+- SEN: tabla clásica de Sengpiel.
+- OLS: Olson, Music, Physics and Engineering (1967), vía SFU.
+- SP17: ensayo ISO 354 de silla (SP Suecia, 2017).
+- ASA: Classroom Acoustics for Architects (mobiliario ≈ 5 % del piso).
+- FADU: tabla actual del software (secundaria, sin fuente primaria).
+- PTB: base del instituto alemán de metrología (más de 2000 registros):
+  **pendiente**, descarga bloqueada desde el entorno de trabajo.
+
+Método: para cada material real se reúnen todos los valores publicados
+que describen el mismo tipo de superficie; la propuesta es la mediana por
+banda (fórmula en la hoja Propuesta). Los duplicados exactos de otra
+fuente no se cuentan dos veces. Vidrio, ventana abierta y mesa del docente
+se fijan por decisión del equipo (2026-12-24).
+
+### 7.1 Valores propuestos
+
+| Material propuesto | Nombre actual en el software | Unidad | 125 | 250 | 500 | 1000 | 2000 | 4000 | Fuentes en la mediana | Criterio |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Revoque liso pintado | Revoque de cal y arena | α por m² | 0,020 | 0,020 | 0,020 | 0,030 | 0,040 | 0,045 | 6 | Mediana por banda de las fuentes marcadas «Sí» |
+| Revoque rugoso pintado | Revoque rugoso | α por m² | 0,030 | 0,030 | 0,035 | 0,045 | 0,040 | 0,055 | 4 | Mediana por banda de las fuentes marcadas «Sí» |
+| Baldosa cerámica | Hormigón rasado o monolítico | α por m² | 0,010 | 0,010 | 0,010 | 0,020 | 0,020 | 0,020 | 3 | Mediana por banda de las fuentes marcadas «Sí» |
+| Losa de concreto a la vista (rugosa) | Hormigón rústico | α por m² | 0,020 | 0,030 | 0,030 | 0,030 | 0,040 | 0,070 | 3 | Mediana por banda de las fuentes marcadas «Sí» |
+| Losa de concreto liso sin pintar | Hormigón Normal | α por m² | 0,010 | 0,010 | 0,020 | 0,020 | 0,020 | 0,045 | 4 | Mediana por banda de las fuentes marcadas «Sí» |
+| Cielorraso de placas de yeso con cámara de aire | Cielorraso de placas de yeso 13 mm + espacio aire | α por m² | 0,200 | 0,120 | 0,080 | 0,060 | 0,050 | 0,050 | 3 | Mediana por banda de las fuentes marcadas «Sí» |
+| Vidrio de ventana | Vidrio | α por m² | 0,100 | 0,050 | 0,040 | 0,030 | 0,030 | 0,030 | 1 | Valor fijado por decisión del equipo (2026-12-24) |
+| Superficie dura (tablero) | Parquet de madera sobre contrapiso | α por m² | 0,015 | 0,015 | 0,020 | 0,025 | 0,030 | 0,035 | 2 | Mediana por banda de las fuentes marcadas «Sí» |
+| Pupitre de concha plástica | Butaca bien tapizada | m² por unidad | 0,030 | 0,040 | 0,050 | 0,060 | 0,060 | 0,060 | 3 | Mediana por banda de las fuentes marcadas «Sí» |
+| Ventana abierta | Ventana abierta | α por m² | 1,000 | 1,000 | 1,000 | 1,000 | 1,000 | 1,000 | 1 | Valor fijado por decisión del equipo (2026-12-24) |
+| Mesa del docente | Madera compensada sin cámara | Se conserva | 0,050 | 0,060 | 0,060 | 0,100 | 0,100 | 0,100 | 1 | Valor fijado por decisión del equipo (2026-12-24) |
+
+### 7.2 Resultados de los 23 tipos con la base propuesta
+
+Variantes de mobiliario: **P** principal (pupitre, mediana de 3 fuentes),
+**I** inferior (silla ensayada ISO 354, sin paleta), **S** superior
+(mobiliario = 5 % del piso, ASA). Incluye ventanas abiertas (tipos 1, 3, 9 y
+14), ventanas corregidas según el Anexo 3 y D-022. Datos completos por banda
+en `modelo_materiales_propuesto.csv`.
+
+| Tipo | V (m³) | Tr MID estudio 2020 | Tr MID software actual corregido | Tr MID P | Tr MID I | Tr MID S | TR 2000 Hz P | %ALCons actual | %ALCons P | %ALCons I | %ALCons S | Nivel P | NTC 4595 P | BB93 P |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | 214,14 | 1,81 | 1,22 | 2,18 | 2,34 | 2,11 | 2,08 | 1,50 | 4,53 | 5,02 | 4,37 | Buena | No cumple | No cumple |
+| 2 | 141,80 | 1,97 | 1,11 | 3,04 | 3,42 | 2,67 | 2,78 | 1,73 | 12,25 | 14,26 | 9,92 | Pobre | No cumple | No cumple |
+| 3 | 205,30 | 1,95 | 1,12 | 2,66 | 2,95 | 2,59 | 2,50 | 1,34 | 6,85 | 7,89 | 6,73 | Regular | No cumple | No cumple |
+| 4 | 201,05 | 1,55 | 1,04 | 2,78 | 3,10 | 2,54 | 2,71 | 1,17 | 8,23 | 9,62 | 7,09 | Regular | No cumple | No cumple |
+| 5 | 90,44 | 1,29 | 0,76 | 2,28 | 2,62 | 2,32 | 2,17 | 1,38 | 11,74 | 14,16 | 12,55 | Pobre | No cumple | No cumple |
+| 6 | 92,34 | 1,32 | 0,87 | 2,40 | 2,69 | 2,31 | 2,30 | 1,75 | 12,88 | 15,13 | 12,38 | Pobre | No cumple | No cumple |
+| 7 | 120,10 | 1,66 | 1,06 | 2,65 | 2,92 | 2,41 | 2,57 | 1,98 | 12,41 | 14,25 | 10,54 | Pobre | No cumple | No cumple |
+| 8 | 163,58 | 2,15 | 1,42 | 4,41 | 5,02 | 3,89 | 3,65 | 2,78 | 18,29 | 21,11 | 15,43 | Pobre | No cumple | No cumple |
+| 9 | 205,30 | 2,26 | 1,65 | 3,37 | 3,63 | 2,93 | 2,96 | 3,07 | 9,63 | 10,56 | 7,70 | Regular | No cumple | No cumple |
+| 10 | 219,09 | 1,62 | 1,53 | 3,23 | 3,44 | 2,65 | 3,15 | 2,39 | 10,22 | 11,20 | 7,07 | Regular | No cumple | No cumple |
+| 11 | 171,31 | 1,43 | 1,07 | 2,74 | 3,03 | 2,46 | 2,68 | 1,44 | 9,40 | 10,86 | 7,82 | Regular | No cumple | No cumple |
+| 12 | 89,09 | 1,28 | 0,66 | 2,14 | 2,51 | 2,29 | 2,04 | 1,05 | 10,52 | 13,05 | 12,44 | Regular | No cumple | No cumple |
+| 13 | 127,27 | 1,47 | 0,87 | 2,71 | 3,13 | 2,86 | 2,51 | 1,31 | 11,16 | 13,49 | 12,90 | Regular | No cumple | No cumple |
+| 14 | 154,37 | 2,12 | 1,05 | 3,00 | 3,44 | 3,02 | 2,64 | 1,58 | 10,17 | 11,98 | 10,67 | Regular | No cumple | No cumple |
+| 15 | 128,11 | 1,92 | 1,36 | 4,16 | 4,72 | 3,67 | 3,34 | 3,20 | 19,65 | 22,47 | 16,71 | Pobre | No cumple | No cumple |
+| 16 | 151,11 | 2,11 | 1,52 | 4,35 | 4,84 | 3,75 | 3,63 | 3,34 | 19,60 | 22,17 | 15,77 | Pobre | No cumple | No cumple |
+| 17 | 180,62 | 1,49 | 1,49 | 3,04 | 3,22 | 2,48 | 2,96 | 2,74 | 10,94 | 11,89 | 7,44 | Regular | No cumple | No cumple |
+| 18 | 100,14 | 1,34 | 1,06 | 2,65 | 2,91 | 2,43 | 2,52 | 2,45 | 14,24 | 16,19 | 12,38 | Pobre | No cumple | No cumple |
+| 19 | 117,23 | 1,39 | 1,03 | 2,65 | 2,93 | 2,46 | 2,54 | 1,97 | 12,35 | 14,20 | 10,94 | Pobre | No cumple | No cumple |
+| 20 | 152,83 | 1,55 | 1,12 | 2,80 | 3,08 | 2,53 | 2,74 | 1,73 | 11,05 | 12,69 | 9,26 | Regular | No cumple | No cumple |
+| 21 | 126,11 | 1,35 | 1,09 | 2,70 | 2,96 | 2,42 | 2,62 | 2,01 | 12,26 | 14,01 | 10,17 | Pobre | No cumple | No cumple |
+| 22 | 127,01 | 1,48 | 1,13 | 2,72 | 2,98 | 2,42 | 2,66 | 2,10 | 12,56 | 14,29 | 10,23 | Pobre | No cumple | No cumple |
+| 23 | 91,44 | 1,35 | 1,17 | 2,62 | 2,83 | 2,30 | 2,54 | 3,12 | 15,91 | 24,14 | 12,59 | Pobre | No cumple | No cumple |
+
+Resumen:
+- P (principal): Tr MID 2,14–4,41 s (promedio 2,93 s); %ALCons 4,53–19,65 %
+  (1 Buena, 10 Regular, 12 Pobre).
+- I (inferior): Tr MID 2,34–5,02 s (promedio 3,25 s); %ALCons 5,02–24,14 %.
+- S (superior): Tr MID 2,11–3,89 s (promedio 2,67 s); %ALCons 4,37–16,71 %.
+- Ningún tipo cumple la NTC 4595:2025 ni la BB93 en ninguna variante.
+- Frente al estudio de 2020 (Tr MID 1,28–2,26 s), el TR es mayor; frente
+  al software actual corregido (0,66–1,65 s), mucho mayor. La diferencia
+  principal viene de las sillas (pupitres plásticos, no butacas) y de usar
+  coeficientes publicados para superficies duras.
+
+### 7.3 Inconsistencias y decisiones abiertas
+
+- **Vidrio:** las fuentes no coinciden en graves (V08 ventana 0,10 a
+  125 Hz; DK vidrio de 4 mm 0,30; Sengpiel ventana 0,35; FADU 0,03). Se
+  mantuvo V08 por decisión del equipo. Si se adoptara DK 4 mm, el TR bajaría
+  algo en 125–500 Hz.
+- **Independencia de fuentes:** V08 y DK coinciden exactamente en varios
+  materiales (concreto, baldosa); pueden compartir el mismo origen. La
+  mediana no las trata como duplicadas porque son publicaciones distintas,
+  pero queda señalado.
+- **Pupitre:** ninguna fuente ensaya el pupitre con paleta; la mediana
+  combina silla plástica, silla de madera y una silla ensayada.
+- **Tablero:** solo 2 fuentes, ambas genéricas (superficie dura).
+- **PTB:** falta el contraste con la base más grande disponible.
