@@ -17,10 +17,16 @@ punto, y correr `python -m unittest discover -s tests -v` después de cada uno.
    `Hormigón normal`. Corregir el nombre en los datos. Resultado esperado en
    2000 Hz (Sabine): tipo 8 1,49→1,42 s; 9 1,78→1,67 s; 14 1,08→1,04 s;
    15 1,42→1,35 s; 16 1,58→1,50 s.
-2. **Material del tipo 17.** `Escritorios de madera y metal` no existe en la
-   tabla de coeficientes. **Decisión del equipo:** adoptar un material con
-   datos publicados (y citarlo) o agregar la fila con su fuente. Sin esto, el
-   tipo 17 queda sin resultado (la hoja de referencia lo deja en blanco).
+2. **Material del tipo 17 — DECIDIDO 2026-12-24.** El estudio base
+   (Rodríguez y Jimeno, 2020, anexo de aulas) solo registra «20 sillas» para
+   el aula 411, igual que para los demás tipos, sin material ni escritorios.
+   «Escritorios de madera y metal» se introdujo al armar `salones.py` y no
+   existe en la tabla de coeficientes. Decisión: usar `Butaca bien tapizada`
+   (el mismo material de los otros 22 tipos) con `cantidad` 20; no se separa
+   en madera y metal porque el estudio no da esos datos. El tipo real de
+   silla de todo el Bloque H sigue POR VALIDAR. Resultado esperado: Sabine
+   [1,79 1,66 1,62 1,38 1,48 1,48] s, Tr MID 1,49 s (Eyring 1,43 s), fuera de
+   la NTC y de la BB93, %ALCons 2,74 % (Buena).
 3. **Aviso de material inexistente.** Hoy `calcular_absorcion()` ignora en
    silencio un material que no está en la tabla (absorción 0). Validar y
    avisar al usuario (junto al campo, sin ventana emergente, RNF-02), y
@@ -34,12 +40,17 @@ punto, y correr `python -m unittest discover -s tests -v` después de cada uno.
    y `Modelo/alcons2.py`: Dc = 0,14·√(Q·R) (ecuación 7) con
    R = S·ᾱ/(1−ᾱ) y ᾱ = A(2000)/S calculado con los materiales del salón; dejar
    de usar `calcular_dc()` (0,21·√(V/T), que ya es la distancia límite) y el
-   `coeficiente_medio` fijo de `salones.py` para R. **Decisión de interfaz:**
-   el campo «coeficiente medio» del formulario de TR
-   (`Vista/ventTiempoReverberacion.py:409`) queda redundante en M1 (quitarlo o
-   mostrarlo como dato calculado); en M2 se mantiene porque ese módulo no
-   tiene materiales. Con r = 1,5 m ningún %ALCons cambia de tramo (umbral
-   3,16·Dc entre 2,08 y 3,77 m).
+   `coeficiente_medio` fijo de `salones.py` para R. **Decisión de interfaz
+   (2026-12-24):** en M1 y M3 el campo «coeficiente medio»
+   (`Vista/ventTiempoReverberacion.py:409`) pasa a dato calculado de solo
+   lectura (ᾱ = A(2000)/S, con 3 decimales y la etiqueta «calculado con los
+   materiales»), y el PDF lo informa igual; `coeficiente_medio` de
+   `salones.py` deja de usarse en el cálculo (no borrar la clave sin buscar
+   referencias). En M2 se mantiene como entrada porque no hay materiales.
+   Efecto esperado: ᾱ baja de 0,20–0,25 (fijo) a 0,084–0,171 (calculado);
+   R baja de 39,8–87,4 m² a 14,5–36,2 m²; Dc pasa de 1,89–2,94 m (0,21·√(V/T))
+   a 0,75–1,19 m; el umbral 3,16·Dc queda entre 2,37 y 3,76 m, así que con
+   r = 1,5 m el %ALCons de los 23 tipos no cambia (todos en campo cercano).
 6. **Pruebas unitarias** según `docs/05_Calidad_y_Validacion/PLAN_DE_PRUEBAS.md`
    y **prueba contra la hoja de referencia**: leer los valores de
    `docs/05_Calidad_y_Validacion/verificacion/Hoja_referencia_23_tipos.xlsx`
@@ -69,13 +80,20 @@ punto, y correr `python -m unittest discover -s tests -v` después de cada uno.
 - Resultado esperado tras las correcciones (POR CONFIRMAR con el software):
   ningún tipo queda dentro de la NTC 4595:2025 (0,6 s); solo los tipos 5 y
   12 quedan dentro de la BB93 (0,8 s); %ALCons a 1,5 m entre 1,05 % y
-  3,34 % (Excelente o Buena) en los 22 tipos calculables; tipo 17 pendiente.
+  3,34 % (Excelente o Buena) en los 23 tipos (tipo 17 con la decisión del punto 2).
 
 ### Prueba de usabilidad
 
 - Protocolo y formatos en `docs/05_Calidad_y_Validacion/usabilidad/`
   (ver CHANGELOG 2026-12-24). La aplica el equipo con 5 personas después
   de los puntos 1–5.
+- Criterio de aceptación APROBADO por Daniel (2026-12-24): al menos 4 de 5
+  participantes completan cada tarea sin ayuda (80 %) y SUS medio ≥ 68.
+- El registro se pasará a un Formulario de Google (respuestas con fecha y
+  sin edición posterior) en lugar del Excel; el Excel queda como respaldo
+  para el cálculo del SUS. Pendiente de crear.
+- Comparación completa software vs. hoja de referencia: después de los
+  puntos 1–5 (pendiente, no olvidar).
 
 ## Revisión del capítulo 7 desde la sesión de Emanuel — 2026-12-18
 

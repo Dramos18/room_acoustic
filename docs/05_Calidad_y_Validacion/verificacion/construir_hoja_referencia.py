@@ -63,7 +63,7 @@ lines = [
     ("", f_norm),
     ("Decisiones y advertencias:", f_bold),
     ("• La búsqueda de materiales no distingue mayúsculas: «Hormigón Normal» (tipos 8, 9, 14, 15 y 16) encuentra «Hormigón normal», como hará el software después de la corrección.", f_norm),
-    ("• Tipo 17: su mobiliario «Escritorios de madera y metal» no existe en la tabla de coeficientes. Sus resultados se dejan en blanco hasta que el equipo adopte un material con datos publicados (columna «Material sin coeficiente»).", f_norm),
+    ("• Tipo 17 (decisión del 2026-12-24): Datos/salones.py registra «Escritorios de madera y metal», material que no existe en la tabla y que no proviene del estudio de 2020 (este solo indica 20 sillas para el aula 411, sin material). Aquí se usa «Butaca bien tapizada», igual que en los otros 22 tipos. El tipo de silla real de todo el Bloque H sigue POR VALIDAR.", f_norm),
     ("• Tipo 18: el software guarda su aula con la clave «aula» (501) en lugar de «aulas»; aquí se registra 501. Confirmar en el estudio de 2020.", f_norm),
     ("• Esta hoja usa los valores sin redondear; el software redondea el TR por banda a dos decimales. Las diferencias por redondeo quedan dentro de la tolerancia.", f_norm),
 ]
@@ -125,7 +125,12 @@ for i, t in enumerate(tipos, 1):
             wk.cell(row=row, column=6).number_format = "0.00"
             row += 1
     for o in t.get("objetos_adicionales") or []:
-        vals = [i, "Mobiliario", "—", o.get("nombre", ""), o["material"], o["cantidad"]]
+        mat = o["material"]
+        if i == 17 and mat == "Escritorios de madera y metal":
+            # Decisión 2026-12-24: el estudio de 2020 solo da 20 sillas para el aula 411, sin
+            # material; se usa el mismo de los otros 22 tipos (Butaca bien tapizada).
+            mat = "Butaca bien tapizada"
+        vals = [i, "Mobiliario", "—", o.get("nombre", ""), mat, o["cantidad"]]
         for j, v in enumerate(vals, 1):
             c = wk.cell(row=row, column=j, value=v); c.border = border; c.font = f_norm if j == 2 else f_input
         wk.cell(row=row, column=6).number_format = "0"
@@ -199,7 +204,7 @@ for i in range(1, 24):
         c.font = f_link if j <= 2 else f_norm
         if j in fmts: c.number_format = fmts[j]
         if j in (26, 27, 33, 34): c.alignment = center
-wr.cell(row=R0 + 25, column=1, value="Las celdas en blanco del tipo 17 indican que falta el coeficiente de su mobiliario (ver Léeme). Ningún resultado de esta hoja es todavía resultado del software.").font = Font(name=ARIAL, size=9, italic=True)
+wr.cell(row=R0 + 25, column=1, value="Ningún resultado de esta hoja es todavía resultado del software. Una celda en blanco indica que falta el coeficiente de algún material (columna «Material sin coeficiente»).").font = Font(name=ARIAL, size=9, italic=True)
 
 # ---------------------------------------------------------------- Comparacion
 wp = wb.create_sheet("Comparacion")

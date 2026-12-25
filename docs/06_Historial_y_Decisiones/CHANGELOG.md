@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-12-24 (3) — Decisiones: material del tipo 17, coeficiente medio y criterio de usabilidad (sin cambios de código)
+
+- Tipo 17 (aula 411): el estudio base solo da 20 sillas, sin material; se
+  adopta `Butaca bien tapizada` como en los otros 22 tipos (HANDOFF punto 2).
+  Aplicado ya en la hoja de referencia (5060 fórmulas, 0 errores): Tr MID
+  Sabine 1,49 s, %ALCons 2,74 %.
+- Coeficiente medio: en M1 y M3 pasa a dato calculado ᾱ = A(2000)/S, de solo
+  lectura; en M2 sigue como entrada (HANDOFF punto 5, con el efecto en R y Dc).
+- Prueba de usabilidad: criterio aprobado (4 de 5 por tarea y SUS ≥ 68);
+  registro a migrar a Formulario de Google.
+
 ## 2026-12-24 (2) — Capítulo 8: correcciones, hoja de referencia y prueba de usabilidad (sin cambios de código)
 
 - Google Doc (sesión de Daniel): espacio en «de la NTC», sin cursiva; «Elección
