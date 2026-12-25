@@ -347,3 +347,35 @@ sesión académica. El documento de grado (6.1.5) ya describe la Opción A.
 **Estado:** APROBADA — pendiente de implementación y prueba de regresión
 desde Claude Code (ver HANDOFF 2026-12-07, puntos 1 y 2).
 
+
+
+## D-023 — Base de materiales con fuentes y condición de evaluación por norma (APROBADA 2026-12-24, pendiente de implementación)
+
+**Contexto.** La tabla `Datos/coefs_absorcion.xlsx` (39 materiales) venía de
+una compilación secundaria sin fuente primaria. Las fotos del Anexo 5 del
+estudio de 2020 mostraron pupitres de concha plástica (no butacas
+tapizadas), piso de baldosa cerámica y paredes de revoque pintado. La NTC
+4595:2025 (numeral 8.4.8, Tabla 21) fija el TR con media ocupación, y la
+BB93:2015 lo evalúa con el aula terminada, amueblada y vacía.
+
+**Decisión (Daniel, 2026-12-24).**
+1. Base de materiales oficial: `docs/02_Modelo_Acustico_y_Datos/Base_materiales_propuesta.xlsx`
+   (v3, 53 materiales, 13 fuentes catalogadas, valor por mediana de fuentes
+   publicadas, contrastada con la base del PTB). α limitado a 1,00. Nombres
+   sin marcas comerciales.
+2. NTC 4595:2025 se evalúa con media ocupación (50 % de los puestos con
+   «Persona sentada (estudiante) con su silla», editable por el usuario);
+   BB93 con el aula amueblada y vacía. Ambos Tr MID (Sabine y Eyring) deben
+   cumplir el límite. La NTC se aplica por analogía a aulas universitarias.
+3. Modelo oficial: coeficientes tabulados con fuente; el escenario con el
+   coeficiente medido por Hodgson (1994) es solo análisis de sensibilidad.
+4. Fuente de respaldo guardada como anexo:
+   `docs/02_Modelo_Acustico_y_Datos/fuentes/PTB_abstab_wf.xls` (el PTB
+   permite descargar y usar los datos libremente).
+
+**Impacto esperado (VALIDACION_COEFICIENTES.md, 9.4).** Vacía: Tr MID
+2,12–3,97 s (ningún tipo cumple BB93). Media ocupación: 0,80–1,93 s (ningún
+tipo cumple NTC 0,6 s). %ALCons a 1,5 m con media ocupación: 1,19–4,46 %.
+
+**Estado:** APROBADA — pendiente de implementación en Claude Code (HANDOFF,
+«PENDIENTE DE SOFTWARE: materiales con fuente», puntos 1–7).

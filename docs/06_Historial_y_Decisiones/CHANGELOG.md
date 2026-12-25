@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-24 (12) — D-023 aprobada y base del PTB guardada como anexo (sin cambios de código)
+
+- DECISIONS.md: D-023 (base de materiales v3 y condición de evaluación por
+  norma), aprobada por Daniel.
+- Nuevo `docs/02_Modelo_Acustico_y_Datos/fuentes/PTB_abstab_wf.xls`.
+
 ## 2026-12-24 (11) — Contraste con la base del PTB y resultados por norma (sin cambios de código)
 
 - Base v3 contrastada con el PTB: 53 materiales, 13 fuentes, 1199 fórmulas;

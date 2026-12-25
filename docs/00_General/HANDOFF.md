@@ -137,13 +137,14 @@ Para Claude Code, cuando Daniel lo apruebe:
 6. α ya viene limitado a 1,00 en la hoja Propuesta (decisión 2026-12-24);
    el cálculo debe respetarlo también si el usuario escribe un valor > 1.
    Nombres sin marca (placa de yeso, espumas tipo A/B, lanas de vidrio).
-7. **RECOMENDADO, pendiente de aprobación de Daniel:** evaluar la NTC
+7. **APROBADO por Daniel (2026-12-24, D-023):** evaluar la NTC
    4595 con media ocupación (numeral 8.4.8) y la BB93 con el aula vacía
    (resultados en `VALIDACION_COEFICIENTES.md` 9.4).
    Requiere en la interfaz un dato de ocupación (por defecto 50 % de los
    puestos) y el material «Persona sentada (estudiante) con su silla».
-8. Base del PTB: contrastada (sección 9.1). No se guarda el .xls en el repo
-   (licencia no declarada); se citan los números de registro.
+8. Base del PTB: contrastada (sección 9.1) y guardada como anexo en
+   `docs/02_Modelo_Acustico_y_Datos/fuentes/PTB_abstab_wf.xls` (el PTB
+   permite descargarla y usarla libremente).
 
 ### Prueba de usabilidad
 

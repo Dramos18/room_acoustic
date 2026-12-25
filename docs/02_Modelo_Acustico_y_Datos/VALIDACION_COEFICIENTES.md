@@ -615,3 +615,9 @@ Resumen:
   media ocupación 1,19–4,46 % (3 Excelente, 20 Buena).
 - Sensibilidad (coeficiente medido de Hodgson, 0,09): vacía 1,23–1,65 s,
   media ocupación 0,62–1,18 s; el veredicto no cambia.
+
+### 9.5 Aprobación (2026-12-24, 22:41)
+
+Daniel aprobó el criterio de la sección 9.3 (NTC con media ocupación, BB93
+con aula vacía) y la base v3 contrastada con el PTB (D-023). La base del PTB
+queda guardada como anexo en `fuentes/PTB_abstab_wf.xls`.
