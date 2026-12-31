@@ -115,6 +115,7 @@ Actualización 2026-12-31 (prototipo v2): la lista vigente de controles es la de
 - Campos de dimensiones: `QLineEdit` → `QDoubleSpinBox` conservando el objectName.
 - Módulo 3: ocupación y distancia fijas (solo lectura).
 - Nuevos helpers en `estilo.py`: estiloBotonPrimario/Secundario/Texto, estiloCampo, estiloCampoLectura, estiloSwitch, estiloCheck, estiloChip, estiloItemNav, estiloRail, estiloTabla, estiloAcordeon, estiloTarjetaDato y QToolTip global.
+- Prototipo v3 (2026-12-31): riel plegable (QPropertyAnimation), estiloSeccion() sin recuadros, listaProgreso en lugar del índice de secciones, ayuda con LineaTiempoPasos, TarjetaFormula, gráfica anotada y miniaturas del PDF. Pendiente: fotos del equipo para Créditos y documentar el origen de los íconos.
 
 ### PENDIENTE DE SOFTWARE: materiales con fuente (marcado 2026-12-24, NO implementado)
 

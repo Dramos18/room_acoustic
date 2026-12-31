@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-31 (2) — Prototipo v3: portada, menú plegable y ayuda ampliada (sin cambios de código)
+
+- Portada con marca «Room Acoustic», subtítulo más pequeño, ecualizador animado y pie institucional. Una sola acción principal («Comenzar»); el enlace secundario abre Ayuda › Guía rápida.
+- Menú lateral cerrado por defecto (solo íconos con tooltip) y botón para abrirlo.
+- Módulo 1: secciones sin recuadros, separadas por líneas; un solo panel de resumen. Se quitó el índice de secciones (el resaltado fallaba en «Opciones»); la lista «Progreso» lleva a cada sección.
+- Se quitaron los botones «Volver» del pie cuando la cabecera ya tiene el botón atrás.
+- Ayuda: guía rápida en línea de tiempo con miniaturas; fórmulas con variables y ejemplos calculados (Módulos 1 y 2); «Cómo leer los resultados» con gráfica anotada; «El reporte PDF» con páginas de ejemplo anotadas; glosario de 19 términos basado en el marco conceptual del documento; 12 preguntas frecuentes; créditos con tecnologías y licencias, datos, modelos y normas.
+- POR VALIDAR: origen y licencia de los íconos (no documentado en RESOURCES.md); fotos del equipo pendientes.
+
 ## 2026-12-31 — Prototipo v2: sistema de diseño unificado (sin cambios de código)
 
 - Riel de navegación lateral, cabecera con migas y pie de acciones iguales en todas las pantallas. Tokens únicos de color, espaciado, radio y tipografía.
