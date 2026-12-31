@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-31 (3) — Íconos Lucide y revisión de coherencia documento–software (sin cambios de código)
+
+- Agregados 36 íconos Lucide v1.98.0 (ISC) en `Recursos/iconos/lucide/` (SVG, PNG 64 px, licencia y mapa), más los interruptores propios `switch-on/off`. El prototipo usa los mismos trazos. Créditos actualizados.
+- Revisión de coherencia: las ecuaciones (1)–(9) del Google Doc maestro coinciden con el motor del prototipo y con D-022: Dc = 0,14·√(Q·R) y umbral 3,16·Dc. La incoherencia («3,5 veces» y «0.14QR» sin raíz) solo existe en la copia antigua `proyectoGradoSoftware.docx` del Proyecto de claude.ai, no en el documento maestro.
+- La ayuda del prototipo numera las fórmulas como Ec. (1)–(9), igual que la tesis.
+- Prototipo: incorporado el ejemplo «cumple / no cumple» de las tarjetas, editado desde la página del artefacto.
+
 ## 2026-12-31 (2) — Prototipo v3: portada, menú plegable y ayuda ampliada (sin cambios de código)
 
 - Portada con marca «Room Acoustic», subtítulo más pequeño, ecualizador animado y pie institucional. Una sola acción principal («Comenzar»); el enlace secundario abre Ayuda › Guía rápida.

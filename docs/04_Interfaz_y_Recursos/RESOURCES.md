@@ -155,3 +155,18 @@ Completar a medida que se agreguen; el asistente los tomará de aquí.
 | 2026-10-11 | `inicioHome.png` | Fila "inicio.png (casa)" de la sección 7 | — | Sin integrar: mismo motivo que `iniciar.png` |
 | 2026-10-11 | `exito.png`, `error.png` | Fila "exito.png / error.png" de la sección 7 (ligada a D-017, sin aprobar) | — | Sin integrar |
 | 2026-10-11 | `peopleSpeaker.png` | No estaba en la lista; redundante con `voz.png` | — | Sin integrar: mismo concepto que `voz.png` (ya existente, sin uso) pero en estilo silueta sólida, distinto al trazo fino del resto de iconos de la app |
+
+
+## 9. Set de íconos Lucide (agregado 2026-12-31)
+
+Para la interfaz nueva (prototipo v3) se adoptó **Lucide v1.98.0** (https://lucide.dev), descargado del paquete npm `lucide-static`.
+Licencia **ISC** © 2026 Lucide Icons and Contributors: permite usar, copiar y modificar si se conserva el aviso de copyright, que está en `Recursos/iconos/lucide/LICENSE-lucide.txt`. Se cita en Ayuda › Créditos.
+
+- `Recursos/iconos/lucide/svg/`: 36 SVG con trazo blanco `#FFFFFF` (para `QIcon` con QtSvg).
+- `Recursos/iconos/lucide/png/`: los mismos en PNG RGBA 64×64, fondo transparente (regla de la sección 2).
+- `Recursos/iconos/lucide/MAPA.txt`: nombre en el proyecto ↔ nombre original en Lucide.
+- `Recursos/iconos/switch-on.svg/.png` y `switch-off.svg/.png`: indicadores del `QCheckBox` estilo interruptor. Diseño propio, no Lucide.
+
+Uso desde `Vista/`: `QIcon("../Recursos/iconos/lucide/png/onda-sonora.png")`.
+Los íconos anteriores (sección 3) no se eliminaron. Su origen sigue **POR VALIDAR**; al portar la interfaz se reemplazan por sus equivalentes Lucide:
+chevron-* por angulo-*, check por controlar, cerrar por cruz, agregar/quitar, onda-sonora por ondas-de-audio, oido por terapia-musical.
