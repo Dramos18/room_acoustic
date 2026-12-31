@@ -108,6 +108,14 @@ punto, y correr `python -m unittest discover -s tests -v` después de cada uno.
 
 Referencia: `docs/04_Interfaz_y_Recursos/prototipo/index.html` (botón «Mapa Qt» → «Ver tabla completa» → «Copiar como texto» da la tabla control → objectName → archivo → QSS). Controles NUEVOS: `spinOcupacion`, `labelDatosCalculados`, `botonLimpiar`, `spinOcupacionBD`, `distanciaBD`, `botonEditarEnM1`, `tabCondicion`, `frameVeredicto`, `barraNivelAlcons`, `frameGlosario`, `labelAviso`, `DialogoConfirmacion`, `lineBuscarMaterial`, `tablaMateriales`. Cambios: `coeficienteMedio` del Módulo 1 a solo lectura; escala de `inteligibilidadHabla.ui` según D-019; recurso nuevo `base-de-datos.png`. Hacer después de los puntos de materiales de abajo.
 
+Actualización 2026-12-31 (prototipo v2): la lista vigente de controles es la del «Mapa Qt» del prototipo (195 controles, 49 NUEVOS). Pendientes adicionales:
+- `ReportePDF`: gráfica y tabla con aula vacía Y media ocupación (hoy solo una condición), recomendaciones, título con el nombre del aula y opciones de contenido (ficha, glosario).
+- `ManejadorObjetoAdicional.limite` de 5 a 10; cantidad por unidad o por m² según el material.
+- Widgets nuevos en `Vista/widgets/`: `PlanoAula` (QPainter), `AcordeonItem`, `BarraNivelAlcons`, `AvisoFlotante`, `DialogoConfirmacion`.
+- Campos de dimensiones: `QLineEdit` → `QDoubleSpinBox` conservando el objectName.
+- Módulo 3: ocupación y distancia fijas (solo lectura).
+- Nuevos helpers en `estilo.py`: estiloBotonPrimario/Secundario/Texto, estiloCampo, estiloCampoLectura, estiloSwitch, estiloCheck, estiloChip, estiloItemNav, estiloRail, estiloTabla, estiloAcordeon, estiloTarjetaDato y QToolTip global.
+
 ### PENDIENTE DE SOFTWARE: materiales con fuente (marcado 2026-12-24, NO implementado)
 
 Fuente de verdad: `docs/02_Modelo_Acustico_y_Datos/Base_materiales_propuesta.xlsx`

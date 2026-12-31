@@ -1,5 +1,20 @@
 # Changelog
 
+## 2026-12-31 — Prototipo v2: sistema de diseño unificado (sin cambios de código)
+
+- Riel de navegación lateral, cabecera con migas y pie de acciones iguales en todas las pantallas. Tokens únicos de color, espaciado, radio y tipografía.
+- Inicio con el bloque centrado; tarjetas de módulos centradas y de la misma altura.
+- Módulo 1: cuatro secciones con estado (Dimensiones, Superficies, Mobiliario, Opciones), panel fijo con plano del aula, datos calculados y verificación. Campos numéricos con flechas integradas y el mismo ancho; tooltips en cada dato.
+- Mobiliario y objetos: toda la base de materiales (como `obtener_lista_materiales()`), por unidad o por m², límite 10 y botones rápidos.
+- Opciones del análisis (objetivo específico 4): nombre del aula, ocupación, métodos visibles y contenido del PDF.
+- Módulo 2: botón «Usar datos del Módulo 1» y acordeón con las fórmulas.
+- Módulo 3: plano del aula y condiciones fijas (50 %, distancia registrada, Q = 2); ya no se editan.
+- Resultados: 4 tarjetas de igual altura, gráfica con las cuatro series (vacía continua, media ocupación punteada) y series que se ocultan.
+- PDF: gráfica y tabla con ambas condiciones, recomendaciones y opciones de contenido.
+- Ayuda: centro de ayuda con barra lateral, buscador y 13 secciones.
+- Mapa Qt: 195 controles, 49 nuevos.
+- POR VALIDAR: revisión visual del usuario.
+
 ## 2026-12-24 (13) — Prototipo HTML navegable de la interfaz mejorada (sin cambios de código)
 
 - Nuevo `docs/04_Interfaz_y_Recursos/prototipo/`: `index.html` (generado), `template.html`, `engine.js`, `data.json`, `icons.json`, `build.py` (`python3 build.py` regenera `index.html`; rutas en `/tmp/ra/proto/`, ajustar si se ejecuta desde el repo).
